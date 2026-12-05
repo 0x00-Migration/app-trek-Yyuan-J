@@ -517,8 +517,8 @@
       box.setAttribute('role', 'alertdialog');
       box.setAttribute('aria-modal', 'true');
       box.setAttribute('aria-label', zh ? '请确认' : 'Please confirm');
-      style(box, { background: '#fff', color: '#111827', borderRadius: '12px', padding: '18px 20px', width: 'min(420px, calc(100vw - 32px))', font: '14px/1.5 system-ui, sans-serif', boxShadow: '0 12px 40px rgba(0,0,0,.4)' });
-      if (document.documentElement.classList.contains('dark')) style(box, { background: '#18181b', color: '#f4f4f5' });
+      // TREK's own variables, so it follows the light and the dark theme and the font of the page
+      style(box, { background: 'var(--bg-card, #fff)', color: 'var(--text-primary, #111827)', border: '1px solid var(--border-primary, #e5e7eb)', borderRadius: '14px', padding: '18px 20px', width: 'min(420px, calc(100vw - 32px))', font: '400 13.5px/1.5 var(--font-system, system-ui, sans-serif)', boxShadow: '0 12px 40px rgba(0,0,0,.25)' });
       const text = document.createElement('p');
       text.textContent = String(message);
       style(text, { margin: '0 0 16px', whiteSpace: 'pre-wrap' });
@@ -533,7 +533,7 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = label;
-        style(b, { border: '1px solid #0f766e', borderRadius: '8px', padding: '6px 14px', cursor: 'pointer', font: 'inherit', background: primary ? '#0f766e' : 'transparent', color: primary ? '#fff' : 'inherit' });
+        style(b, { border: '1px solid ' + (primary ? 'var(--accent, #111827)' : 'var(--border-primary, #e5e7eb)'), borderRadius: '10px', padding: '7px 14px', cursor: 'pointer', font: '600 12.5px/1.2 var(--font-system, system-ui, sans-serif)', background: primary ? 'var(--accent, #111827)' : 'transparent', color: primary ? 'var(--accent-text, #fff)' : 'var(--text-primary, #111827)' });
         b.addEventListener('click', () => done(answer));
         return b;
       };

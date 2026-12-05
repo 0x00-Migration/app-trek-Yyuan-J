@@ -1,1 +1,0 @@
-import{i as e}from"./rolldown-runtime-vfrPO-fZ.js";import{_ as t}from"./vendor-react-B0OdGgUs.js";import{s as n}from"./localDate-Dn4eflc8.js";import{r,t as i}from"./assistantStore-Ck99kTni.js";var a=e(t(),1);function o(){let e=r(e=>e.loadStatus),t=n(i),o=n(e=>e.isEnabled(`ai_assistant`));(0,a.useEffect)(()=>{e()},[t,o,e])}export{o as t};

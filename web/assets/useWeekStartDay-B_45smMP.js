@@ -1,1 +1,0 @@
-import{i as e}from"./settingsStore-CaHHlkpk.js";import{n as t}from"./calendarWeek-Dm8ui4pF.js";function n(){return t(e(e=>e.settings.week_start))}export{n as t};

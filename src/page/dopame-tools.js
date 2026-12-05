@@ -16,6 +16,7 @@
     zh: {
       button: '旅行工具箱',
       title: '旅行工具箱',
+      sub: 'Trip tools',
       close: '关闭',
       tabs: { guard: '预算红线', import: '批量导入地点', packing: '智能行李', pace: '日程节奏体检' },
       tablist: '工具',
@@ -85,6 +86,7 @@
     en: {
       button: 'Trip tools',
       title: 'Trip tools',
+      sub: '',
       close: 'Close',
       tabs: { guard: 'Budget guard', import: 'Import places', packing: 'Smart packing', pace: 'Day pace check' },
       tablist: 'Tools',
@@ -154,37 +156,48 @@
   };
   const tx = () => (T().isZh() ? TEXT.zh : TEXT.en);
 
+  // TREK's own variables (--accent, --bg-card, --text-primary ...) carry the look, so the button and the panel
+  // follow the light and the dark theme of the page and use its font (Poppins), radii and colours.
   const css = `
-    #dopame-tools-button { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; border: 0; border-radius: 999px; padding: 10px 16px;
-      background: #0f766e; color: #fff; font: 600 14px/1.2 system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
-    #dopame-tools-button:hover { background: #115e59; }
-    #dopame-tools { position: fixed; right: 16px; bottom: 64px; z-index: 2147483001; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 96px);
-      display: flex; flex-direction: column; background: #fff; color: #111827; border: 1px solid #d1d5db; border-radius: 12px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.35); font: 14px/1.45 system-ui, sans-serif; overflow: hidden; }
-    #dopame-tools.dark { background: #18181b; color: #f4f4f5; border-color: #3f3f46; }
-    #dopame-tools header { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid rgba(128,128,128,.3); }
-    #dopame-tools header h2 { margin: 0; font-size: 15px; }
-    #dopame-tools [role=tablist] { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 10px 0; }
-    #dopame-tools [role=tab] { border: 1px solid rgba(128,128,128,.4); border-bottom: 0; border-radius: 8px 8px 0 0; padding: 6px 10px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
-    #dopame-tools [role=tab][aria-selected=true] { background: #0f766e; color: #fff; border-color: #0f766e; }
-    #dopame-tools [role=tabpanel] { padding: 12px 14px 14px; overflow: auto; border-top: 1px solid rgba(128,128,128,.3); }
-    #dopame-tools button.d-btn { border: 1px solid #0f766e; background: #0f766e; color: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; }
-    #dopame-tools button.d-btn.secondary { background: transparent; color: inherit; border-color: rgba(128,128,128,.6); }
-    #dopame-tools button.d-btn:disabled { opacity: .5; cursor: default; }
-    #dopame-tools input[type=number], #dopame-tools textarea { box-sizing: border-box; width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(128,128,128,.6); background: transparent; color: inherit; font: inherit; }
-    #dopame-tools textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, monospace; }
+    #dopame-tools-button { position: fixed; top: 69px; right: 16px; z-index: 2147483000; height: 32px; box-sizing: border-box; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+      border: 0; border-radius: 10px; background: var(--accent, #111827); color: var(--accent-text, #fff); font: 600 12.5px/1 var(--font-system, system-ui, sans-serif); cursor: pointer; white-space: nowrap; }
+    #dopame-tools-button:hover { opacity: .88; }
+    #dopame-tools-button small, #dopame-tools h2 small { font-weight: 500; font-size: 10.5px; opacity: .65; }
+    #dopame-tools-button svg { flex: none; }
+    @media (max-width: 1000px) { #dopame-tools-button small { display: none; } }
+    @media (max-width: 880px) { #dopame-tools-button .d-label { display: none; } #dopame-tools-button { padding: 0 9px; } }
+    #dopame-tools { position: fixed; top: 108px; right: 16px; z-index: 2147483001; box-sizing: border-box; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 108px - 44px);
+      display: flex; flex-direction: column; background: var(--bg-card, #fff); color: var(--text-primary, #111827); border: 1px solid var(--border-primary, #e5e7eb); border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.18); font: 400 13px/1.5 var(--font-system, system-ui, sans-serif); overflow: hidden; }
+    #dopame-tools header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--border-secondary, #f3f4f6); }
+    #dopame-tools header h2 { margin: 0; font-size: 14px; font-weight: 600; display: flex; align-items: baseline; gap: 6px; }
+    #dopame-tools [role=tablist] { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px; background: var(--bg-secondary, #f8fafc); }
+    #dopame-tools [role=tab] { border: 0; border-radius: 20px; padding: 6px 12px; background: transparent; color: var(--text-muted, #6b7280); cursor: pointer; font: 500 12.5px/1.2 var(--font-system, system-ui, sans-serif); white-space: nowrap; }
+    #dopame-tools [role=tab]:hover { background: var(--bg-hover, #00000008); }
+    #dopame-tools [role=tab][aria-selected=true] { background: var(--accent, #111827); color: var(--accent-text, #fff); }
+    #dopame-tools [role=tabpanel] { padding: 14px; overflow: auto; }
+    #dopame-tools button.d-btn { border: 1px solid var(--accent, #111827); background: var(--accent, #111827); color: var(--accent-text, #fff); border-radius: 10px; padding: 7px 12px; cursor: pointer; font: 600 12.5px/1.2 var(--font-system, system-ui, sans-serif); }
+    #dopame-tools button.d-btn.secondary { background: transparent; color: var(--text-primary, #111827); border-color: var(--border-primary, #e5e7eb); font-weight: 500; }
+    #dopame-tools button.d-btn.secondary:hover { background: var(--bg-hover, #00000008); }
+    #dopame-tools button.d-btn:disabled { opacity: .45; cursor: default; }
+    #dopame-tools button.d-icon { padding: 5px 9px; line-height: 1; display: inline-flex; align-items: center; }
+    #dopame-tools input[type=number], #dopame-tools textarea { box-sizing: border-box; width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border-primary, #e5e7eb); background: var(--bg-secondary, #f8fafc); color: inherit; font: inherit; }
+    #dopame-tools input[type=number] { flex: 1 1 120px; min-width: 0; width: auto; height: 36px; line-height: 18px; }
+    #dopame-tools textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, monospace; font-size: 12.5px; }
+    #dopame-tools label { font-weight: 500; }
     #dopame-tools .d-row { display: flex; gap: 8px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
-    #dopame-tools .d-hint { opacity: .75; font-size: 12.5px; margin: 6px 0; }
-    #dopame-tools .d-bar { height: 12px; border-radius: 6px; background: rgba(128,128,128,.25); overflow: hidden; margin: 8px 0; }
+    #dopame-tools .d-hint { color: var(--text-muted, #6b7280); font-size: 12px; margin: 6px 0; }
+    #dopame-tools .d-bar { height: 10px; border-radius: 6px; background: var(--border-primary, #e5e7eb); overflow: hidden; margin: 10px 0; }
     #dopame-tools .d-bar > span { display: block; height: 100%; background: #16a34a; }
     #dopame-tools .d-bar.warning > span { background: #d97706; }
     #dopame-tools .d-bar.over > span { background: #dc2626; }
-    #dopame-tools .d-status.warning { color: #d97706; } #dopame-tools .d-status.over { color: #dc2626; font-weight: 700; } #dopame-tools .d-status.ok { color: #16a34a; }
-    #dopame-tools ul { margin: 6px 0; padding-left: 18px; }
-    #dopame-tools .d-card { border: 1px solid rgba(128,128,128,.35); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
-    #dopame-tools .d-badge { display: inline-block; border-radius: 999px; padding: 0 8px; margin-left: 4px; font-size: 12px; background: #fde68a; color: #78350f; }
-    #dopame-tools .d-badge.bad { background: #fecaca; color: #7f1d1d; }
-    #dopame-tools label.d-check { display: inline-flex; gap: 4px; align-items: center; margin-right: 10px; }
+    #dopame-tools .d-status.warning { color: #d97706; } #dopame-tools .d-status.over { color: #dc2626; font-weight: 600; } #dopame-tools .d-status.ok { color: #16a34a; }
+    #dopame-tools ul { margin: 6px 0; padding-left: 18px; list-style: disc; }
+    #dopame-tools .d-card { border: 1px solid var(--border-primary, #e5e7eb); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: var(--bg-secondary, #f8fafc); }
+    #dopame-tools fieldset.d-card legend { padding: 0 6px; font-weight: 500; }
+    #dopame-tools .d-badge { display: inline-block; border-radius: 999px; padding: 1px 8px; margin-left: 6px; font-size: 11.5px; font-weight: 500; background: var(--border-secondary, #f3f4f6); color: var(--text-muted, #6b7280); }
+    #dopame-tools .d-badge.bad { background: #fee2e2; color: #991b1b; }
+    #dopame-tools label.d-check { display: inline-flex; gap: 5px; align-items: center; margin: 2px 12px 2px 0; font-weight: 400; }
   `;
 
   function h(tag, props, ...children) {
@@ -199,6 +212,18 @@
     for (const child of children.flat()) if (child !== null && child !== undefined && child !== false) node.append(child.nodeType ? child : document.createTextNode(String(child)));
     return node;
   }
+
+  // A line icon (24x24, 2px stroke, like the icons of TREK); `d` is the path.
+  function icon(d) {
+    const holder = document.createElement('span');
+    holder.style.cssText = 'display:inline-flex';
+    holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    return holder;
+  }
+
+  // The budget categories of TREK, as the page names them in Chinese.
+  const CATEGORY_ZH = { food: '餐饮', transport: '交通', accommodation: '住宿', flights: '机票', activities: '活动', sightseeing: '景点', shopping: '购物', other: '其他' };
+  const category = (name) => (T().isZh() && CATEGORY_ZH[String(name).toLowerCase()]) || name;
 
   let button = null;
   let panel = null;
@@ -252,7 +277,7 @@
       h('div', null, report.remaining >= 0 ? `${t.left} ${report.remaining} ${report.currency}` : `${t.over} ${-report.remaining} ${report.currency}`),
       h('div', { class: 'd-status ' + (report.status === 'over' ? 'over' : report.status), role: 'status' }, report.status === 'over' ? t.overLine : report.status === 'warning' ? t.warning : t.ok),
       report.perDayLimit ? h('div', { class: 'd-hint' }, `${t.perDay} ${report.perDayLimit} ${report.currency}`) : null,
-      report.categories.length ? h('div', null, h('strong', null, t.categories), h('ul', null, report.categories.map((c) => h('li', null, `${c.name}: ${c.amount} ${report.currency} (${c.share}%)`)))) : null,
+      report.categories.length ? h('div', null, h('strong', null, t.categories), h('ul', null, report.categories.map((c) => h('li', null, `${category(c.name)}: ${c.amount} ${report.currency} (${c.share}%)`)))) : null,
     );
   }
 
@@ -383,11 +408,10 @@
   function open() {
     if (panel) return;
     const t = tx();
-    const dark = document.documentElement.classList.contains('dark') || matchMedia('(prefers-color-scheme: dark)').matches;
-    panel = h('div', { id: 'dopame-tools', role: 'dialog', 'aria-label': t.title, class: dark ? 'dark' : '' },
-      h('header', null, h('h2', null, t.title), h('div', { class: 'd-row', style: 'margin:0' },
-        h('button', { class: 'd-btn secondary', type: 'button', 'aria-label': t.newWindow, title: t.newWindow, onClick: newWindow }, '⧉'),
-        h('button', { class: 'd-btn secondary', type: 'button', 'aria-label': t.close, onClick: close }, '×'))),
+    panel = h('div', { id: 'dopame-tools', role: 'dialog', 'aria-label': t.title },
+      h('header', null, h('h2', null, t.title, t.sub ? h('small', { 'aria-hidden': 'true' }, t.sub) : null), h('div', { class: 'd-row', style: 'margin:0' },
+        h('button', { class: 'd-btn secondary d-icon', type: 'button', 'aria-label': t.newWindow, title: t.newWindow, onClick: newWindow }, icon('M14 3h7v7 M10 14L21 3 M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5')),
+        h('button', { class: 'd-btn secondary d-icon', type: 'button', 'aria-label': t.close, title: t.close, onClick: close }, icon('M18 6L6 18 M6 6l12 12')))),
       h('div', { role: 'tablist', 'aria-label': t.tablist },
         Object.keys(TABS).map((key) => h('button', { role: 'tab', type: 'button', id: 'dopame-tab-' + key, 'aria-selected': String(key === current), onClick: () => select(key) }, t.tabs[key]))),
       h('div', { role: 'tabpanel', 'aria-label': t.tabs[current] }, t.loading));
@@ -429,7 +453,7 @@
   function sync() {
     const onTrip = !!T().currentTripId();
     if (onTrip && !button) {
-      button = h('button', { id: 'dopame-tools-button', type: 'button', 'aria-label': tx().button, onClick: () => (panel ? close() : open()) }, '🧰 ' + tx().button);
+      button = h('button', { id: 'dopame-tools-button', type: 'button', 'aria-label': tx().button, title: tx().button, onClick: () => (panel ? close() : open()) }, icon('M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'), h('span', { class: 'd-label' }, tx().button), tx().sub ? h('small', { 'aria-hidden': 'true' }, tx().sub) : null);
       document.body.append(button);
     } else if (!onTrip && button) {
       close();

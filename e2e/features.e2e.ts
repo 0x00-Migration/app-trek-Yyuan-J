@@ -36,7 +36,7 @@ test('feature 1: budget guard (a red line, a warning, an alarm)', async ({ app, 
   await expect(tool(app!).getByText(/800 \/ 1000 CNY \(80%\)/)).toBeVisible({ timeout: 20000 })
   await expect(tool(app!).getByRole('progressbar')).toHaveAttribute('aria-valuenow', '80')
   await expect(tool(app!).getByText(/80%.*以上|More than 80/)).toBeVisible()
-  await expect(tool(app!).getByText(/food: 300 CNY \(38%\)/)).toBeVisible()
+  await expect(tool(app!).getByText(/(food|餐饮): 300 CNY \(38%\)/)).toBeVisible()
 
   // the other window spends 400 more: over the line, shown without touching the panel
   await call(app!, 'POST', `/trips/${trip.id}/budget`, { name: 'Hotel', category: 'accommodation', total_price: 400 })

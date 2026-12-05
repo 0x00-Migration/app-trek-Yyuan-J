@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-vfrPO-fZ.js";import{_ as t}from"./vendor-react-B0OdGgUs.js";import{i as n}from"./index-BsUmFEQy.js";var r=e(t(),1);function i(e){let t=n(e=>e.setContext);(0,r.useEffect)(()=>(t(e),()=>{n.getState().contextId===e&&t(null)}),[e,t])}function a({id:e}){return i(e),null}export{a as t};

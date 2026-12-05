@@ -1,0 +1,1 @@
+import{n as e}from"./react-markdown-FNsYRL0n.js";import{t}from"./lib-DxWbhUK5.js";import{m as n}from"./index-BsUmFEQy.js";import{n as r,r as i}from"./markdownSanitize-DGOCN1w_.js";import{t as a}from"./vendor-react-B0OdGgUs.js";var o=a();function s({children:a}){return(0,o.jsx)(e,{remarkPlugins:[n,t],rehypePlugins:i,components:r,children:a})}export{s as t};

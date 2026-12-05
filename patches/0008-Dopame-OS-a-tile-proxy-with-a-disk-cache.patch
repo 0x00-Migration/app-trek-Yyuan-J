@@ -1,0 +1,115 @@
+From 11665997c0d0d593c874d4295c0dc61160f7ad04 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 22:01:14 +0800
+Subject: [PATCH 8/8] Dopame OS: a tile proxy with a disk cache
+
+GET /dopame-tiles/:z/:x/:y.png fetches the tile from tile.openstreetmap.org with a User-Agent that names the app (the tile usage policy asks for one) and keeps it under <data>/tile-cache/.
+---
+ server/src/bootstrap.ts                  |  2 +
+ server/src/nest/platform/dopame-tiles.ts | 76 ++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 server/src/nest/platform/dopame-tiles.ts
+
+diff --git a/server/src/bootstrap.ts b/server/src/bootstrap.ts
+index 51b5fff09..dee661c69 100644
+--- a/server/src/bootstrap.ts
++++ b/server/src/bootstrap.ts
+@@ -14,6 +14,7 @@ import { MANAGED_PUBLIC_ROUTES } from './nest/managed/managed-ext.module';
+ import { PublicMediaService } from './nest/memories/public-media.service';
+ import { setupApiDocs } from './nest/platform/api-docs';
+ import { MCP_METADATA_MIDDLEWARE } from './nest/platform/mcp-metadata.middleware';
++import { applyDopameTiles } from './nest/platform/dopame-tiles';
+ import { applyPlatformUploads, applyPlatformStatic } from './nest/platform/platform.routes';
+ import { TrekWsAdapter } from './nest/realtime/trek-ws.adapter';
+ import { SettingsService } from './nest/settings/settings.service';
+@@ -148,6 +149,7 @@ export async function buildApp(): Promise<INestApplication> {
+   // instance is resolvable before init, and the handlers only *register* here —
+   // per-request resolution runs after app.init() completed the registry load.
+   // PublicMediaService hands anonymous viewers the location-free copies.
++  applyDopameTiles(instance);
+   applyPlatformUploads(instance, app.get(StorageService), orm, app.get(PublicMediaService));
+   // The SDK discovery router (+ its addon gate). Container-built so its deps
+   // are injected (same pre-init consumption bridge as httpConfig above), but
+diff --git a/server/src/nest/platform/dopame-tiles.ts b/server/src/nest/platform/dopame-tiles.ts
+new file mode 100644
+index 000000000..077833958
+--- /dev/null
++++ b/server/src/nest/platform/dopame-tiles.ts
+@@ -0,0 +1,76 @@
++import { resolveDataPaths } from '../../app-config/data-paths';
++
++import type { Express, Request, Response } from 'express';
++
++import fs from 'node:fs';
++import path from 'node:path';
++
++/**
++ * Dopame OS: map tiles through the app's own server.
++ *
++ * The raster basemap asks `/dopame-tiles/{z}/{x}/{y}.png`. The server fetches the tile from
++ * tile.openstreetmap.org with a User-Agent that names the application (the tile usage policy asks for
++ * one) and keeps it in `<data>/tile-cache/`, so a tile is fetched once and the map works again offline
++ * for the places that were looked at. The runtime's web view could not read the tile servers' answers
++ * itself (the body of the response ended early).
++ */
++const UPSTREAM = 'https://tile.openstreetmap.org';
++const USER_AGENT = 'TREK-for-Dopame-OS/5.2.2 (+https://github.com/0x00-Migration/app-trek-Yyuan-J)';
++const MAX_ZOOM = 19;
++const inflight = new Map<string, Promise<Buffer | null>>();
++
++function cacheFile(z: number, x: number, y: number): string {
++  return path.join(resolveDataPaths().dataDir, 'tile-cache', String(z), String(x), `${y}.png`);
++}
++
++async function fetchTile(z: number, x: number, y: number): Promise<Buffer | null> {
++  const file = cacheFile(z, x, y);
++  try {
++    return await fs.promises.readFile(file);
++  } catch {
++    /* not cached yet */
++  }
++  try {
++    const answer = await fetch(`${UPSTREAM}/${z}/${x}/${y}.png`, {
++      headers: { 'User-Agent': USER_AGENT, Referer: 'https://github.com/0x00-Migration/app-trek-Yyuan-J', Accept: 'image/png,image/*' },
++      signal: AbortSignal.timeout(15000),
++    });
++    if (!answer.ok) return null;
++    const bytes = Buffer.from(await answer.arrayBuffer());
++    // a PNG starts with this signature; anything else (an error page) is not kept
++    if (bytes.length < 100 || bytes.readUInt32BE(0) !== 0x89504e47) return null;
++    await fs.promises.mkdir(path.dirname(file), { recursive: true });
++    const temp = `${file}.${process.pid}.tmp`;
++    await fs.promises.writeFile(temp, bytes);
++    await fs.promises.rename(temp, file);
++    return bytes;
++  } catch {
++    return null;
++  }
++}
++
++export function applyDopameTiles(instance: Express): void {
++  instance.get('/dopame-tiles/:z/:x/:file', async (req: Request, res: Response) => {
++    const z = Number(req.params.z);
++    const x = Number(req.params.x);
++    const y = Number(/^(\d+)\.png$/.exec(String(req.params.file))?.[1]);
++    const limit = 2 ** z;
++    if (![z, x, y].every(Number.isInteger) || z < 0 || z > MAX_ZOOM || x < 0 || y < 0 || x >= limit || y >= limit) {
++      res.status(400).end();
++      return;
++    }
++    const key = `${z}/${x}/${y}`;
++    let pending = inflight.get(key);
++    if (!pending) {
++      pending = fetchTile(z, x, y).finally(() => inflight.delete(key));
++      inflight.set(key, pending);
++    }
++    const tile = await pending;
++    if (!tile) {
++      res.status(502).end();
++      return;
++    }
++    res.set({ 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400', 'Content-Length': String(tile.length) });
++    res.end(tile);
++  });
++}
+\ No newline at end of file

@@ -1,0 +1,27 @@
+From 6f67a0630ee1f730f92e8c150e7e3e497a6d2ddf Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 22:01:13 +0800
+Subject: [PATCH 7/8] Dopame OS: the raster map asks the app's own server for
+ tiles
+
+The web view of the runtime cannot read the tile servers' answers (the body ends early), so the raster basemap asks /dopame-tiles/{z}/{x}/{y}.png (see the next patch).
+---
+ client/src/constants/mapDefaults.ts | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/client/src/constants/mapDefaults.ts b/client/src/constants/mapDefaults.ts
+index c6cbd21fc..c24b98359 100644
+--- a/client/src/constants/mapDefaults.ts
++++ b/client/src/constants/mapDefaults.ts
+@@ -63,7 +63,10 @@ export const CYCLOSM_TILE_MAXZOOM = 20
+  * browsers refuse a context in the first place. Attribution is required and comes
+  * from attributionForTile(), which already reads this host as OpenStreetMap.
+  */
+-export const RASTER_FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
++// Dopame OS: the runtime's web view cannot read the tile servers' answers ("A payload reached EOF, but is not
++// complete"), and OpenStreetMap wants a User-Agent of the application. The tiles come through the app's own server,
++// which asks tile.openstreetmap.org for them and keeps a copy on disk (server/src/nest/platform/dopame-tiles.ts).
++export const RASTER_FALLBACK_TILE_URL = '/dopame-tiles/{z}/{x}/{y}.png'
+ export const RASTER_FALLBACK_MAX_ZOOM = 19
+ 
+ // OpenFreeMap, the default basemap since CARTO began watermarking keyless tiles

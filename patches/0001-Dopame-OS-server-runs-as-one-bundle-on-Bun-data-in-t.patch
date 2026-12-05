@@ -1,7 +1,7 @@
 From f24185339be785be479bcc756c2ce3ea32bb02f6 Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 19:18:21 +0800
-Subject: [PATCH 1/7] Dopame OS: server runs as one bundle on Bun, data in the
+Subject: [PATCH 1/8] Dopame OS: server runs as one bundle on Bun, data in the
  app's folder
 
 Data (database, keys, uploads, logs) goes under TREK_DATA_ROOT, the read-only install folder cannot be written. The migrations and seeders are listed in code (db/dopame-lists.ts, written by the build) because the bundle has no migrations directory. No random admin is seeded (TREK_NO_BOOTSTRAP_ADMIN): nobody reads the log in a window, the first account registered becomes the admin. TREK_PERSIST_COOKIES: the web view drops session cookies on reload.

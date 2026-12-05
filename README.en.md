@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-> Status: migration finished, waiting for the organisers' review. `acdev check` and `acdev build` (acdev 1.2.3) pass, and the 13 end-to-end tests pass twice in a row in the real runtime (see "End-to-end tests").
+> Status: migration finished, waiting for the organisers' review. `acdev check` and `acdev build` (acdev 1.2.3) pass, and the 15 end-to-end tests pass twice in a row in the real runtime (see "End-to-end tests").
 
 [TREK](https://github.com/liketrek/TREK) as a Dopame app. TREK is a self-hosted trip planner: create trips, put places on days, keep bookings and a budget, make packing lists, and edit together (or in two windows) with every change visible to the others at once. What runs here is TREK's whole server (NestJS + MikroORM), not a rewrite. The data stays on this computer: no sign-up on the internet, no Docker.
 
@@ -45,7 +45,7 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ and web/
 | Backend entry | `src/server.js` | Sets the environment so that the server writes into `ACDE_APP_DATA`, then starts `trek/server.cjs` |
 | SQLite adapter | `src/shims/better-sqlite3.js` | The `better-sqlite3` interface TREK uses, on Bun's own `bun:sqlite`; the bundler puts it in place of the package |
 | Waiting for the backend | `src/page/dopame-boot.js` | The page is a static file and shows at once when the window opens; the backend needs a few seconds the first time (it loads the server and sets up the database). The build turns TREK's entry script into a "to start" script; this one starts it when `/api/health` answers, and until then the page says "TREK is starting…" |`n| Agent actions | `src/page/dopame-actions.js` | 20 actions, answered through `acde:actions` |
-| New features | `src/page/dopame-tools.js` | The "Trip tools" button at the lower right of every trip page, four new features |
+| New features | `src/page/dopame-tools.js` | The "Trip tools" button in the tab row at the upper right of every trip page, four new features |
 | Shared logic | `src/page/dopame-core.js` | Calls to TREK's REST API, the algorithms of the four new features, the in-page confirm dialog, external links and the second window |
 | Action list | `scripts/actions.mjs` | The names, descriptions and parameters of the actions live only here; it generates `actions` in `acde.config.jsonc` and the table below |
 
@@ -61,7 +61,8 @@ The pages are static files of the package, not sent by the server while running:
 | 0004 | The "what's new" notice is not requested | It is a full-window card about the TREK project's phone apps and donations, shown on every fresh data folder over the first page. Security and maintenance notices are still fetched |
 | 0005 | The five questions TREK asked with `confirm()` (empty the file trash, delete a file for good, clear the packed items, remove a journey contributor, delete a user) are asked in a dialog of the page | The web pages of Dopame have no browser dialogs: `confirm()` answers false at once, so these buttons did nothing |
 | 0006 | Names for the password eye of the login page and the emoji and send buttons of the trip chat | These three icon buttons had no name, so the agent (and a screen reader) saw only "button" |
-| 0007 | The raster map fallback uses `tile.openstreetmap.de` | `tile.openstreetmap.org` answers the runtime's web view with an "access blocked" picture; `.de` is one of TREK's own tile presets |
+| 0007 | The raster map fallback asks the app's own server for tiles: `/dopame-tiles/{z}/{x}/{y}.png` | The runtime's web view cannot read OpenStreetMap tile bodies to the end ("payload reached EOF"), so the tiles stayed empty and the map was plain grey; `tile.openstreetmap.de` is not used any more |
+| 0008 | A new tile proxy, `server/src/nest/platform/dopame-tiles.ts`, with a disk cache | The app's server fetches tiles from `tile.openstreetmap.org` with a proper User-Agent, checks the PNG header, stores them in `tile-cache/` in the app data folder (no network needed the next time) and answers 502 when the fetch fails |
 
 ### Programs shipped and how they talk
 
@@ -93,13 +94,13 @@ No other program, no service to install. The database is SQLite (`bun:sqlite`), 
    - Press "Budget" → "Add expense", fill the name and the amount → "Add expense".
    - Check: both tabs show the new entries and the budget total changes.
 4. **Two windows edit one trip and see the changes live**
-   - Window A shows a trip. Press the "Trip tools" button at the lower right, then "⧉ Open this trip in a new window" in the title bar (the agent can call `open_trip_in_new_window`): the second window opens on the same trip.
+   - Window A shows a trip. Press the "Trip tools" button in the tab row at the upper right, then the "Open in new window" icon button in the title bar (the agent can call `open_trip_in_new_window`): the second window opens on the same trip.
    - In window B add a place or an expense.
    - Check: window A shows it within a few seconds with no reload (WebSocket), and the other way round.
 
 ## New features
 
-All four are in the "Trip tools" panel at the lower right of a trip page (four tabs), each with a UI, an agent action and end-to-end tests.
+All four are in the "Trip tools" panel (button in the tab row at the upper right of a trip page) (four tabs), each with a UI, an agent action and end-to-end tests.
 
 1. **Budget guard**: sets a ceiling for what the trip may cost (in the trip's currency). It shows what is spent, what is left, the percentage of the line, the share per category and what a day may cost; a warning from 80 %, an alarm over the line. When another window (or the agent) records a new expense, the panel refreshes by itself within seconds. The line is kept with the account's settings, so two windows share it.
    - Check: record 800 of expenses in a trip → Trip tools → "Budget guard", enter 1000 → "Save red line": it shows "Spent 800 / 1000 CNY (80%)" and the yellow warning; record 400 more: "Over the red line!" and "Over by 200 CNY".
@@ -195,14 +196,28 @@ The tests in `e2e/` run in the real runtime, each from an empty data folder (so 
 | | place import | Five pasted lines (a duplicate and bad coordinates among them): three imported, two skipped, a place on day 1 and on day 2, shown in the planner at once; `import_places` |
 | | smart packing | Tick two kinds of trip, preview, add, the preview then has 0 items; `suggest_packing` |
 | | day pace check | Flags for an empty day, a crowded day and a booking clash, "Sort by shortest route" changes the order and shortens the distance; `check_day_pace` |
+| `look.e2e.ts` | how the map and the tool box look (one test each at 1280x800 and 800x600) | At least one map tile image has loaded (`naturalWidth > 0`); the tool box button covers neither the map attribution nor a tab; the panel and its four tabs are inside the window, with no horizontal overflow, nothing wider than the panel, and no cover over the attribution; the screenshots go to `docs/screenshots/` |
 | `persist.e2e.ts` | data survives a restart | Start the app, register, add a trip, place, booking, budget item and red line, quit; start again on the same data folder: all of it is there, the account is still the administrator |
 
 ```sh
-acdev test
+acdev test --workers 1
 ```
 
-**Two windows**: the single-app session of `acdev test` has one app window and cannot open a second one. So "the other window" of core function 4 is a second client: it uses the page's own `fetch` and `WebSocket` on the same backend, which is what a second TREK window sends and receives. A real second window is opened in Dopame with `open_trip_in_new_window` (the "⧉" button in the title bar of the Trip tools).
+Run with `--workers 1` (one file at a time) all 15 tests passed twice in a row. With the default parallel run (four files at once) one or two of the 15 tests now and then fail under machine load (the page reloads in the middle of a test, or a wait times out) and pass when run again; the 13 tests without `look.e2e.ts` passed in parallel. The cause was not found.
 
+**Two windows**: the single-app session of `acdev test` has one app window and cannot open a second one. So "the other window" of core function 4 is a second client: it uses the page's own `fetch` and `WebSocket` on the same backend, which is what a second TREK window sends and receives. A real second window is opened in Dopame with `open_trip_in_new_window` (the "Open in new window" icon button in the title bar of the Trip tools).
+
+## Screenshots
+
+Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600, in `docs/screenshots/`:
+
+| What | 1280x800 | 800x600 |
+|---|---|---|
+| Trip page (map with tiles, tool box button in the tab row) | `trip-1280x800.png` | `trip-800x600.png` |
+| Tool box: budget guard | `tools-budget-guard-1280x800.png` | `tools-budget-guard-800x600.png` |
+| Tool box: place import | `tools-import-places-1280x800.png` | `tools-import-places-800x600.png` |
+| Tool box: smart packing | `tools-smart-packing-1280x800.png` | `tools-smart-packing-800x600.png` |
+| Tool box: day pace check | `tools-day-pace-1280x800.png` | `tools-day-pace-800x600.png` |
 ## Differences from the original
 
 - All data is in the app's data folder; there is no Docker, no environment variables and no random password in a log; the first account registered is the administrator.
@@ -213,8 +228,9 @@ acdev test
 
 ## Known issues
 
-- The map tiles, the place search (Nominatim) and the exchange rates need a network. Without one the map is blank; trips, places, bookings and the budget work as usual, and a place can be added with its coordinates.
+- The map tiles come through the app's own server: a place needs the network the first time and is then read from `tile-cache/` in the app data folder. The place search (Nominatim) and the exchange rates need a network too. Without a network and without cached tiles the map is blank; trips, places, bookings and the budget work as usual, and a place can be added with its coordinates.
 - The red line is kept per account: another account does not see it.
+- If the window is resized from 1280x800 to 800x600 in the same session after the tool box was used, the page goes blank and reloads (opening at 800x600 directly is fine), so `look.e2e.ts` has one test per size. The cause was not found.
 - `open_trip_in_new_window` cannot open a second window in the single-window session of `acdev test`.
 
 ## License

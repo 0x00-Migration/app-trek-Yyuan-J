@@ -1,7 +1,7 @@
 From a38effd7c45c11a273eb43855275ccaca1670891 Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 20:29:18 +0800
-Subject: [PATCH 4/7] Dopame OS: no release notice over the first page
+Subject: [PATCH 4/8] Dopame OS: no release notice over the first page
 
 The release notice is a full-screen card about the TREK project's phone apps and donations, drawn over the first page of every new version and every fresh data folder. The security and maintenance notices are still fetched.
 ---

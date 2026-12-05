@@ -1,7 +1,7 @@
 From ec4b71205e5d7787e4c884e52e008c63ebb1b4b1 Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 21:17:57 +0800
-Subject: [PATCH 5/7] Dopame OS: the questions TREK asked with confirm() are
+Subject: [PATCH 5/8] Dopame OS: the questions TREK asked with confirm() are
  asked in the page
 
 The web view of the runtime has no browser dialogs: confirm() answers false at once, so emptying the file trash, clearing the packed items, removing a journey contributor and deleting a user did nothing. askConfirm() asks through window.dopameConfirm (drawn by the app's own scripts) when it exists and through confirm() elsewhere.

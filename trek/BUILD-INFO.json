@@ -9,6 +9,7 @@
     "0004-Dopame-OS-no-release-notice-over-the-first-page.patch",
     "0005-Dopame-OS-the-questions-TREK-asked-with-confirm-are-.patch",
     "0006-Dopame-OS-names-for-three-icon-only-buttons.patch",
-    "0007-Dopame-OS-raster-map-fallback-on-the-German-OpenStre.patch"
+    "0007-Dopame-OS-the-raster-map-asks-the-app-s-own-server-f.patch",
+    "0008-Dopame-OS-a-tile-proxy-with-a-disk-cache.patch"
   ]
 }

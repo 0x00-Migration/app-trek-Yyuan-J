@@ -1,7 +1,7 @@
 From 5c19beefdeaa53d403377fbb56923a6cd0963172 Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 21:20:51 +0800
-Subject: [PATCH 6/7] Dopame OS: names for three icon-only buttons
+Subject: [PATCH 6/8] Dopame OS: names for three icon-only buttons
 
 The password eye of the login page and the emoji and send buttons of the trip chat had no accessible name, so the system agent (and a screen reader) saw 'button' and nothing else.
 ---

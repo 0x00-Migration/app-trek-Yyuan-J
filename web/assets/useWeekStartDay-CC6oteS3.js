@@ -1,0 +1,1 @@
+import{i as e}from"./settingsStore-D3XPayxS.js";import{n as t}from"./calendarWeek-DhDxiLge.js";function n(){return t(e(e=>e.settings.week_start))}export{n as t};
