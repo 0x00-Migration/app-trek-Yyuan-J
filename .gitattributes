@@ -1,0 +1,2 @@
+# Never convert line endings: patches, the built bundle and the web pages are committed byte for byte.
+* -text

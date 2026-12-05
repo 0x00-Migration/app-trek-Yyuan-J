@@ -1,0 +1,1 @@
+var e=e=>Number.isInteger(e)?String(e):e.toFixed(1);export{e as t};

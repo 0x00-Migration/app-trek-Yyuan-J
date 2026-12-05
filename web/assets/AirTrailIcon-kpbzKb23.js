@@ -1,0 +1,1 @@
+import"./rolldown-runtime-vfrPO-fZ.js";import{_ as e,t}from"./vendor-react-B0OdGgUs.js";import{n}from"./DawarichIcon-BIfhrrmZ.js";e();var r=t();function i(e){return(0,r.jsx)(n,{src:`/brands/airtrail.svg`,...e})}export{i as t};

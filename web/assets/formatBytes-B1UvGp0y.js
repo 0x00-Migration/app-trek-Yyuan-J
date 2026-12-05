@@ -1,0 +1,1 @@
+var e=[`B`,`KB`,`MB`,`GB`,`TB`];function t(t){if(t<1024)return`${Math.round(t)} B`;let n=t,r=0;for(;n>=1024&&r<e.length-1;)n/=1024,r+=1;return`${n.toFixed(1)} ${e[r]}`}export{t};

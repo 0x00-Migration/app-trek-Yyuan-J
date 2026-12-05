@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="/dopame-actions.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>TREK</title>
+
+    <!-- Pre-paint appearance (FOUC fix). External classic script so it runs
+         before first paint AND complies with the prod CSP (script-src 'self'). -->
+    <script src="/theme-boot.js"></script>
+    <!-- Recovers a shell whose entry module cannot load (#2524). Classic for the
+         same reasons, and ahead of the entry, which it has to watch. -->
+    <script src="/shell-guard.js"></script>
+
+    <!-- PWA / iOS -->
+    <meta name="theme-color" content="#09090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="TREK" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180x180.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+
+    <!-- Fonts are bundled from @fontsource in src/main.tsx, see the note there. -->
+    <script type="module" crossorigin src="/assets/index-ImsnkFV6.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-vfrPO-fZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-B0OdGgUs.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-core-9NeJX10N.js">
+    <link rel="modulepreload" crossorigin href="/assets/networkMode-2KmDKmHB.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-Df2lF_67.js">
+    <link rel="modulepreload" crossorigin href="/assets/platform-DQ2-nkjr.js">
+    <link rel="modulepreload" crossorigin href="/assets/definitions-DlpntO5o.js">
+    <link rel="modulepreload" crossorigin href="/assets/client-BO0_QnJ3.js">
+    <link rel="modulepreload" crossorigin href="/assets/tilePrefetcher-Djje4FNu.js">
+    <link rel="modulepreload" crossorigin href="/assets/settingsStore-BJb5c9r5.js">
+    <link rel="modulepreload" crossorigin href="/assets/formatters-G82Xo01d.js">
+    <link rel="modulepreload" crossorigin href="/assets/useExchangeRates-etKppdP5.js">
+    <link rel="modulepreload" crossorigin href="/assets/placePrefetcher-D298bsbe.js">
+    <link rel="modulepreload" crossorigin href="/assets/localDate-DGYbK6Q5.js">
+    <link rel="modulepreload" crossorigin href="/assets/authStore-BAz4FD-V.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-eHq4juAM.js">
+    <link rel="modulepreload" crossorigin href="/assets/definitions-BdWVgBTV.js">
+    <link rel="modulepreload" crossorigin href="/assets/haptics-Dg1Vbj6V.js">
+    <link rel="modulepreload" crossorigin href="/assets/TranslationContext-DCGVqyP0.js">
+    <link rel="modulepreload" crossorigin href="/assets/i18n-CfLCbUKt.js">
+    <link rel="modulepreload" crossorigin href="/assets/esm-DUYno-rD.js">
+    <link rel="modulepreload" crossorigin href="/assets/Toast-rAlq6i8n.js">
+    <link rel="modulepreload" crossorigin href="/assets/useDiscardGuard-BFMGxT21.js">
+    <link rel="modulepreload" crossorigin href="/assets/Tooltip-D6UkDYqB.js">
+    <link rel="modulepreload" crossorigin href="/assets/collectionStatus-DDIzUO35.js">
+    <link rel="modulepreload" crossorigin href="/assets/placeSearch-gGnISU1e.js">
+    <link rel="modulepreload" crossorigin href="/assets/PluginIcon-kh2kq1ZP.js">
+    <link rel="modulepreload" crossorigin href="/assets/journeyStore-4YUxiCOQ.js">
+    <link rel="modulepreload" crossorigin href="/assets/assistantChatKey-6m0YJhSf.js">
+    <link rel="modulepreload" crossorigin href="/assets/assistantStore-yHZ9fk_9.js">
+    <link rel="modulepreload" crossorigin href="/assets/mailInboxOpener-CD_zFSCH.js">
+    <link rel="modulepreload" crossorigin href="/assets/lib-yxQfnXsE.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-0pbKx6CR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

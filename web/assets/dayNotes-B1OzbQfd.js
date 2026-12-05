@@ -1,0 +1,1 @@
+function e(e){let t=(e||``).trim(),n=t.match(/^([01]?\d|2[0-3]):[0-5]\d/);return n?{time:n[0],detail:t.slice(n[0].length).replace(/^[\s·,;:–—-]+/,``)}:{time:null,detail:t}}export{e as t};

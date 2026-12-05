@@ -1,0 +1,1 @@
+function e(){return typeof navigator<`u`&&/Mac|iPhone|iPad|iPod/.test(navigator.userAgent)}export{e as t};

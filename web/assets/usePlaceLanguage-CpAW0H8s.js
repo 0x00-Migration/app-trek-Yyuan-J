@@ -1,0 +1,1 @@
+import{n as e}from"./TranslationContext-DCGVqyP0.js";import"./i18n-CfLCbUKt.js";import{i as t}from"./settingsStore-BJb5c9r5.js";function n(e,t){return t?.trim()?t.trim():e}function r(){let{language:r}=e();return n(r,t(e=>e.settings.place_language))}export{r as t};

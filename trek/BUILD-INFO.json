@@ -1,0 +1,9 @@
+{
+  "upstream": "https://github.com/liketrek/TREK",
+  "tag": "v5.2.2",
+  "commit": "a4446f16bed4",
+  "patches": [
+    "0001-Dopame-OS-server-runs-as-one-bundle-on-Bun-data-in-t.patch",
+    "0002-Dopame-OS-no-service-worker-seven-languages.patch"
+  ]
+}

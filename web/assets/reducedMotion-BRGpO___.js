@@ -1,0 +1,1 @@
+function e(){return typeof window>`u`||document.documentElement.hasAttribute(`data-reduce-motion`)||(window.matchMedia?.(`(prefers-reduced-motion: reduce)`).matches??!1)}export{e as t};

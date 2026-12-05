@@ -1,0 +1,1 @@
+import{Bs as e,t}from"./vendor-icons-eHq4juAM.js";import{t as n}from"./vendor-react-B0OdGgUs.js";var r=n(),i=/^[A-Z][A-Za-z0-9]*$/;function a(n){return!n||!i.test(n)?e:t[n]??e}function o({name:e,size:t=20,className:n,style:i}){let o=a(e);return(0,r.jsx)(o,{size:t,className:n,style:i})}export{a as n,o as t};

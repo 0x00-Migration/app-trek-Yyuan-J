@@ -1,0 +1,1 @@
+function e(e,t){return i([e.name,e.address,e.description,e.notes],t)}var t=RegExp(`[̀-ͯ]`,`g`),n={ß:`ss`,ø:`o`,æ:`ae`,œ:`oe`,ł:`l`,đ:`d`,ð:`d`,þ:`th`,ı:`i`};function r(e){return e.toLocaleLowerCase().normalize(`NFD`).replace(t,``).replace(/[ßøæœłđðþı]/g,e=>n[e]??e).normalize(`NFC`)}function i(e,t){let n=r(t.trim());return!n||e.some(e=>!!e&&r(e).includes(n))}export{i as n,e as t};

@@ -1,0 +1,1 @@
+function e(e,t){let n=(t.lat-e.lat)*Math.PI/180,r=(t.lng-e.lng)*Math.PI/180,i=e.lat*Math.PI/180,a=t.lat*Math.PI/180,o=Math.sin(n/2)**2+Math.cos(i)*Math.cos(a)*Math.sin(r/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(o)))}function t(t,n){return e(t,n)<=150}export{t as n,e as t};

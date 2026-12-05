@@ -1,0 +1,1 @@
+function e(e,t,n){let r=t instanceof Error?t.message:``,i=e(r);return i&&i!==r?i:e(n)}export{e as t};

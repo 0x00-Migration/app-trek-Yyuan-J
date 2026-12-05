@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-core-9NeJX10N.js";var t=e(()=>({open:!1})),n=()=>t.setState({open:!0}),r=()=>t.setState({open:!1});export{n,t as r,r as t};
