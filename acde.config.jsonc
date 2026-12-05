@@ -2,16 +2,15 @@
   "$schema": "./acde.config.schema.json",
   // TREK (https://github.com/liketrek/TREK) for Dopame OS: a collaborative trip planner.
   // The backend (src/server.js) runs the real TREK server (NestJS + MikroORM on bun:sqlite),
-  // bundled by scripts/build.mjs into trek/ from upstream/ + patches/, and it serves the pages too,
-  // so the entry is "/".
+  // bundled by scripts/build.mjs into trek/ from upstream/ + patches/. The pages of TREK are static files in web/
   "type": "app",
   "id": "trek",
   "label": "TREK",
   "description": "A collaborative trip planner: trips with days and places, bookings, budget, packing lists and live editing together.",
   "icon": "icon.svg",
   "framework": "none",
-  "entry": "/",
-  // The pages are static files of the package (a module must be a local file), the server answers /api, /ws and uploads.
+  "entry": "web/index.html",
+  // (a module must be a local file); the server answers /api, /ws, the uploads and the deep links of the page.
   "public": "web",
   "size": [1280, 820],
   // Two windows of the app edit the same trips and see each other's changes live.

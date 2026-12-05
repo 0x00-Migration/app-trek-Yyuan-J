@@ -158,7 +158,11 @@ async function assemble() {
   // The scripts of src/page/ run next to TREK's own entry: the actions of the system agent and the tool box.
   for (const file of readdirSync(join(ROOT, 'src', 'page'))) cpSync(join(ROOT, 'src', 'page', file), join(web, file));
   let html = readFileSync(join(web, 'index.html'), 'utf8');
-  const scripts = ['dopame-core.js', 'dopame-actions.js', 'dopame-tools.js'].map((f) => `<script src="/${f}"></script>`).join('\n    ');
+  const scripts = ['dopame-boot.js', 'dopame-core.js', 'dopame-actions.js', 'dopame-tools.js'].map((f) => `<script src="/${f}"></script>`).join('\n    ');
+  // The entry module waits for the backend (src/page/dopame-boot.js starts it); the page itself is a static file.
+  const entryScript = /<script type="module"([^>]*) src="(\/assets\/index-[^"]+\.js)"([^>]*)><\/script>/;
+  if (!entryScript.test(html)) throw new Error('index.html: the entry module of TREK was not found');
+  html = html.replace(entryScript, '<script type="dopame-deferred-module"$1 src="$2"$3></script>');
   html = html.replace(/<script[^>]*registerSW[^>]*><\/script>\s*/g, '').replace('<head>', `<head>\n    ${scripts}`);
   writeFileSync(join(web, 'index.html'), html);
   writeFileSync(join(trek, 'server', 'public', 'index.html'), html);

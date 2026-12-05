@@ -39,12 +39,12 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ and web/
 
 | Part | File | What it does |
 |---|---|---|
-| Pages | `web/` (built by `scripts/build.mjs`) | The build of TREK's client (React + Vite) plus three scripts from `src/page/`. The config has `"public": "web"` and `"entry": "/"` |
+| Pages | `web/` (built by `scripts/build.mjs`) | The build of TREK's client (React + Vite) plus four scripts from `src/page/`. The config has `"public": "web"` and `"entry": "web/index.html"` |
 | Server | `trek/server.cjs` (built by `scripts/build.mjs`) | TREK's server and every package it uses, bundled into one file with esbuild (about 17 MB) |
 | Data files of the server | `trek/server/assets/` | The airport table, the world map borders and the other files the server reads while it runs |
 | Backend entry | `src/server.js` | Sets the environment so that the server writes into `ACDE_APP_DATA`, then starts `trek/server.cjs` |
 | SQLite adapter | `src/shims/better-sqlite3.js` | The `better-sqlite3` interface TREK uses, on Bun's own `bun:sqlite`; the bundler puts it in place of the package |
-| Agent actions | `src/page/dopame-actions.js` | 20 actions, answered through `acde:actions` |
+| Waiting for the backend | `src/page/dopame-boot.js` | The page is a static file and shows at once when the window opens; the backend needs a few seconds the first time (it loads the server and sets up the database). The build turns TREK's entry script into a "to start" script; this one starts it when `/api/health` answers, and until then the page says "TREK is starting…" |`n| Agent actions | `src/page/dopame-actions.js` | 20 actions, answered through `acde:actions` |
 | New features | `src/page/dopame-tools.js` | The "Trip tools" button at the lower right of every trip page, four new features |
 | Shared logic | `src/page/dopame-core.js` | Calls to TREK's REST API, the algorithms of the four new features, the in-page confirm dialog, external links and the second window |
 | Action list | `scripts/actions.mjs` | The names, descriptions and parameters of the actions live only here; it generates `actions` in `acde.config.jsonc` and the table below |

@@ -39,12 +39,12 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 
 | 部分 | 文件 | 做什么 |
 |---|---|---|
-| 页面 | `web/`（由 `scripts/build.mjs` 构建） | TREK 客户端（React + Vite）的构建结果，加上 `src/page/` 里的三个脚本。配置里是 `"public": "web"`、`"entry": "/"` |
+| 页面 | `web/`（由 `scripts/build.mjs` 构建） | TREK 客户端（React + Vite）的构建结果，加上 `src/page/` 里的四个脚本。配置里是 `"public": "web"`、`"entry": "web/index.html"` |
 | 服务 | `trek/server.cjs`（由 `scripts/build.mjs` 构建） | TREK 服务端和它用到的所有包，用 esbuild 打成一个文件（约 17 MB） |
 | 服务的数据文件 | `trek/server/assets/` | 机场表、世界地图边界等服务运行时读的文件 |
 | 后端入口 | `src/server.js` | 设好环境变量，让服务把数据写进 `ACDE_APP_DATA`，再启动 `trek/server.cjs` |
 | SQLite 适配 | `src/shims/better-sqlite3.js` | 用 Bun 自带的 `bun:sqlite` 实现 TREK 用的 `better-sqlite3` 接口，打包时替换进去 |
-| 总管能调用 | `src/page/dopame-actions.js` | 20 个 action，通过 `acde:actions` 回答 |
+| 等后端 | `src/page/dopame-boot.js` | 页面是静态文件，窗口一打开就显示；后端第一次要几秒起来（加载服务、建数据库）。构建时把 TREK 的入口脚本改成「待启动」，这个脚本等 `/api/health` 有回答再启动它，在那之前页面上写着「TREK 正在启动…」 |`n| 总管能调用 | `src/page/dopame-actions.js` | 20 个 action，通过 `acde:actions` 回答 |
 | 新功能 | `src/page/dopame-tools.js` | 每个行程页右下角的「旅行工具箱」，四个新功能 |
 | 共用逻辑 | `src/page/dopame-core.js` | 请求 TREK 的 REST 接口、四个新功能的算法、应用内确认对话框、外链和新窗口 |
 | 动作清单 | `scripts/actions.mjs` | action 的名字、说明、参数只写在这一处，生成 `acde.config.jsonc` 里的 `actions` 和本文的动作表 |
