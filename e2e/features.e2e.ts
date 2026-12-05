@@ -44,10 +44,11 @@ test('feature 1: budget guard (a red line, a warning, an alarm)', async ({ app, 
   await expect(tool(app!).getByText(/(超出|Over by) 200 CNY/)).toBeVisible()
 
   // the same through the action: set a higher line, read the state
-  const state = await run(acde, 'budget_guard', { tripId: trip.id, cap: 2000 })
+  await run(acde, 'set_budget_cap', { tripId: trip.id, cap: 2000 })
+  const state = await run(acde, 'budget_guard', { tripId: trip.id })
   expect(state).toMatchObject({ cap: 2000, spent: 1200, remaining: 800, percent: 60, status: 'ok', currency: 'CNY' })
   expect(state.categories[0]).toMatchObject({ name: 'transport', amount: 500 })
-  expect((await run(acde, 'budget_guard', { tripId: trip.id, cap: 0 })).status).toBe('no_cap')
+  expect((await run(acde, 'set_budget_cap', { tripId: trip.id, cap: 0 })).status).toBe('no_cap')
 }, { timeout: 300000 })
 
 test('feature 2: import places from pasted lines', async ({ app, acde }) => {
@@ -140,4 +141,8 @@ test('feature 4: day pace check', async ({ app, acde }) => {
   expect(after.names).toEqual(['A north', 'C north', 'D south', 'B south'])
   expect(after.km).toBeLessThan(before.km)
   expect(after.savesKm).toBeLessThan(0.2)
+  // optimize_day is the same reorder as the button: on a day that is already in the shorter order it changes nothing
+  const again = await run(acde, 'optimize_day', { tripId: trip.id, day: 1 })
+  expect(again.applied.day).toBe(1)
+  expect(again.days[0].names).toEqual(after.names)
 }, { timeout: 300000 })

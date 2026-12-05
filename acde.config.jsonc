@@ -434,7 +434,28 @@
     },
     {
       "name": "budget_guard",
-      "description": "Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Pass cap to set the red line (0 removes it).",
+      "description": "Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Changes nothing; set_budget_cap sets the red line.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "set_budget_cap",
+      "description": "Budget guard (new feature): set the red line of the trip in the trip currency; 0 removes it. It overwrites the red line the trip has now. Returns the same report as budget_guard.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -450,9 +471,13 @@
           }
         },
         "required": [
-          "tripId"
+          "tripId",
+          "cap"
         ],
         "additionalProperties": false
+      },
+      "annotations": {
+        "destructive": true
       }
     },
     {
@@ -517,7 +542,28 @@
     },
     {
       "name": "check_day_pace",
-      "description": "Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Pass optimize_day to apply the shorter order to that day.",
+      "description": "Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Changes nothing; optimize_day applies the shorter order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "optimize_day",
+      "description": "Day pace check (new feature): reorder the stops of one day into the shorter order check_day_pace shows. It replaces the order the day has now. Returns the check_day_pace report after the change, with what was applied.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -526,16 +572,20 @@
             "minimum": 1,
             "description": "Id of the trip (list_trips gives them)"
           },
-          "optimize_day": {
+          "day": {
             "type": "integer",
             "minimum": 1,
-            "description": "Day number to reorder"
+            "description": "Day number to reorder (1 is the first day)"
           }
         },
         "required": [
-          "tripId"
+          "tripId",
+          "day"
         ],
         "additionalProperties": false
+      },
+      "annotations": {
+        "destructive": true
       }
     }
   ],

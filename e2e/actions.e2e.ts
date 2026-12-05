@@ -116,13 +116,17 @@ test('actions: the action table of the README holds, step by step', async ({ app
   expect(overview.budget.total).toBe(180.5)
   expect(overview.bookings).toHaveLength(1)
   // 16-19: the four new features
-  expect(await run(acde, 'budget_guard', { tripId: trip.id, cap: 200 })).toMatchObject({ spent: 180.5, percent: 90, status: 'warning' })
+  expect(await run(acde, 'set_budget_cap', { tripId: trip.id, cap: 200 })).toMatchObject({ spent: 180.5, percent: 90, status: 'warning' })
+  expect(await run(acde, 'budget_guard', { tripId: trip.id })).toMatchObject({ cap: 200, spent: 180.5, percent: 90, status: 'warning' })
   const imported = await run(acde, 'import_places', { tripId: trip.id, text: 'Nishiki Market | 35.005, 135.765 | 第3天\nGion | 35.0037, 135.7788' })
   expect(imported.added).toHaveLength(2)
   const packing = await run(acde, 'suggest_packing', { tripId: trip.id, scenarios: ['abroad', 'family'], apply: true })
   expect(packing.added.length).toBeGreaterThan(15)
   const pace = await run(acde, 'check_day_pace', { tripId: trip.id })
   expect(pace.days).toHaveLength(4)
+  const optimized = await run(acde, 'optimize_day', { tripId: trip.id, day: 1 })
+  expect(optimized.applied.day).toBe(1)
+  expect(optimized.days).toHaveLength(4)
   // 20: a second window; this single-app test session cannot open one, so it answers with an error
   const second: any = await acde.action('trek', 'open_trip_in_new_window', { tripId: trip.id })
   expect(second.ok === true || typeof second.error?.message === 'string').toBe(true)

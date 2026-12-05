@@ -253,9 +253,14 @@
     },
 
     async budget_guard(args) {
+      return T().budgetGuard(tripIdOf(args));
+    },
+
+    async set_budget_cap(args) {
       const id = tripIdOf(args);
-      const cap = args.cap === undefined ? undefined : Number(args.cap) === 0 ? null : Number(args.cap);
-      return T().budgetGuard(id, cap);
+      const cap = Number(need(args.cap, 'cap'));
+      if (!(cap >= 0)) throw invalid('cap must be a number of 0 or more');
+      return T().budgetGuard(id, cap === 0 ? null : cap);
     },
 
     async import_places(args) {
@@ -268,8 +273,14 @@
     },
 
     async check_day_pace(args) {
+      return T().dayPace(tripIdOf(args));
+    },
+
+    async optimize_day(args) {
       const id = tripIdOf(args);
-      const applied = args.optimize_day ? await T().applyBetterOrder(id, args.optimize_day) : null;
+      const day = Number(need(args.day, 'day'));
+      if (!Number.isInteger(day) || day < 1) throw invalid('day must be a day number (1 is the first day)');
+      const applied = await T().applyBetterOrder(id, day);
       const report = await T().dayPace(id);
       return { ...report, applied };
     },

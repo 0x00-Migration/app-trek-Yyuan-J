@@ -44,7 +44,8 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ and web/
 | Data files of the server | `trek/server/assets/` | The airport table, the world map borders and the other files the server reads while it runs |
 | Backend entry | `src/server.js` | Sets the environment so that the server writes into `ACDE_APP_DATA`, then starts `trek/server.cjs` |
 | SQLite adapter | `src/shims/better-sqlite3.js` | The `better-sqlite3` interface TREK uses, on Bun's own `bun:sqlite`; the bundler puts it in place of the package |
-| Waiting for the backend | `src/page/dopame-boot.js` | The page is a static file and shows at once when the window opens; the backend needs a few seconds the first time (it loads the server and sets up the database). The build turns TREK's entry script into a "to start" script; this one starts it when `/api/health` answers, and until then the page says "TREK is starting…" |`n| Agent actions | `src/page/dopame-actions.js` | 20 actions, answered through `acde:actions` |
+| Waiting for the backend | `src/page/dopame-boot.js` | The page is a static file and shows at once when the window opens; the backend needs a few seconds the first time (it loads the server and sets up the database). The build turns TREK's entry script into a "to start" script; this one starts it when `/api/health` answers, and until then the page says "TREK is starting…" |
+| Agent actions | `src/page/dopame-actions.js` | 22 actions, answered through `acde:actions` |
 | New features | `src/page/dopame-tools.js` | The "Trip tools" button in the tab row at the upper right of every trip page, four new features |
 | Shared logic | `src/page/dopame-core.js` | Calls to TREK's REST API, the algorithms of the four new features, the in-page confirm dialog, external links and the second window |
 | Action list | `scripts/actions.mjs` | The names, descriptions and parameters of the actions live only here; it generates `actions` in `acde.config.jsonc` and the table below |
@@ -104,7 +105,7 @@ All four are in the "Trip tools" panel (button in the tab row at the upper right
 
 1. **Budget guard**: sets a ceiling for what the trip may cost (in the trip's currency). It shows what is spent, what is left, the percentage of the line, the share per category and what a day may cost; a warning from 80 %, an alarm over the line. When another window (or the agent) records a new expense, the panel refreshes by itself within seconds. The line is kept with the account's settings, so two windows share it.
    - Check: record 800 of expenses in a trip → Trip tools → "Budget guard", enter 1000 → "Save red line": it shows "Spent 800 / 1000 CNY (80%)" and the yellow warning; record 400 more: "Over the red line!" and "Over by 200 CNY".
-   - action: `budget_guard`
+   - actions: `budget_guard` (read-only, shows the state), `set_budget_cap` (sets the red line, overwriting the current one)
 2. **Place import**: paste a list of places from notes or a chat and add them all at once. One place per line, "name | lat, lng | day 2 | note", the last three optional and in any order; a place that is already in the trip is skipped, a line with coordinates out of range is pointed out.
    - Check: Trip tools → "Import places", paste `浅草寺 | 35.7148, 139.7967 | 第1天`, `东京塔 | 35.6586, 139.7454 | day 2 | 傍晚去` and `上野公园` → "Import places": the place list has three places, 浅草寺 on day 1, 东京塔 on day 2 with the note.
    - action: `import_places`
@@ -113,35 +114,39 @@ All four are in the "Trip tools" panel (button in the tab row at the upper right
    - action: `suggest_packing`
 4. **Day pace check**: for each day the number of stops, the walking distance (straight lines between the places' coordinates), the hours (time at the places plus walking at 4.5 km/h), flags for empty, crowded (more than 6 stops), too long (over 11 hours) and far apart (over 30 km) days, and for bookings of one day whose times overlap. Each day gets a shorter order of its stops (nearest neighbour) that one click applies.
    - Check: a day with 4 places ordered north, south, north, south → "Day pace check": the day shows how many km can be saved → "Sort by shortest route": the order becomes north, north, south, south and the distance gets shorter.
-   - action: `check_day_pace`
+   - actions: `check_day_pace` (read-only, the check), `optimize_day` (applies the shorter order, replacing the current order of that day)
 
 ## What the agent can call (actions)
 
-`acde.config.jsonc` declares 20 actions, answered by the page through `acde:actions`. Each does what the same click in the window does: through TREK's own API as the account that is signed in in the window, so this window and the other windows show the result at once. A parameter marked `*` is required; `tripId` is a trip number from `list_trips`.
+`acde.config.jsonc` declares 22 actions, answered by the page through `acde:actions`. Each does what the same click in the window does: through TREK's own API as the account that is signed in in the window, so this window and the other windows show the result at once. A parameter marked `*` is required; `tripId` is a trip number from `list_trips`.
+
+The "Changes or deletes data" column says which actions delete or overwrite existing data. Three say "Yes": `delete_trip` (deletes the whole trip), `set_budget_cap` (overwrites the current red line) and `optimize_day` (replaces the current order of the stops of a day). They carry `"destructive": true` in `acde.config.jsonc`, and when the agent calls one Dopame stops at a system confirm dialog first (FAQ Q22). The other actions only read or only add, and run directly; `budget_guard` and `check_day_pace` are read-only, and their changing halves are the separate `set_budget_cap` and `optimize_day`.
 
 <!-- actions -->
-| Action | What it does | Parameters (* required) |
-| --- | --- | --- |
-| `get_session` | Who is signed in in this window: username, e-mail and role; and whether the app has any account yet. | (none) |
-| `sign_up` | Create an account and sign in. The first account of the app becomes its administrator. | `username`*, `email`*, `password`* |
-| `sign_in` | Sign in with an e-mail address and password. | `email`*, `password`* |
-| `sign_out` | Sign out of this window. | (none) |
-| `list_trips` | The trips of the signed-in account: id, title, dates, number of days and places. | (none) |
-| `create_trip` | Create a trip with a title and either dates or a number of days. | `title`*, `description`, `start_date`, `end_date`, `days`, `currency`, `open` |
-| `open_trip` | Show a trip in the window, as a click on its card does. | `tripId`* |
-| `delete_trip` | Delete a trip with its days, places, bookings and budget. This cannot be undone. | `tripId`* |
-| `get_trip` | A trip as a whole: its days with their places, the bookings and the budget total. | `tripId`* |
-| `add_place` | Add a place to a trip, optionally on a day (day number, 1 is the first). | `tripId`*, `name`*, `lat`, `lng`, `address`, `notes`, `day` |
-| `list_places` | The places of a trip with the day each one is planned on. | `tripId`* |
-| `add_booking` | Record a booking (hotel, flight, train, restaurant, activity ...) of a trip. | `tripId`*, `title`*, `type`, `status`, `confirmation_number`, `time`, `end_time`, `location`, `notes`, `day` |
-| `list_bookings` | The bookings of a trip. | `tripId`* |
-| `add_budget_item` | Record a budget item (an expense) of a trip. | `tripId`*, `name`*, `amount`*, `category`, `note` |
-| `list_budget` | The budget items of a trip with the total and the amount per category. | `tripId`* |
-| `open_trip_in_new_window` | Open the trip in a second window of the app: the two windows edit the same trip and show each other’s changes live. | `tripId`* |
-| `budget_guard` | Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Pass cap to set the red line (0 removes it). | `tripId`*, `cap` |
-| `import_places` | Place import (new feature): add many places from lines of text, "Name \| lat, lng \| day 2 \| note"; places already in the trip are skipped. | `tripId`*, `text`* |
-| `suggest_packing` | Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip’s packing list (items it has already are skipped). | `tripId`*, `scenarios`, `apply` |
-| `check_day_pace` | Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Pass optimize_day to apply the shorter order to that day. | `tripId`*, `optimize_day` |
+| Action | What it does | Changes or deletes data | Parameters (* required) |
+| --- | --- | --- | --- |
+| `get_session` | Who is signed in in this window: username, e-mail and role; and whether the app has any account yet. | No | (none) |
+| `sign_up` | Create an account and sign in. The first account of the app becomes its administrator. | No | `username`*, `email`*, `password`* |
+| `sign_in` | Sign in with an e-mail address and password. | No | `email`*, `password`* |
+| `sign_out` | Sign out of this window. | No | (none) |
+| `list_trips` | The trips of the signed-in account: id, title, dates, number of days and places. | No | (none) |
+| `create_trip` | Create a trip with a title and either dates or a number of days. | No | `title`*, `description`, `start_date`, `end_date`, `days`, `currency`, `open` |
+| `open_trip` | Show a trip in the window, as a click on its card does. | No | `tripId`* |
+| `delete_trip` | Delete a trip with its days, places, bookings and budget. This cannot be undone. | Yes: deletes the whole trip with its days, places, bookings and budget | `tripId`* |
+| `get_trip` | A trip as a whole: its days with their places, the bookings and the budget total. | No | `tripId`* |
+| `add_place` | Add a place to a trip, optionally on a day (day number, 1 is the first). | No | `tripId`*, `name`*, `lat`, `lng`, `address`, `notes`, `day` |
+| `list_places` | The places of a trip with the day each one is planned on. | No | `tripId`* |
+| `add_booking` | Record a booking (hotel, flight, train, restaurant, activity ...) of a trip. | No | `tripId`*, `title`*, `type`, `status`, `confirmation_number`, `time`, `end_time`, `location`, `notes`, `day` |
+| `list_bookings` | The bookings of a trip. | No | `tripId`* |
+| `add_budget_item` | Record a budget item (an expense) of a trip. | No | `tripId`*, `name`*, `amount`*, `category`, `note` |
+| `list_budget` | The budget items of a trip with the total and the amount per category. | No | `tripId`* |
+| `open_trip_in_new_window` | Open the trip in a second window of the app: the two windows edit the same trip and show each other’s changes live. | No | `tripId`* |
+| `budget_guard` | Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Changes nothing; set_budget_cap sets the red line. | No | `tripId`* |
+| `set_budget_cap` | Budget guard (new feature): set the red line of the trip in the trip currency; 0 removes it. It overwrites the red line the trip has now. Returns the same report as budget_guard. | Yes: overwrites the red line the trip has now (0 removes it) | `tripId`*, `cap`* |
+| `import_places` | Place import (new feature): add many places from lines of text, "Name \| lat, lng \| day 2 \| note"; places already in the trip are skipped. | No | `tripId`*, `text`* |
+| `suggest_packing` | Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip’s packing list (items it has already are skipped). | No | `tripId`*, `scenarios`, `apply` |
+| `check_day_pace` | Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Changes nothing; optimize_day applies the shorter order. | No | `tripId`* |
+| `optimize_day` | Day pace check (new feature): reorder the stops of one day into the shorter order check_day_pace shows. It replaces the order the day has now. Returns the check_day_pace report after the change, with what was applied. | Yes: replaces the current order of the stops of that day | `tripId`*, `day`* |
 <!-- /actions -->
 
 With wrong parameters (a trip that does not exist, a `day` beyond the days of the trip, a negative amount) the answer is the error `invalid_args`, `not_found` or `rejected` (a refused sign-in) with the reason. Without an account, the actions that need one answer `not_signed_in`.
@@ -167,10 +172,10 @@ Call them in order on a freshly installed app. The end-to-end test `the action t
 | 13 | `add_budget_item` | budget | `{"tripId":<id>,"name":"Subway pass","amount":60.5,"category":"transport"}` | returns the item |
 | 14 | `list_budget` | budget | `{"tripId":<id>}` | `total` is `180.5`, `byCategory` is `{food:120, transport:60.5}` |
 | 15 | `get_trip` | the whole trip | `{"tripId":<id>}` | `days` has 4 days, one booking, `budget.total` is `180.5` |
-| 16 | `budget_guard` | new: budget guard | `{"tripId":<id>,"cap":200}` | `spent` is `180.5`, `percent` is `90`, `status` is `warning` |
+| 16 | `set_budget_cap`, then `budget_guard` | new: budget guard | `{"tripId":<id>,"cap":200}`; then `{"tripId":<id>}` | both give `spent` `180.5`, `percent` `90`, `status` `warning` |
 | 17 | `import_places` | new: place import | `{"tripId":<id>,"text":"Nishiki Market | 35.005, 135.765 | 第3天\nGion | 35.0037, 135.7788"}` | `added` has 2 places, Nishiki Market on day 3 |
 | 18 | `suggest_packing` | new: smart packing | `{"tripId":<id>,"scenarios":["abroad","family"],"apply":true}` | `added` lists the new items (more than 15), the trip's packing list has them |
-| 19 | `check_day_pace` | new: day pace check | `{"tripId":<id>}` | `days` has 4 entries, each with `stops`, `km`, `totalHours`, `flags` |
+| 19 | `check_day_pace`, then `optimize_day` | new: day pace check | `{"tripId":<id>}`; then `{"tripId":<id>,"day":1}` | `days` has 4 entries, each with `stops`, `km`, `totalHours`, `flags`; `optimize_day` answers `applied.day` `1` and `days` still has 4 entries |
 | 20 | `open_trip_in_new_window` | two windows | `{"tripId":<id>}` | a second window opens in Dopame on this trip; the single-app session of `acdev test` cannot open one and answers with an error that gives the reason |
 | 21 | `sign_out` | register / sign in | `{}` | the window is back at the sign-in page |
 | 22 | `sign_in` | register / sign in | `{"email":"ada@example.com","password":"Passw0rd-Trek1"}` | the window is back at "My trips" |
@@ -192,10 +197,10 @@ The tests in `e2e/` run in the real runtime, each from an empty data folder (so 
 | | trips and places | `create_trip`, `add_place` (with an error for day 9), `list_places`, `get_trip`, `open_trip`, `delete_trip` |
 | | bookings and budget | `add_booking`, `list_bookings`, `add_budget_item` (error for a negative amount), `list_budget`, shown in the window |
 | | action table | The table "How to test each action", step by step, 23 steps |
-| `features.e2e.ts` | budget guard | Set the line, the warning at 80 %, the alarm after another window spends more, `budget_guard` |
+| `features.e2e.ts` | budget guard | Set the line, the warning at 80 %, the alarm after another window spends more, `set_budget_cap`, `budget_guard` |
 | | place import | Five pasted lines (a duplicate and bad coordinates among them): three imported, two skipped, a place on day 1 and on day 2, shown in the planner at once; `import_places` |
 | | smart packing | Tick two kinds of trip, preview, add, the preview then has 0 items; `suggest_packing` |
-| | day pace check | Flags for an empty day, a crowded day and a booking clash, "Sort by shortest route" changes the order and shortens the distance; `check_day_pace` |
+| | day pace check | Flags for an empty day, a crowded day and a booking clash, "Sort by shortest route" changes the order and shortens the distance; `check_day_pace`, `optimize_day` |
 | `look.e2e.ts` | how the map and the tool box look (one test each at 1280x800 and 800x600) | At least one map tile image has loaded (`naturalWidth > 0`); the tool box button covers neither the map attribution nor a tab; the panel and its four tabs are inside the window, with no horizontal overflow, nothing wider than the panel, and no cover over the attribution; the screenshots go to the system temp folder, or to `LOOK_SHOTS` when it is set (see above) |
 | `persist.e2e.ts` | data survives a restart | Start the app, register, add a trip, place, booking, budget item and red line, quit; start again on the same data folder: all of it is there, the account is still the administrator |
 
@@ -231,7 +236,7 @@ Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600 (the test window opens at tha
 - No PWA, no service worker, no "what's new" card; seven interface languages; no help videos, region borders or PDF booking parsing (see "What was left out").
 - TREK's database runs on `bun:sqlite`, not on the native `better-sqlite3`; `src/shims/better-sqlite3.js` matches the interfaces and TREK's database code is not changed.
 - Links to other sites (a place's website, the maps) open in the system's browser.
-- New: the four features of the Trip tools and 20 agent actions.
+- New: the four features of the Trip tools and 22 agent actions.
 
 ## Known issues
 

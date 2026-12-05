@@ -77,6 +77,7 @@ export const ACTIONS = [
     en: 'Delete a trip with its days, places, bookings and budget. This cannot be undone.',
     zh: '删除行程及其全部日程、地点、预订和预算，不可撤销。',
     destructive: true,
+    changes: { zh: '删除整个行程及其日程、地点、预订和预算', en: 'deletes the whole trip with its days, places, bookings and budget' },
     schema: object({ tripId: trip }, ['tripId']),
   },
   {
@@ -167,9 +168,18 @@ export const ACTIONS = [
   },
   {
     name: 'budget_guard',
-    en: 'Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Pass cap to set the red line (0 removes it).',
-    zh: '【新功能】预算红线：查看行程红线、已花费、剩余、各类别占比和预警；传 cap 设置红线（0 取消）。',
-    schema: object({ tripId: trip, cap: { type: 'number', minimum: 0, description: 'The new red line in the trip currency; 0 removes it' } }, ['tripId']),
+    en: 'Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Changes nothing; set_budget_cap sets the red line.',
+    zh: '【新功能】预算红线：查看行程红线、已花费、剩余、各类别占比和预警，不改任何数据；设置红线用 set_budget_cap。',
+    readOnly: true,
+    schema: object({ tripId: trip }, ['tripId']),
+  },
+  {
+    name: 'set_budget_cap',
+    en: 'Budget guard (new feature): set the red line of the trip in the trip currency; 0 removes it. It overwrites the red line the trip has now. Returns the same report as budget_guard.',
+    zh: '【新功能】设置行程的预算红线（行程货币），0 取消红线；会覆盖行程现有的红线。返回和 budget_guard 一样的报告。',
+    destructive: true,
+    changes: { zh: '覆盖行程现有的预算红线（0 为取消红线）', en: 'overwrites the red line the trip has now (0 removes it)' },
+    schema: object({ tripId: trip, cap: { type: 'number', minimum: 0, description: 'The new red line in the trip currency; 0 removes it' } }, ['tripId', 'cap']),
   },
   {
     name: 'import_places',
@@ -192,9 +202,18 @@ export const ACTIONS = [
   },
   {
     name: 'check_day_pace',
-    en: 'Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Pass optimize_day to apply the shorter order to that day.',
-    zh: '【新功能】日程节奏体检：每天的地点数、步行距离、总时长，标出空闲/过满/过长/过远的日子和预订时间冲突，并给出更短的游览顺序；传 optimize_day 把某天改成更短顺序。',
-    schema: object({ tripId: trip, optimize_day: { type: 'integer', minimum: 1, description: 'Day number to reorder' } }, ['tripId']),
+    en: 'Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Changes nothing; optimize_day applies the shorter order.',
+    zh: '【新功能】日程节奏体检：每天的地点数、步行距离、总时长，标出空闲/过满/过长/过远的日子和预订时间冲突，并给出更短的游览顺序，不改任何数据；要改成更短顺序用 optimize_day。',
+    readOnly: true,
+    schema: object({ tripId: trip }, ['tripId']),
+  },
+  {
+    name: 'optimize_day',
+    en: 'Day pace check (new feature): reorder the stops of one day into the shorter order check_day_pace shows. It replaces the order the day has now. Returns the check_day_pace report after the change, with what was applied.',
+    zh: '【新功能】把某一天的游览顺序改成 check_day_pace 给出的更短顺序；会替换这一天现有的顺序。返回改完后的节奏体检报告和实际改了什么。',
+    destructive: true,
+    changes: { zh: '替换这一天地点现有的游览顺序', en: 'replaces the current order of the stops of that day' },
+    schema: object({ tripId: trip, day: { type: 'integer', minimum: 1, description: 'Day number to reorder (1 is the first day)' } }, ['tripId', 'day']),
   },
 ];
 
@@ -214,8 +233,10 @@ const params = (schema, lang) => {
 // a pipe inside a cell would end it
 const cell = (text) => text.replace(/\|/g, '\\|');
 export const tables = () => {
-  const zh = ['| 动作名 | 作用 | 参数（* 必填） |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.zh)} | ${params(a.schema, 'zh')} |`)];
-  const en = ['| Action | What it does | Parameters (* required) |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.en)} | ${params(a.schema, 'en').replace(/、/g, ', ')} |`)];
+  const changesZh = (a) => (a.destructive ? `是：${cell(a.changes.zh)}` : '否');
+  const changesEn = (a) => (a.destructive ? `Yes: ${cell(a.changes.en)}` : 'No');
+  const zh = ['| 动作名 | 作用 | 会删改数据 | 参数（* 必填） |', '| --- | --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.zh)} | ${changesZh(a)} | ${params(a.schema, 'zh')} |`)];
+  const en = ['| Action | What it does | Changes or deletes data | Parameters (* required) |', '| --- | --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.en)} | ${changesEn(a)} | ${params(a.schema, 'en').replace(/、/g, ', ')} |`)];
   return { zh: zh.join('\n'), en: en.join('\n') };
 };
 

@@ -44,7 +44,8 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | 服务的数据文件 | `trek/server/assets/` | 机场表、世界地图边界等服务运行时读的文件 |
 | 后端入口 | `src/server.js` | 设好环境变量，让服务把数据写进 `ACDE_APP_DATA`，再启动 `trek/server.cjs` |
 | SQLite 适配 | `src/shims/better-sqlite3.js` | 用 Bun 自带的 `bun:sqlite` 实现 TREK 用的 `better-sqlite3` 接口，打包时替换进去 |
-| 等后端 | `src/page/dopame-boot.js` | 页面是静态文件，窗口一打开就显示；后端第一次要几秒起来（加载服务、建数据库）。构建时把 TREK 的入口脚本改成「待启动」，这个脚本等 `/api/health` 有回答再启动它，在那之前页面上写着「TREK 正在启动…」 |`n| 总管能调用 | `src/page/dopame-actions.js` | 20 个 action，通过 `acde:actions` 回答 |
+| 等后端 | `src/page/dopame-boot.js` | 页面是静态文件，窗口一打开就显示；后端第一次要几秒起来（加载服务、建数据库）。构建时把 TREK 的入口脚本改成「待启动」，这个脚本等 `/api/health` 有回答再启动它，在那之前页面上写着「TREK 正在启动…」 |
+| 总管能调用 | `src/page/dopame-actions.js` | 22 个 action，通过 `acde:actions` 回答 |
 | 新功能 | `src/page/dopame-tools.js` | 每个行程页右上角（标签栏里）的「旅行工具箱」，四个新功能 |
 | 共用逻辑 | `src/page/dopame-core.js` | 请求 TREK 的 REST 接口、四个新功能的算法、应用内确认对话框、外链和新窗口 |
 | 动作清单 | `scripts/actions.mjs` | action 的名字、说明、参数只写在这一处，生成 `acde.config.jsonc` 里的 `actions` 和本文的动作表 |
@@ -104,7 +105,7 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 
 1. **预算红线**：给这次旅行定一个花费上限（行程币种）。显示已花费、剩余、占红线的百分比、各类别占比和每天平均可花多少；花到 80% 提醒，超过红线告警。另一个窗口（或总管）记了新支出，面板几秒内自己刷新。红线存在这个账户的设置里，两个窗口共用。
    - 验证：行程里记 800 元的支出 → 旅行工具箱 →「预算红线」填 1000 →「保存红线」：显示「已花费 800 / 1000 CNY (80%)」和黄色提醒；再记 400 元，显示「已经超过红线！」和「超出 200 CNY」。
-   - action：`budget_guard`
+   - action：`budget_guard`（只读，查看）、`set_budget_cap`（设置红线，会覆盖现有的红线）
 2. **批量导入地点**：把备忘录、聊天记录里的地点清单整段粘贴进来，一次加完。每行「名称 | 纬度, 经度 | 第2天 | 备注」，后三项可省略、顺序随意；同名的地点自动跳过，坐标超范围的行单独指出。
    - 验证：旅行工具箱 →「批量导入地点」，粘贴 `浅草寺 | 35.7148, 139.7967 | 第1天`、`东京塔 | 35.6586, 139.7454 | day 2 | 傍晚去`、`上野公园` →「导入地点」：地点列表里出现 3 个地点，浅草寺排在第 1 天，东京塔排在第 2 天，备注是「傍晚去」。
    - action：`import_places`
@@ -113,35 +114,39 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
    - action：`suggest_packing`
 4. **日程节奏体检**：每天的地点数、步行距离（按地点坐标算直线距离）、总时长（停留时间加步行 4.5 km/h），标出空闲的、过满的（超过 6 个地点）、过长的（超过 11 小时）、跨度大的（超过 30 公里）日子，以及同一天时间重叠的预订。每天给出一个更短的游览顺序（最近邻），点一下就改成这个顺序。
    - 验证：某天按「北、南、北、南」的顺序排 4 个地点 →「日程节奏体检」：这一天显示可少走多少公里 →「按最短路线排序」：地点顺序变成「北、北、南、南」，里程变短。
-   - action：`check_day_pace`
+   - action：`check_day_pace`（只读，体检）、`optimize_day`（改成更短顺序，会替换这一天现有的顺序）
 
 ## 总管能调用（actions）
 
-`acde.config.jsonc` 里声明了 20 个 action，页面用 `acde:actions` 回答。每个动作做的事和在窗口里点的一样：通过 TREK 自己的接口、用窗口当前登录的账户，所以窗口和另一个窗口都会马上显示结果。参数带 `*` 的必填；`tripId` 是 `list_trips` 给出的行程编号。
+`acde.config.jsonc` 里声明了 22 个 action，页面用 `acde:actions` 回答。每个动作做的事和在窗口里点的一样：通过 TREK 自己的接口、用窗口当前登录的账户，所以窗口和另一个窗口都会马上显示结果。参数带 `*` 的必填；`tripId` 是 `list_trips` 给出的行程编号。
+
+「会删改数据」一列写明哪些 action 会删除或覆盖已有的数据。标「是」的有 3 个：`delete_trip`（删除整个行程）、`set_budget_cap`（覆盖现有的预算红线）、`optimize_day`（替换某天现有的游览顺序）；它们在 `acde.config.jsonc` 里带 `"destructive": true`，总管调用时 Dopame 会先弹出系统确认框，由用户确认后才执行（FAQ Q22）。其余 action 只读或只新增，直接执行；`budget_guard` 和 `check_day_pace` 是只读的，改数据的部分各拆成了 `set_budget_cap` 和 `optimize_day`。
 
 <!-- actions -->
-| 动作名 | 作用 | 参数（* 必填） |
-| --- | --- | --- |
-| `get_session` | 查看这个窗口当前登录的是谁（用户名、邮箱、角色），以及应用里是否已有账户。 | （无） |
-| `sign_up` | 注册账户并登录。应用里的第一个账户自动成为管理员。 | `username`*、`email`*、`password`* |
-| `sign_in` | 用邮箱和密码登录。 | `email`*、`password`* |
-| `sign_out` | 退出登录。 | （无） |
-| `list_trips` | 列出当前账户的所有行程（编号、标题、日期、天数、地点数）。 | （无） |
-| `create_trip` | 新建行程：标题，加上起止日期或天数。 | `title`*、`description`、`start_date`、`end_date`、`days`、`currency`、`open` |
-| `open_trip` | 在窗口里打开某个行程（等同于点它的卡片）。 | `tripId`* |
-| `delete_trip` | 删除行程及其全部日程、地点、预订和预算，不可撤销。 | `tripId`* |
-| `get_trip` | 行程全貌：每天安排的地点、预订清单和预算合计。 | `tripId`* |
-| `add_place` | 给行程添加地点，可同时排到某一天（第几天，1 为第一天）。 | `tripId`*、`name`*、`lat`、`lng`、`address`、`notes`、`day` |
-| `list_places` | 列出行程里的地点，以及每个地点排在第几天。 | `tripId`* |
-| `add_booking` | 记录一条预订（酒店、航班、火车、餐厅、活动等）。 | `tripId`*、`title`*、`type`、`status`、`confirmation_number`、`time`、`end_time`、`location`、`notes`、`day` |
-| `list_bookings` | 列出行程的预订。 | `tripId`* |
-| `add_budget_item` | 记一笔预算条目（花费）。 | `tripId`*、`name`*、`amount`*、`category`、`note` |
-| `list_budget` | 列出行程的预算条目，以及合计和各类别小计。 | `tripId`* |
-| `open_trip_in_new_window` | 在应用的第二个窗口里打开这个行程；两个窗口编辑同一行程，改动实时互相可见。 | `tripId`* |
-| `budget_guard` | 【新功能】预算红线：查看行程红线、已花费、剩余、各类别占比和预警；传 cap 设置红线（0 取消）。 | `tripId`*、`cap` |
-| `import_places` | 【新功能】批量导入地点：每行“名称 \| 纬度, 经度 \| 第2天 \| 备注”，已存在的同名地点会跳过。 | `tripId`*、`text`* |
-| `suggest_packing` | 【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。 | `tripId`*、`scenarios`、`apply` |
-| `check_day_pace` | 【新功能】日程节奏体检：每天的地点数、步行距离、总时长，标出空闲/过满/过长/过远的日子和预订时间冲突，并给出更短的游览顺序；传 optimize_day 把某天改成更短顺序。 | `tripId`*、`optimize_day` |
+| 动作名 | 作用 | 会删改数据 | 参数（* 必填） |
+| --- | --- | --- | --- |
+| `get_session` | 查看这个窗口当前登录的是谁（用户名、邮箱、角色），以及应用里是否已有账户。 | 否 | （无） |
+| `sign_up` | 注册账户并登录。应用里的第一个账户自动成为管理员。 | 否 | `username`*、`email`*、`password`* |
+| `sign_in` | 用邮箱和密码登录。 | 否 | `email`*、`password`* |
+| `sign_out` | 退出登录。 | 否 | （无） |
+| `list_trips` | 列出当前账户的所有行程（编号、标题、日期、天数、地点数）。 | 否 | （无） |
+| `create_trip` | 新建行程：标题，加上起止日期或天数。 | 否 | `title`*、`description`、`start_date`、`end_date`、`days`、`currency`、`open` |
+| `open_trip` | 在窗口里打开某个行程（等同于点它的卡片）。 | 否 | `tripId`* |
+| `delete_trip` | 删除行程及其全部日程、地点、预订和预算，不可撤销。 | 是：删除整个行程及其日程、地点、预订和预算 | `tripId`* |
+| `get_trip` | 行程全貌：每天安排的地点、预订清单和预算合计。 | 否 | `tripId`* |
+| `add_place` | 给行程添加地点，可同时排到某一天（第几天，1 为第一天）。 | 否 | `tripId`*、`name`*、`lat`、`lng`、`address`、`notes`、`day` |
+| `list_places` | 列出行程里的地点，以及每个地点排在第几天。 | 否 | `tripId`* |
+| `add_booking` | 记录一条预订（酒店、航班、火车、餐厅、活动等）。 | 否 | `tripId`*、`title`*、`type`、`status`、`confirmation_number`、`time`、`end_time`、`location`、`notes`、`day` |
+| `list_bookings` | 列出行程的预订。 | 否 | `tripId`* |
+| `add_budget_item` | 记一笔预算条目（花费）。 | 否 | `tripId`*、`name`*、`amount`*、`category`、`note` |
+| `list_budget` | 列出行程的预算条目，以及合计和各类别小计。 | 否 | `tripId`* |
+| `open_trip_in_new_window` | 在应用的第二个窗口里打开这个行程；两个窗口编辑同一行程，改动实时互相可见。 | 否 | `tripId`* |
+| `budget_guard` | 【新功能】预算红线：查看行程红线、已花费、剩余、各类别占比和预警，不改任何数据；设置红线用 set_budget_cap。 | 否 | `tripId`* |
+| `set_budget_cap` | 【新功能】设置行程的预算红线（行程货币），0 取消红线；会覆盖行程现有的红线。返回和 budget_guard 一样的报告。 | 是：覆盖行程现有的预算红线（0 为取消红线） | `tripId`*、`cap`* |
+| `import_places` | 【新功能】批量导入地点：每行“名称 \| 纬度, 经度 \| 第2天 \| 备注”，已存在的同名地点会跳过。 | 否 | `tripId`*、`text`* |
+| `suggest_packing` | 【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。 | 否 | `tripId`*、`scenarios`、`apply` |
+| `check_day_pace` | 【新功能】日程节奏体检：每天的地点数、步行距离、总时长，标出空闲/过满/过长/过远的日子和预订时间冲突，并给出更短的游览顺序，不改任何数据；要改成更短顺序用 optimize_day。 | 否 | `tripId`* |
+| `optimize_day` | 【新功能】把某一天的游览顺序改成 check_day_pace 给出的更短顺序；会替换这一天现有的顺序。返回改完后的节奏体检报告和实际改了什么。 | 是：替换这一天地点现有的游览顺序 | `tripId`*、`day`* |
 <!-- /actions -->
 
 参数不对（行程不存在、`day` 超出天数、金额是负数）时，回答是错误 `invalid_args`、`not_found` 或 `rejected`（登录被拒），错误里有原因。没登录时，要账户的动作回答 `not_signed_in`。
@@ -167,10 +172,10 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | 13 | `add_budget_item` | 预算 | `{"tripId":<id>,"name":"Subway pass","amount":60.5,"category":"transport"}` | 返回条目 |
 | 14 | `list_budget` | 预算 | `{"tripId":<id>}` | `total` 是 `180.5`，`byCategory` 是 `{food:120, transport:60.5}` |
 | 15 | `get_trip` | 全貌 | `{"tripId":<id>}` | `days` 有 4 天，`bookings` 一条，`budget.total` 是 `180.5` |
-| 16 | `budget_guard` | 新功能：预算红线 | `{"tripId":<id>,"cap":200}` | `spent` 是 `180.5`，`percent` 是 `90`，`status` 是 `warning` |
+| 16 | `set_budget_cap` 再 `budget_guard` | 新功能：预算红线 | `{"tripId":<id>,"cap":200}`；再 `{"tripId":<id>}` | 两次的 `spent` 都是 `180.5`，`percent` 是 `90`，`status` 是 `warning` |
 | 17 | `import_places` | 新功能：批量导入 | `{"tripId":<id>,"text":"Nishiki Market | 35.005, 135.765 | 第3天\nGion | 35.0037, 135.7788"}` | `added` 有 2 个，Nishiki Market 排在第 3 天 |
 | 18 | `suggest_packing` | 新功能：智能行李 | `{"tripId":<id>,"scenarios":["abroad","family"],"apply":true}` | `added` 里是新加的物品（20 项以上），行程的行李清单里有了 |
-| 19 | `check_day_pace` | 新功能：节奏体检 | `{"tripId":<id>}` | `days` 有 4 项，每项有 `stops`、`km`、`totalHours`、`flags` |
+| 19 | `check_day_pace` 再 `optimize_day` | 新功能：节奏体检 | `{"tripId":<id>}`；再 `{"tripId":<id>,"day":1}` | `days` 有 4 项，每项有 `stops`、`km`、`totalHours`、`flags`；`optimize_day` 返回 `applied.day` 是 `1`，`days` 还是 4 项 |
 | 20 | `open_trip_in_new_window` | 两个窗口 | `{"tripId":<id>}` | 在 Dopame 里打开第二个窗口并显示这个行程；`acdev test` 的单应用会话开不了第二个窗口，回答是带原因的错误 |
 | 21 | `sign_out` | 注册登录 | `{}` | 窗口回到登录页 |
 | 22 | `sign_in` | 注册登录 | `{"email":"ada@example.com","password":"Passw0rd-Trek1"}` | 窗口回到「我的旅行」 |
@@ -192,10 +197,10 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | | 行程和地点 | `create_trip`、`add_place`（含第 9 天报错）、`list_places`、`get_trip`、`open_trip`、`delete_trip` |
 | | 预订和预算 | `add_booking`、`list_bookings`、`add_budget_item`（负数报错）、`list_budget`，窗口里能看到 |
 | | 动作表 | 按「每个动作怎么测」一步步调用，23 步 |
-| `features.e2e.ts` | 预算红线 | 设红线、80% 提醒、另一个窗口加支出后超红线告警，`budget_guard` |
+| `features.e2e.ts` | 预算红线 | 设红线、80% 提醒、另一个窗口加支出后超红线告警，`set_budget_cap`、`budget_guard` |
 | | 批量导入地点 | 粘贴 5 行（含重复和坐标超范围），导入 3 个，跳过 2 个，第 1、2 天各有一个地点，规划页马上显示；`import_places` |
 | | 智能行李 | 勾选两种类型、预览、加入，再预览是 0 项；`suggest_packing` |
-| | 日程节奏体检 | 空闲、过满、预订冲突三种标记，「按最短路线排序」改变顺序、里程变短；`check_day_pace` |
+| | 日程节奏体检 | 空闲、过满、预订冲突三种标记，「按最短路线排序」改变顺序、里程变短；`check_day_pace`、`optimize_day` |
 | `look.e2e.ts` | 地图和工具箱的样子（1280x800 和 800x600 各一个测试） | 至少一张地图图块加载成功（`naturalWidth > 0`）；工具箱按钮不盖住地图的版权说明，也不盖住标签；打开面板和四个标签页，面板在窗口里，没有横向溢出，没有内容比面板宽，不盖住版权说明；截图默认存到系统临时目录，设了 `LOOK_SHOTS` 就存到那里（见下） |
 | `persist.e2e.ts` | 数据重启后还在 | 启动应用、注册、加行程、地点、预订、预算和红线，退出；用同一个数据目录再启动，全部还在，账户还是管理员 |
 
@@ -231,7 +236,7 @@ acdev test e2e/look.e2e.ts
 - 没有 PWA、service worker 和新版本说明卡片；界面语言是 7 种；没有帮助页的视频、区域边界和 PDF 订单解析（见「去掉了什么」）。
 - 运行 TREK 的数据库用 `bun:sqlite`，不是原生的 `better-sqlite3`；两者的接口由 `src/shims/better-sqlite3.js` 对上，TREK 的数据库代码没有改。
 - 窗口里的外部链接（地点网站、地图）交给系统浏览器打开。
-- 新加了「旅行工具箱」里的四个功能和 20 个总管 action。
+- 新加了「旅行工具箱」里的四个功能和 22 个总管 action。
 
 ## 已知问题
 
