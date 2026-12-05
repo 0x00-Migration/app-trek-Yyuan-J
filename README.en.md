@@ -196,20 +196,27 @@ The tests in `e2e/` run in the real runtime, each from an empty data folder (so 
 | | place import | Five pasted lines (a duplicate and bad coordinates among them): three imported, two skipped, a place on day 1 and on day 2, shown in the planner at once; `import_places` |
 | | smart packing | Tick two kinds of trip, preview, add, the preview then has 0 items; `suggest_packing` |
 | | day pace check | Flags for an empty day, a crowded day and a booking clash, "Sort by shortest route" changes the order and shortens the distance; `check_day_pace` |
-| `look.e2e.ts` | how the map and the tool box look (one test each at 1280x800 and 800x600) | At least one map tile image has loaded (`naturalWidth > 0`); the tool box button covers neither the map attribution nor a tab; the panel and its four tabs are inside the window, with no horizontal overflow, nothing wider than the panel, and no cover over the attribution; the screenshots go to `docs/screenshots/` |
+| `look.e2e.ts` | how the map and the tool box look (one test each at 1280x800 and 800x600) | At least one map tile image has loaded (`naturalWidth > 0`); the tool box button covers neither the map attribution nor a tab; the panel and its four tabs are inside the window, with no horizontal overflow, nothing wider than the panel, and no cover over the attribution; the screenshots go to the system temp folder, or to `LOOK_SHOTS` when it is set (see above) |
 | `persist.e2e.ts` | data survives a restart | Start the app, register, add a trip, place, booking, budget item and red line, quit; start again on the same data folder: all of it is there, the account is still the administrator |
 
 ```sh
-acdev test --workers 1
+acdev test
 ```
 
-Run with `--workers 1` (one file at a time) all 15 tests passed twice in a row. With the default parallel run (four files at once) one or two of the 15 tests now and then fail under machine load (the page reloads in the middle of a test, or a wait times out) and pass when run again; the 13 tests without `look.e2e.ts` passed in parallel. The cause was not found.
+No flags are needed: with the default parallel run (several files at once) all 15 tests passed twice in a row.
+
+The tests must not write files into the project folder: when `acdev test` sees a file change in the project while tests run, it rebuilds the app and reloads the pages of all running tests, and the other tests fail in the middle (after the reload the page is no longer signed in). So `look.e2e.ts` writes its pictures to the system temp folder by default. To renew the pictures in `docs/screenshots/`, run that one file alone:
+
+```sh
+$env:LOOK_SHOTS = "docs/screenshots"   # PowerShell; in bash: LOOK_SHOTS=docs/screenshots acdev test e2e/look.e2e.ts
+acdev test e2e/look.e2e.ts
+```
 
 **Two windows**: the single-app session of `acdev test` has one app window and cannot open a second one. So "the other window" of core function 4 is a second client: it uses the page's own `fetch` and `WebSocket` on the same backend, which is what a second TREK window sends and receives. A real second window is opened in Dopame with `open_trip_in_new_window` (the "Open in new window" icon button in the title bar of the Trip tools).
 
 ## Screenshots
 
-Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600, in `docs/screenshots/`:
+Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600 (the test window opens at that size through the test's `size` option), in `docs/screenshots/` (made with the `LOOK_SHOTS` command above):
 
 | What | 1280x800 | 800x600 |
 |---|---|---|
@@ -230,7 +237,6 @@ Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600, in `docs/screenshots/`:
 
 - The map tiles come through the app's own server: a place needs the network the first time and is then read from `tile-cache/` in the app data folder. The place search (Nominatim) and the exchange rates need a network too. Without a network and without cached tiles the map is blank; trips, places, bookings and the budget work as usual, and a place can be added with its coordinates.
 - The red line is kept per account: another account does not see it.
-- If the window is resized from 1280x800 to 800x600 in the same session after the tool box was used, the page goes blank and reloads (opening at 800x600 directly is fine), so `look.e2e.ts` has one test per size. The cause was not found.
 - `open_trip_in_new_window` cannot open a second window in the single-window session of `acdev test`.
 
 ## License

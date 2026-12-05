@@ -1,12 +1,17 @@
 // How the app looks: the trip page with its map and the four tabs of the Trip tools, at 1280x800 and 800x600.
-// The test takes the pictures of docs/screenshots/ and checks what a picture cannot say: that map tiles loaded, that the
-// button covers nothing, and that nothing of the panel is cut off or wider than its box.
+// The test takes the pictures and checks what a picture cannot say: that map tiles loaded, that the button covers nothing,
+// and that nothing of the panel is cut off or wider than its box.
+//
+// The pictures go to the temp folder, not into the project: cdev test runs every file at once, and a file that appears in
+// the project while the tests run makes acdev rebuild the app and reload the pages of the other tests. To renew the
+// pictures of docs/screenshots/, run this file alone with LOOK_SHOTS=docs/screenshots (see the README).
 import { test, expect, type AppWindow } from 'acdev/test'
 import { mkdirSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { call, makeTrip, openTrip, register, wait } from './helpers'
 
-const SHOTS = resolve('docs', 'screenshots')
+const SHOTS = process.env.LOOK_SHOTS ? resolve(process.env.LOOK_SHOTS) : resolve(tmpdir(), 'trek-look')
 const TOOLS = /^(旅行工具箱|Trip tools)$/
 
 const tiles = (app: AppWindow) => app.evaluate<number>('[...document.querySelectorAll(".leaflet-tile")].filter((i) => i.complete && i.naturalWidth > 0).length')
@@ -35,7 +40,7 @@ const checkPanel = async (app: AppWindow) => {
   expect(problems).toEqual([])
 }
 
-// One test per window size: a window made smaller after the panel was used at the larger size is not a case of its own.
+// One test per window size. The size is given to the test (`size`) so that the window opens at it; resizing the window in the middle of a test reloaded pages.
 for (const [width, height] of [[1280, 800], [800, 600]] as const) {
 test(`look at ${width}x${height}: the map shows tiles, the tool box covers nothing and nothing in it is cut`, async ({ app }) => {
   mkdirSync(SHOTS, { recursive: true })
@@ -66,8 +71,6 @@ test(`look at ${width}x${height}: the map shows tiles, the tool box covers nothi
   await wait(2500)
 
   {
-    await app!.resize(width, height - 32)
-    await wait(1500)
     const tag = `${width}x${height}`
     // the button is a small pill in the row of the tabs; it covers neither the attribution of the map nor a tab
     const button = await rect(app!, '#dopame-tools-button')
@@ -104,5 +107,5 @@ test(`look at ${width}x${height}: the map shows tiles, the tool box covers nothi
     await app!.getByRole('dialog', { name: TOOLS }).getByRole('button', { name: /^(关闭|Close)$/ }).click()
     await expect(app!.getByRole('dialog', { name: TOOLS })).toHaveCount(0)
   }
-}, { timeout: 600000 })
+}, { timeout: 600000, size: [width, height - 32] })
 }
