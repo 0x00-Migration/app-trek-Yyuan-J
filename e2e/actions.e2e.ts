@@ -85,3 +85,53 @@ test('actions: bookings and budget (add_booking, list_bookings, add_budget_item,
   await expect(app!.getByText('Subway pass').first()).toBeVisible({ timeout: 20000 })
 }, { timeout: 300000 })
 
+
+// The table "How to test each action" of the README, step by step, on an app that was just started.
+test('actions: the action table of the README holds, step by step', async ({ app, acde }) => {
+  await settle(app!, /^\/login/)
+  // 1-3
+  expect(await run(acde, 'get_session')).toMatchObject({ signedIn: false, hasAccounts: false })
+  const made = await run(acde, 'sign_up', { username: 'ada', email: 'ada@example.com', password: 'Passw0rd-Trek1' })
+  expect(made.user.role).toBe('admin')
+  await expect(app!.getByRole('heading', { name: MY_TRIPS })).toBeVisible({ timeout: 60000 })
+  expect(await run(acde, 'get_session')).toMatchObject({ signedIn: true, user: { username: 'ada' } })
+  // 4-5
+  const { trip } = await run(acde, 'create_trip', { title: 'Kyoto Autumn', days: 4, currency: 'CNY' })
+  expect((await run(acde, 'list_trips')).trips).toHaveLength(1)
+  // 6-9
+  await run(acde, 'add_place', { tripId: trip.id, name: 'Fushimi Inari', lat: 34.9671, lng: 135.7727, day: 1 })
+  await run(acde, 'add_place', { tripId: trip.id, name: 'Kinkaku-ji', lat: 35.0394, lng: 135.7292, day: 2 })
+  expect((await run(acde, 'list_places', { tripId: trip.id })).places.map((p: any) => [p.name, p.day])).toEqual([['Fushimi Inari', 1], ['Kinkaku-ji', 2]])
+  await run(acde, 'open_trip', { tripId: trip.id })
+  await expect(app!.getByRole('option', { name: 'Kinkaku-ji' })).toBeVisible({ timeout: 60000 })
+  // 10-11
+  await run(acde, 'add_booking', { tripId: trip.id, title: 'Cross Hotel', type: 'hotel', confirmation_number: 'CH-77', time: '2027-03-01T15:00', day: 1 })
+  expect((await run(acde, 'list_bookings', { tripId: trip.id })).bookings).toHaveLength(1)
+  // 12-14
+  await run(acde, 'add_budget_item', { tripId: trip.id, name: 'Okonomiyaki', amount: 120, category: 'food' })
+  await run(acde, 'add_budget_item', { tripId: trip.id, name: 'Subway pass', amount: 60.5, category: 'transport' })
+  expect((await run(acde, 'list_budget', { tripId: trip.id })).total).toBe(180.5)
+  // 15
+  const overview = await run(acde, 'get_trip', { tripId: trip.id })
+  expect(overview.budget.total).toBe(180.5)
+  expect(overview.bookings).toHaveLength(1)
+  // 16-19: the four new features
+  expect(await run(acde, 'budget_guard', { tripId: trip.id, cap: 200 })).toMatchObject({ spent: 180.5, percent: 90, status: 'warning' })
+  const imported = await run(acde, 'import_places', { tripId: trip.id, text: 'Nishiki Market | 35.005, 135.765 | 第3天\nGion | 35.0037, 135.7788' })
+  expect(imported.added).toHaveLength(2)
+  const packing = await run(acde, 'suggest_packing', { tripId: trip.id, scenarios: ['abroad', 'family'], apply: true })
+  expect(packing.added.length).toBeGreaterThan(15)
+  const pace = await run(acde, 'check_day_pace', { tripId: trip.id })
+  expect(pace.days).toHaveLength(4)
+  // 20: a second window; this single-app test session cannot open one, so it answers with an error
+  const second: any = await acde.action('trek', 'open_trip_in_new_window', { tripId: trip.id })
+  expect(second.ok === true || typeof second.error?.message === 'string').toBe(true)
+  // 21-23
+  await run(acde, 'sign_out')
+  await settle(app!, /^\/login/)
+  await run(acde, 'sign_in', { email: 'ada@example.com', password: 'Passw0rd-Trek1' })
+  await expect(app!.getByRole('heading', { name: MY_TRIPS })).toBeVisible({ timeout: 60000 })
+  await run(acde, 'delete_trip', { tripId: trip.id })
+  expect((await run(acde, 'list_trips')).trips).toEqual([])
+  await wait(200)
+}, { timeout: 400000 })

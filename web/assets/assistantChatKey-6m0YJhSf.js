@@ -1,1 +1,0 @@
-import{In as e}from"./client-BO0_QnJ3.js";function t(e){return e.kind===`home`?0:e.kind===`trip`?e.tripId:-e.journeyId}function n(t){return t===0?e:t<0?{kind:`journey`,journeyId:-t}:{kind:`trip`,tripId:t}}function r(e){return e>0?e:n(e)}export{n,r,t};

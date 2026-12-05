@@ -1,7 +1,7 @@
 From 2f41c8c1b24a770bd5e3a23b08a69a625b33752b Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 19:28:39 +0800
-Subject: [PATCH 2/4] Dopame OS: no service worker, seven languages
+Subject: [PATCH 2/7] Dopame OS: no service worker, seven languages
 
 The web view of the runtime has no service workers, so vite-plugin-pwa (and the 60 MB precache list it builds) is left out. The language list keeps en, zh, zh-TW, ja, de, fr and es: each language is a 1.4 MB chunk of the pages, 28 of them made up half of the package.
 ---

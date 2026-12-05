@@ -1,0 +1,124 @@
+From ec4b71205e5d7787e4c884e52e008c63ebb1b4b1 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:17:57 +0800
+Subject: [PATCH 5/7] Dopame OS: the questions TREK asked with confirm() are
+ asked in the page
+
+The web view of the runtime has no browser dialogs: confirm() answers false at once, so emptying the file trash, clearing the packed items, removing a journey contributor and deleting a user did nothing. askConfirm() asks through window.dopameConfirm (drawn by the app's own scripts) when it exists and through confirm() elsewhere.
+---
+ client/src/components/Files/useFileManager.ts        |  5 +++--
+ client/src/components/Journey/useJourneySettings.ts  |  3 ++-
+ client/src/components/Packing/usePackingListPanel.ts |  7 +++++--
+ client/src/pages/admin/useAdmin.ts                   |  3 ++-
+ client/src/utils/askConfirm.ts                       | 11 +++++++++++
+ 5 files changed, 23 insertions(+), 6 deletions(-)
+ create mode 100644 client/src/utils/askConfirm.ts
+
+diff --git a/client/src/components/Files/useFileManager.ts b/client/src/components/Files/useFileManager.ts
+index b40afe434..1207c63f3 100644
+--- a/client/src/components/Files/useFileManager.ts
++++ b/client/src/components/Files/useFileManager.ts
+@@ -1,4 +1,5 @@
+ import { useState, useCallback, useEffect } from 'react'
++import { askConfirm } from '../../utils/askConfirm'
+ import { useDropzone } from 'react-dropzone'
+ import { useToast } from '../shared/Toast'
+ import { useTranslation, translateApiError } from '../../i18n'
+@@ -77,12 +78,12 @@ export function useFileManager({ files = [], onUpload, onDelete, onUpdate, place
+   const handleRestore = trash.restore
+ 
+   const handlePermanentDelete = async (fileId: number) => {
+-    if (!confirm(t('files.confirm.permanentDelete'))) return
++    if (!(await askConfirm(t('files.confirm.permanentDelete')))) return
+     await trash.permanentDelete(fileId)
+   }
+ 
+   const handleEmptyTrash = async () => {
+-    if (!confirm(t('files.confirm.emptyTrash'))) return
++    if (!(await askConfirm(t('files.confirm.emptyTrash')))) return
+     await trash.emptyTrash()
+   }
+ 
+diff --git a/client/src/components/Journey/useJourneySettings.ts b/client/src/components/Journey/useJourneySettings.ts
+index c6240ed32..56281c145 100644
+--- a/client/src/components/Journey/useJourneySettings.ts
++++ b/client/src/components/Journey/useJourneySettings.ts
+@@ -1,4 +1,5 @@
+ import type React from 'react';
++import { askConfirm } from '../../utils/askConfirm'
+ import { useEffect, useState } from 'react';
+ import { useNavigate } from 'react-router';
+ 
+@@ -169,7 +170,7 @@ export function useJourneySettings({ journey, onSaved, onRefresh, onContentChang
+   };
+ 
+   const handleRemoveContributor = async (c: JourneyContributor) => {
+-    if (!window.confirm(t('journey.contributors.removeConfirm', { username: c.username }))) return;
++    if (!(await askConfirm(t('journey.contributors.removeConfirm', { username: c.username })))) return;
+     try {
+       await journeyApi.removeContributor(journey.id, c.user_id);
+       toast.success(t('journey.contributors.removed'));
+diff --git a/client/src/components/Packing/usePackingListPanel.ts b/client/src/components/Packing/usePackingListPanel.ts
+index 2902a0b6c..3b7d5f155 100644
+--- a/client/src/components/Packing/usePackingListPanel.ts
++++ b/client/src/components/Packing/usePackingListPanel.ts
+@@ -1,4 +1,5 @@
+ import { useState, useMemo, useRef, useEffect, useCallback } from 'react'
++import { askConfirm } from '../../utils/askConfirm'
+ import { useTripStore } from '../../store/tripStore'
+ import { useCanDo } from '../../store/permissionsStore'
+ import { useAuthStore } from '../../store/authStore'
+@@ -147,12 +148,14 @@ export function usePackingList({ tripId, items, openImportSignal = 0, addCategor
+   })
+ 
+   const handleClearChecked = async () => {
+-    if (!confirm(t('packing.confirm.clearChecked', { count: abgehakt }))) return
++    if (!(await askConfirm(t('packing.confirm.clearChecked', { count: abgehakt })))) return
+     await clearChecked()
+   }
+   const lastClearSignal = useRef(clearCheckedSignal)
+   useEffect(() => {
+-    if (clearCheckedSignal !== lastClearSignal.current && clearCheckedSignal > 0 && confirm(t('packing.confirm.clearChecked', { count: abgehakt }))) void clearChecked()
++    if (clearCheckedSignal !== lastClearSignal.current && clearCheckedSignal > 0) {
++      void askConfirm(t('packing.confirm.clearChecked', { count: abgehakt })).then(yes => { if (yes) void clearChecked() })
++    }
+     lastClearSignal.current = clearCheckedSignal
+   }, [clearCheckedSignal, abgehakt, clearChecked, t])
+ 
+diff --git a/client/src/pages/admin/useAdmin.ts b/client/src/pages/admin/useAdmin.ts
+index 231973aaa..03646a7e8 100644
+--- a/client/src/pages/admin/useAdmin.ts
++++ b/client/src/pages/admin/useAdmin.ts
+@@ -1,4 +1,5 @@
+ import { useCallback, useEffect, useRef, useState } from 'react'
++import { askConfirm } from '../../utils/askConfirm'
+ import { useNavigate, useSearchParams } from 'react-router'
+ import apiClient, { adminApi, authApi } from '../../api/client'
+ import { useAuthStore } from '../../store/authStore'
+@@ -560,7 +561,7 @@ export function useAdmin() {
+       toast.error(t('admin.toast.cannotDeleteSelf'))
+       return
+     }
+-    if (!opts.confirmed && !confirm(t('admin.deleteUser', { name: user.username }))) return
++    if (!opts.confirmed && !(await askConfirm(t('admin.deleteUser', { name: user.username })))) return
+     try {
+       await adminApi.deleteUser(user.id)
+       usersWrites.current += 1
+diff --git a/client/src/utils/askConfirm.ts b/client/src/utils/askConfirm.ts
+new file mode 100644
+index 000000000..5771715d6
+--- /dev/null
++++ b/client/src/utils/askConfirm.ts
+@@ -0,0 +1,11 @@
++/**
++ * Asks a yes/no question and answers with the person's choice.
++ *
++ * Dopame OS: the web view of the runtime has no browser dialogs (confirm() answers false at once), so the
++ * app draws its own (src/page/dopame-core.js of the app sets window.dopameConfirm). Anywhere else the
++ * browser's own confirm() asks, as before.
++ */
++export function askConfirm(message: string): Promise<boolean> {
++  const own = (window as unknown as { dopameConfirm?: (message: string) => Promise<boolean> }).dopameConfirm
++  return own ? own(message) : Promise.resolve(window.confirm(message))
++}
+\ No newline at end of file

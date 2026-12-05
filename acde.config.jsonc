@@ -17,8 +17,9 @@
   // Two windows of the app edit the same trips and see each other's changes live.
   "multiple": true,
   "heapMb": 1024,
-  // Opening a second window of the app (the trip in two windows, editing together).
-  "capabilities": { "open": ["trek"] },
+  // open: a second window of the app (the trip in two windows, editing together). openFiles: links to other sites
+  // (a place's website, the maps) open in the system's browser.
+  "capabilities": { "open": ["trek"], "openFiles": true },
   "optional": [],
   "services": [],
   "requests": ["open-trip"],

@@ -6,6 +6,9 @@
     "0001-Dopame-OS-server-runs-as-one-bundle-on-Bun-data-in-t.patch",
     "0002-Dopame-OS-no-service-worker-seven-languages.patch",
     "0003-Dopame-OS-the-login-store-is-reachable-for-the-syste.patch",
-    "0004-Dopame-OS-no-release-notice-over-the-first-page.patch"
+    "0004-Dopame-OS-no-release-notice-over-the-first-page.patch",
+    "0005-Dopame-OS-the-questions-TREK-asked-with-confirm-are-.patch",
+    "0006-Dopame-OS-names-for-three-icon-only-buttons.patch",
+    "0007-Dopame-OS-raster-map-fallback-on-the-German-OpenStre.patch"
   ]
 }

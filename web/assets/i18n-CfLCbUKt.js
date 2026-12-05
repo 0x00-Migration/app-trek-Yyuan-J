@@ -1,1 +1,0 @@
-import{n as e}from"./TranslationContext-DCGVqyP0.js";import{t}from"./vendor-react-B0OdGgUs.js";var n=t();function r({html:t,params:r,as:i,className:a,id:o}){let{tHtml:s}=e();return(0,n.jsx)(i??`span`,{className:a,id:o,dangerouslySetInnerHTML:{__html:s(t,r)}})}export{r as t};

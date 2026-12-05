@@ -1,7 +1,7 @@
 From 121e4c422e5dd1679c224bed060f59e43064a338 Mon Sep 17 00:00:00 2001
 From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
 Date: Sat, 5 Dec 2026 20:23:07 +0800
-Subject: [PATCH 3/4] Dopame OS: the login store is reachable for the system
+Subject: [PATCH 3/7] Dopame OS: the login store is reachable for the system
  agent's actions
 
 The actions of the app (sign_up, sign_in, sign_out) call the same store the login page uses, so the window follows the sign-in without a reload (the web view of the runtime loses the cookies of a test session on a reload, and a reload ends the next action on its way).

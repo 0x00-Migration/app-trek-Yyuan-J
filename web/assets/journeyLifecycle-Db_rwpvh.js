@@ -1,1 +1,0 @@
-import{i as e}from"./localDate-DGYbK6Q5.js";function t(t,n,r,i){if(t===`archived`)return`archived`;if(i===`draft`||i===`live`||i===`completed`)return i;if(n&&r){let t=e();return n<=t&&t<=r?`live`:n>t?`upcoming`:`completed`}return!n&&!r?`draft`:n&&!r?n>e()?`upcoming`:`live`:!n&&r?r<e()?`completed`:`live`:`completed`}export{t};

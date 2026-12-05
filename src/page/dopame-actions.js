@@ -249,10 +249,7 @@
 
     async open_trip_in_new_window(args) {
       const id = tripIdOf(args);
-      await api().get('/trips/' + id);
-      const { open } = await import('acde:open');
-      const { window: opened } = await open('trek', { kind: 'open-trip', tripId: id });
-      return { opened: id, window: opened ? opened.id : null };
+      return { opened: id, window: await T().openInNewWindow(id) };
     },
 
     async budget_guard(args) {

@@ -1,0 +1,27 @@
+From fef7604d8f939f87ce16c2231623b8b37218cd61 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:21:02 +0800
+Subject: [PATCH 7/7] Dopame OS: raster map fallback on the German
+ OpenStreetMap server
+
+tile.openstreetmap.org answers the runtime's web view with its access-blocked picture; tile.openstreetmap.de, a preset of TREK too, serves the tiles.
+---
+ client/src/constants/mapDefaults.ts | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/client/src/constants/mapDefaults.ts b/client/src/constants/mapDefaults.ts
+index c6cbd21fc..74b0d7241 100644
+--- a/client/src/constants/mapDefaults.ts
++++ b/client/src/constants/mapDefaults.ts
+@@ -63,7 +63,10 @@ export const CYCLOSM_TILE_MAXZOOM = 20
+  * browsers refuse a context in the first place. Attribution is required and comes
+  * from attributionForTile(), which already reads this host as OpenStreetMap.
+  */
+-export const RASTER_FALLBACK_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
++// Dopame OS: tile.openstreetmap.org answers the tile requests of the runtime's web view with its "Access
++// blocked" picture (its usage policy wants a browser's Referer and agent), so the fallback is the German
++// OpenStreetMap server, which is also one of TREK's presets and serves them.
++export const RASTER_FALLBACK_TILE_URL = 'https://tile.openstreetmap.de/{z}/{x}/{y}.png'
+ export const RASTER_FALLBACK_MAX_ZOOM = 19
+ 
+ // OpenFreeMap, the default basemap since CARTO began watermarking keyless tiles

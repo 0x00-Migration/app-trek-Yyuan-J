@@ -79,6 +79,8 @@
       },
       error: '出错了：',
       loading: '加载中…',
+      newWindow: '在新窗口打开这个行程',
+      newWindowFailed: '这里打不开第二个窗口：',
     },
     en: {
       button: 'Trip tools',
@@ -146,6 +148,8 @@
       },
       error: 'Something went wrong: ',
       loading: 'Loading…',
+      newWindow: 'Open this trip in a new window',
+      newWindowFailed: 'A second window cannot be opened here: ',
     },
   };
   const tx = () => (T().isZh() ? TEXT.zh : TEXT.en);
@@ -381,7 +385,9 @@
     const t = tx();
     const dark = document.documentElement.classList.contains('dark') || matchMedia('(prefers-color-scheme: dark)').matches;
     panel = h('div', { id: 'dopame-tools', role: 'dialog', 'aria-label': t.title, class: dark ? 'dark' : '' },
-      h('header', null, h('h2', null, t.title), h('button', { class: 'd-btn secondary', type: 'button', 'aria-label': t.close, onClick: close }, '×')),
+      h('header', null, h('h2', null, t.title), h('div', { class: 'd-row', style: 'margin:0' },
+        h('button', { class: 'd-btn secondary', type: 'button', 'aria-label': t.newWindow, title: t.newWindow, onClick: newWindow }, '⧉'),
+        h('button', { class: 'd-btn secondary', type: 'button', 'aria-label': t.close, onClick: close }, '×'))),
       h('div', { role: 'tablist', 'aria-label': t.tablist },
         Object.keys(TABS).map((key) => h('button', { role: 'tab', type: 'button', id: 'dopame-tab-' + key, 'aria-selected': String(key === current), onClick: () => select(key) }, t.tabs[key]))),
       h('div', { role: 'tabpanel', 'aria-label': t.tabs[current] }, t.loading));
@@ -394,6 +400,15 @@
     }, 5000);
   }
 
+  async function newWindow() {
+    const tripId = T().currentTripId();
+    const note = panel && panel.querySelector('[role=tabpanel]');
+    try {
+      await T().openInNewWindow(tripId);
+    } catch (error) {
+      if (note) note.prepend(h('div', { class: 'd-status over', role: 'alert' }, tx().newWindowFailed + (error && error.message ? error.message : error)));
+    }
+  }
   function select(key) {
     current = key;
     const t = tx();

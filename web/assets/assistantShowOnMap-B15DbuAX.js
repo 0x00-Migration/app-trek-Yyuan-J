@@ -1,1 +1,0 @@
-import{y as e}from"./useAssistantHints-dQUXaAh0.js";function t(t,n=null){return e(t.entity).onMap?.(t,n)??null}function n(e){return e.kind===`tab`?`?${new URLSearchParams({tab:e.tab,...e.params}).toString()}`:e.placeId===null?e.dayId===null?``:`?day=${e.dayId}`:`?place=${e.placeId}`}export{t as n,n as t};

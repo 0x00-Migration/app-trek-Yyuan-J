@@ -1,0 +1,45 @@
+From 5c19beefdeaa53d403377fbb56923a6cd0963172 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:20:51 +0800
+Subject: [PATCH 6/7] Dopame OS: names for three icon-only buttons
+
+The password eye of the login page and the emoji and send buttons of the trip chat had no accessible name, so the system agent (and a screen reader) saw 'button' and nothing else.
+---
+ client/src/components/Collab/CollabChat.tsx | 4 ++--
+ client/src/pages/LoginPage.tsx              | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/client/src/components/Collab/CollabChat.tsx b/client/src/components/Collab/CollabChat.tsx
+index 2f8c090a1..6661e9acf 100644
+--- a/client/src/components/Collab/CollabChat.tsx
++++ b/client/src/components/Collab/CollabChat.tsx
+@@ -53,7 +53,7 @@ export default function CollabChat({ tripId, currentUser }: CollabChatProps) {
+         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6 }}>
+           {/* Emoji button */}
+           {canEdit && (
+-            <button type="button" ref={emojiBtnRef} onClick={() => setShowEmoji(!showEmoji)} style={{
++            <button type="button" aria-label="Emoji" ref={emojiBtnRef} onClick={() => setShowEmoji(!showEmoji)} style={{
+               width: 34, height: 34, borderRadius: '50%', border: 'none',
+               background: showEmoji ? 'var(--bg-hover)' : 'transparent',
+               color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+@@ -85,7 +85,7 @@ export default function CollabChat({ tripId, currentUser }: CollabChatProps) {
+ 
+           {/* Send */}
+           {canEdit && (
+-            <button type="button" onMouseDown={e => e.preventDefault()} onClick={handleSend} disabled={(!text.trim() && !imageFiles.length) || sending} style={{
++            <button type="button" aria-label={t('collab.chat.send')} onMouseDown={e => e.preventDefault()} onClick={handleSend} disabled={(!text.trim() && !imageFiles.length) || sending} style={{
+               width: 34, height: 34, borderRadius: '50%', border: 'none',
+               background: text.trim() || imageFiles.length ? 'var(--accent)' : 'var(--border-primary)',
+               color: text.trim() || imageFiles.length ? 'var(--accent-text)' : 'var(--text-faint)', display: 'flex', alignItems: 'center', justifyContent: 'center',
+diff --git a/client/src/pages/LoginPage.tsx b/client/src/pages/LoginPage.tsx
+index 6b60238b9..52f92d376 100644
+--- a/client/src/pages/LoginPage.tsx
++++ b/client/src/pages/LoginPage.tsx
+@@ -863,6 +863,7 @@ export default function LoginPage(): React.ReactElement {
+                         />
+                         <button
+                           type="button"
++                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                           onClick={() => setShowPassword((v) => !v)}
+                           style={{
+                             position: 'absolute',

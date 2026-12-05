@@ -461,8 +461,99 @@
     return { day: day.day_number, savedKm: entry.savesKm, order: [...entry.betterOrder, ...rest] };
   }
 
+  // ------------------------------------------------------ windows and links
+  //
+  // The same trip in a second window of the app: the window that opens gets the request "open-trip"
+  // (dopame-actions.js shows the trip in it). Both windows are on one backend, so what one edits the
+  // other shows at once.
+  async function openInNewWindow(tripId) {
+    await api.get('/trips/' + tripId);
+    const { open } = await import('acde:open');
+    const { window: opened } = await open('trek', { kind: 'open-trip', tripId });
+    return opened ? opened.id : null;
+  }
+
+  // The web view has no browser to open an external page in (window.open gives null), so the links
+  // of TREK to other sites (a place's website, the maps) go to the system's browser.
+  const external = (url) => /^https?:\/\//i.test(String(url || '')) && !String(url).startsWith(location.origin + '/');
+  async function openExternal(url) {
+    try {
+      const { open } = await import('acde:open');
+      await open({ kind: 'open-link', url: String(url) });
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+  const nativeOpen = window.open.bind(window);
+  window.open = function (url, ...rest) {
+    if (!external(url)) return nativeOpen(url, ...rest);
+    openExternal(url).then((ok) => ok || nativeOpen(url, ...rest));
+    return null;
+  };
+  document.addEventListener(
+    'click',
+    (event) => {
+      const link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (link && link.target === '_blank' && external(link.href)) {
+        event.preventDefault();
+        openExternal(link.href);
+      }
+    },
+    true,
+  );
+  // ------------------------------------------------------------ a yes/no question
+  //
+  // confirm() answers false at once in the runtime's web view. TREK asks through askConfirm() (patch 0005)
+  // in the places where it used the browser's dialog (empty the file trash, clear the packed items, remove a
+  // contributor, delete a user); that function uses this one.
+  window.dopameConfirm = (message) =>
+    new Promise((resolve) => {
+      const zh = isZh();
+      const style = (node, css) => Object.assign(node.style, css);
+      const overlay = document.createElement('div');
+      style(overlay, { position: 'fixed', inset: '0', zIndex: '2147483600', background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center' });
+      const box = document.createElement('div');
+      box.setAttribute('role', 'alertdialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', zh ? '请确认' : 'Please confirm');
+      style(box, { background: '#fff', color: '#111827', borderRadius: '12px', padding: '18px 20px', width: 'min(420px, calc(100vw - 32px))', font: '14px/1.5 system-ui, sans-serif', boxShadow: '0 12px 40px rgba(0,0,0,.4)' });
+      if (document.documentElement.classList.contains('dark')) style(box, { background: '#18181b', color: '#f4f4f5' });
+      const text = document.createElement('p');
+      text.textContent = String(message);
+      style(text, { margin: '0 0 16px', whiteSpace: 'pre-wrap' });
+      const row = document.createElement('div');
+      style(row, { display: 'flex', gap: '8px', justifyContent: 'flex-end' });
+      const done = (answer) => {
+        document.removeEventListener('keydown', onKey, true);
+        overlay.remove();
+        resolve(answer);
+      };
+      const button = (label, primary, answer) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = label;
+        style(b, { border: '1px solid #0f766e', borderRadius: '8px', padding: '6px 14px', cursor: 'pointer', font: 'inherit', background: primary ? '#0f766e' : 'transparent', color: primary ? '#fff' : 'inherit' });
+        b.addEventListener('click', () => done(answer));
+        return b;
+      };
+      const onKey = (event) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          done(false);
+        }
+      };
+      document.addEventListener('keydown', onKey, true);
+      const ok = button(zh ? '确定' : 'OK', true, true);
+      row.append(button(zh ? '取消' : 'Cancel', false, false), ok);
+      box.append(text, row);
+      overlay.append(box);
+      document.body.append(overlay);
+      ok.focus();
+    });
   window.trekDopame = {
     api,
+    openInNewWindow,
     num,
     sleep,
     currentTripId,

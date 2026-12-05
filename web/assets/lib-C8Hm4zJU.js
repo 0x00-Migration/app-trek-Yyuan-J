@@ -1,1 +1,0 @@
-import{h as e}from"./index-yak94c9U.js";function t(t){e(t,[/\r?\n|\r/g,n])}function n(){return{type:`break`}}function r(){return function(e){t(e)}}export{r as t};

@@ -1,7 +1,7 @@
 // The actions of the app, in one place: `node scripts/actions.mjs` writes them into
 // acde.config.jsonc ("actions") and prints the tables of README.md and README.en.md.
 // src/page/dopame-actions.js implements every name listed here.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -211,9 +211,11 @@ const params = (schema, lang) => {
   if (!keys.length) return lang === 'zh' ? '（无）' : '(none)';
   return keys.map((k) => `\`${k}\`${schema.required.includes(k) ? '*' : ''}`).join('、');
 };
+// a pipe inside a cell would end it
+const cell = (text) => text.replace(/\|/g, '\\|');
 export const tables = () => {
-  const zh = ['| 动作名 | 作用 | 参数（* 必填） |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${a.zh} | ${params(a.schema, 'zh')} |`)];
-  const en = ['| Action | What it does | Parameters (* required) |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${a.en} | ${params(a.schema, 'en').replace(/、/g, ', ')} |`)];
+  const zh = ['| 动作名 | 作用 | 参数（* 必填） |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.zh)} | ${params(a.schema, 'zh')} |`)];
+  const en = ['| Action | What it does | Parameters (* required) |', '| --- | --- | --- |', ...ACTIONS.map((a) => `| \`${a.name}\` | ${cell(a.en)} | ${params(a.schema, 'en').replace(/、/g, ', ')} |`)];
   return { zh: zh.join('\n'), en: en.join('\n') };
 };
 
@@ -225,4 +227,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   config = config.replace(/\/\/ <actions>[\s\S]*?\/\/ <\/actions>/, () => `// <actions>\n  "actions": ${json},\n  // </actions>`);
   writeFileSync(file, config);
   console.log(`${ACTIONS.length} actions written to acde.config.jsonc`);
+  // the tables of the READMEs, between <!-- actions --> and <!-- /actions -->
+  const { zh, en } = tables();
+  for (const [name, table] of [['README.md', zh], ['README.en.md', en]]) {
+    const readme = join(here, '..', name);
+    if (!existsSync(readme)) continue;
+    const text = readFileSync(readme, 'utf8');
+    writeFileSync(readme, text.replace(/<!-- actions -->[\s\S]*?<!-- \/actions -->/, () => `<!-- actions -->\n${table}\n<!-- /actions -->`));
+  }
 }
