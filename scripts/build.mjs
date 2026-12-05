@@ -1,6 +1,6 @@
 // Builds TREK for Dopame OS from upstream/ (TREK v5.2.2) and patches/.
 //
-//   node scripts/build.mjs [--work DIR] [--no-prepare] [--no-compile] [--clean]
+//   node scripts/build.mjs [--work DIR] [--no-prepare] [--no-compile] [--only shared,server,client] [--clean]
 //
 //   1. prepare   a copy of upstream/ in build/work with patches/*.patch applied (git apply)
 //                and its dependencies installed (bun install)
@@ -88,7 +88,8 @@ function prepare() {
 function compile() {
   step('listing the migrations');
   console.log(`${genLists(join(WORK, 'server'))} migrations`);
-  for (const workspace of ['shared', 'server', 'client']) {
+  const only = (option('only') || 'shared,server,client').split(',');
+  for (const workspace of ['shared', 'server', 'client'].filter((name) => only.includes(name))) {
     step(`building ${workspace}`);
     run('bun', ['--bun', 'run', 'build'], join(WORK, workspace), { APP_VERSION: '5.2.2' });
   }
@@ -107,13 +108,16 @@ async function assemble() {
   const serverDist = join(WORK, 'server', 'dist');
   const here = (path) => relative(serverDist, path).split(sep).join('/');
   // Optional packages of NestJS that TREK does not use (class-validator for pipes, socket.io, ...)
-  const stubbed = ['class-validator', 'class-transformer', '@nestjs/microservices', '@nestjs/platform-socket.io', '@aws-sdk/client-s3'];
+  const stubbed = ['class-validator', 'class-transformer', '@nestjs/microservices', '@nestjs/platform-socket.io', '@aws-sdk/client-s3', 'pdf-parse'];
+  // pdf-parse (pdf.js) reads the text of a PDF for the booking import by an AI model; it needs DOMMatrix and a native
+  // canvas at load time, which the backend does not have, so loading it would end the server before it starts.
+  const stubSource = (name) => (name === 'pdf-parse' ? 'class PDFParse { constructor() { throw new Error("PDF reading is not available in this build") } }; module.exports = { PDFParse };' : 'module.exports = {};');
   const plugin = {
     name: 'dopame',
     setup(b) {
       b.onResolve({ filter: /^better-sqlite3$/ }, () => ({ path: join(ROOT, 'src', 'shims', 'better-sqlite3.js') }));
       b.onResolve({ filter: /.*/ }, (a) => (stubbed.some((s) => a.path === s || a.path.startsWith(`${s}/`)) ? { path: a.path, namespace: 'stub' } : undefined));
-      b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'module.exports = {};', loader: 'js' }));
+      b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({ contents: stubSource(a.path), loader: 'js' }));
       // The server finds its assets and pages from __dirname of its compiled files. In the bundle every
       // module keeps the __dirname it had in server/dist, below the folder src/server.js names (trek/).
       b.onLoad({ filter: /server[\\/]dist[\\/].*\.js$/ }, (a) => {
@@ -151,10 +155,11 @@ async function assemble() {
   const drop = /(^|[\\/])(help-media|sw\.js|sw-push\.js|workbox-[^\\/]*|registerSW\.js|stats\.html)$|\.(br|gz|woff|mp4|map)$/;
   cpSync(dist, web, { recursive: true, filter: (src) => !drop.test(src) });
 
-  // The page starts the app's actions (src/page/actions.js) next to TREK's own entry.
+  // The scripts of src/page/ run next to TREK's own entry: the actions of the system agent and the tool box.
   for (const file of readdirSync(join(ROOT, 'src', 'page'))) cpSync(join(ROOT, 'src', 'page', file), join(web, file));
   let html = readFileSync(join(web, 'index.html'), 'utf8');
-  html = html.replace(/<script[^>]*registerSW[^>]*><\/script>\s*/g, '').replace('<head>', '<head>\n    <script src="/dopame-actions.js"></script>');
+  const scripts = ['dopame-core.js', 'dopame-actions.js', 'dopame-tools.js'].map((f) => `<script src="/${f}"></script>`).join('\n    ');
+  html = html.replace(/<script[^>]*registerSW[^>]*><\/script>\s*/g, '').replace('<head>', `<head>\n    ${scripts}`);
   writeFileSync(join(web, 'index.html'), html);
   writeFileSync(join(trek, 'server', 'public', 'index.html'), html);
 

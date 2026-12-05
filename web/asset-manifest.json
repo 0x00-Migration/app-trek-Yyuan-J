@@ -5286,8 +5286,8 @@
     "src": "../shared/dist/i18n/zh/index.mjs",
     "isDynamicEntry": true
   },
-  "_AccountDemoLock-neL7j88n.js": {
-    "file": "assets/AccountDemoLock-neL7j88n.js",
+  "_AccountDemoLock-BidE707F.js": {
+    "file": "assets/AccountDemoLock-BidE707F.js",
     "name": "AccountDemoLock",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5297,7 +5297,7 @@
       "_TranslationContext-DCGVqyP0.js",
       "_platform-DQ2-nkjr.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_localDate-DGYbK6Q5.js",
       "_vendor-icons-eHq4juAM.js",
@@ -5306,15 +5306,15 @@
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_tourParts-DR_U_1H-.js",
+      "_tourParts-tAUFGOnF.js",
       "_dateFormat-CIspS9G9.js",
       "_useDateFormat-NPyG5vCI.js",
       "_glProviders-vMap2mMT.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_wanderer-BRwZfXb2.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_dawarich-C66ht34D.js",
-      "_sourceHintParts-3e-RU-Ji.js",
+      "_sourceHintParts-C7gJmvqj.js",
       "_oauthScopes-B8y0vPf8.js"
     ]
   },
@@ -5327,8 +5327,8 @@
       "_DawarichIcon-BIfhrrmZ.js"
     ]
   },
-  "_AssistantLauncher-B6xHsPjg.js": {
-    "file": "assets/AssistantLauncher-B6xHsPjg.js",
+  "_AssistantLauncher-DeLgtiG6.js": {
+    "file": "assets/AssistantLauncher-DeLgtiG6.js",
     "name": "AssistantLauncher",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5337,14 +5337,14 @@
       "_vendor-react-B0OdGgUs.js",
       "_i18n-CfLCbUKt.js",
       "_assistantChatKey-6m0YJhSf.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "_Tooltip-D6UkDYqB.js",
-      "_useAssistantHints-D1JtCMve.js",
+      "_useAssistantHints-dQUXaAh0.js",
       "_applePlatform-3YUC_8AE.js"
     ]
   },
-  "_AtlasCountryPlaces-BrW4lpZW.js": {
-    "file": "assets/AtlasCountryPlaces-BrW4lpZW.js",
+  "_AtlasCountryPlaces-BET8lmaJ.js": {
+    "file": "assets/AtlasCountryPlaces-BET8lmaJ.js",
     "name": "AtlasCountryPlaces",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5366,7 +5366,7 @@
       "_dawarich-C66ht34D.js",
       "_Skeleton-DHoSFfp6.js",
       "_SlidingTabs-BQt4F1Yj.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
+      "_PlSheetChrome-DJKdWmAJ.js",
       "_dawarichSuggestionModel-BNxAv9fN.js"
     ]
   },
@@ -5374,15 +5374,15 @@
     "file": "assets/BudgetPanel.constants-D7qvvJQ_.js",
     "name": "BudgetPanel.constants"
   },
-  "_CardBoundary-ZWOMBb-M.js": {
-    "file": "assets/CardBoundary-ZWOMBb-M.js",
+  "_CardBoundary-CpY-QrrJ.js": {
+    "file": "assets/CardBoundary-CpY-QrrJ.js",
     "name": "CardBoundary",
     "imports": [
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "index.html"
     ]
   },
@@ -5398,28 +5398,28 @@
       "_Tooltip-D6UkDYqB.js"
     ]
   },
-  "_CollabLinks-CYpMGy4j.js": {
-    "file": "assets/CollabLinks-CYpMGy4j.js",
+  "_CollabLinks-88Ytimiy.js": {
+    "file": "assets/CollabLinks-88Ytimiy.js",
     "name": "CollabLinks",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_EmptyState-DLHgPgo4.js",
       "_CollabAssistantBadge-CEiw4J4s.js"
     ]
   },
-  "_CollabPollOption-DcbTl7O5.js": {
-    "file": "assets/CollabPollOption-DcbTl7O5.js",
+  "_CollabPollOption-BiHl21bE.js": {
+    "file": "assets/CollabPollOption-BiHl21bE.js",
     "name": "CollabPollOption",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5427,12 +5427,12 @@
       "_vendor-icons-eHq4juAM.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_CollabAssistantBadge-CEiw4J4s.js"
     ]
   },
-  "_ConfirmDialog-00hbluSu.js": {
-    "file": "assets/ConfirmDialog-00hbluSu.js",
+  "_ConfirmDialog-0hqGMIMV.js": {
+    "file": "assets/ConfirmDialog-0hqGMIMV.js",
     "name": "ConfirmDialog",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5462,8 +5462,8 @@
       "_localDate-DGYbK6Q5.js"
     ]
   },
-  "_CostsSummaryCard-iTsdk2kg.js": {
-    "file": "assets/CostsSummaryCard-iTsdk2kg.js",
+  "_CostsSummaryCard-c-cx0XLn.js": {
+    "file": "assets/CostsSummaryCard-c-cx0XLn.js",
     "name": "CostsSummaryCard",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5474,7 +5474,7 @@
       "_TranslationContext-DCGVqyP0.js",
       "_platform-DQ2-nkjr.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_useExchangeRates-etKppdP5.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
@@ -5482,12 +5482,12 @@
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_markdownSanitize-vOxojuZI.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_markdownSanitize-CQPSHgMf.js",
       "_dateFormat-CIspS9G9.js",
       "_useDateFormat-NPyG5vCI.js",
       "_CustomSelect-lctBDXMm.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_CostsPanel.helpers-DKqgH2pK.js",
       "_FileManager.helpers-CXkuZ0U9.js"
@@ -5562,8 +5562,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_FigureBadge-BvSiNTo5.js": {
-    "file": "assets/FigureBadge-BvSiNTo5.js",
+  "_FigureBadge-B2YI_GlX.js": {
+    "file": "assets/FigureBadge-B2YI_GlX.js",
     "name": "FigureBadge",
     "imports": [
       "index.html",
@@ -5571,8 +5571,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_FigureBadge-DRqz-h5w.js": {
-    "file": "assets/FigureBadge-DRqz-h5w.js",
+  "_FigureBadge-D6R22ClQ.js": {
+    "file": "assets/FigureBadge-D6R22ClQ.js",
     "name": "FigureBadge",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5591,8 +5591,8 @@
       "_dateFormat-CIspS9G9.js"
     ]
   },
-  "_HelpAnchor-DdUuNOmp.js": {
-    "file": "assets/HelpAnchor-DdUuNOmp.js",
+  "_HelpAnchor-BMQik0N5.js": {
+    "file": "assets/HelpAnchor-BMQik0N5.js",
     "name": "HelpAnchor",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5600,8 +5600,8 @@
       "index.html"
     ]
   },
-  "_HelpButton-bEuEwyxw.js": {
-    "file": "assets/HelpButton-bEuEwyxw.js",
+  "_HelpButton-BUUduThU.js": {
+    "file": "assets/HelpButton-BUUduThU.js",
     "name": "HelpButton",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5612,8 +5612,8 @@
       "index.html"
     ]
   },
-  "_JournalBody-euOXhx_J.js": {
-    "file": "assets/JournalBody-euOXhx_J.js",
+  "_JournalBody-DKMg-QAq.js": {
+    "file": "assets/JournalBody-DKMg-QAq.js",
     "name": "JournalBody",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5621,29 +5621,29 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
       "_react-markdown-FNsYRL0n.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_lib-DEIi9EOz.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_lib-C8Hm4zJU.js",
       "_JourneyEntryCover-BJEZWJfn.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_useTileUrl-x7A00pDA.js",
       "_useIsMobile-CGbNJoul.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_journeyMapLines-B0ta5V-_.js",
-      "_gcj02Crs-BzO4CfbO.js",
+      "_journeyMapLines-psP7o_DW.js",
+      "_gcj02Crs-W_V7RflP.js",
       "_dawarichTrail-Cf2sQyZH.js",
-      "_glLazy-VvzJ3LoO.js"
+      "_glLazy-D8mr9SXJ.js"
     ]
   },
-  "_JourneyDayImportReview-Cv3fVBj_.js": {
-    "file": "assets/JourneyDayImportReview-Cv3fVBj_.js",
+  "_JourneyDayImportReview-BaoAZK1Y.js": {
+    "file": "assets/JourneyDayImportReview-BaoAZK1Y.js",
     "name": "JourneyDayImportReview",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5652,7 +5652,7 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
@@ -5662,10 +5662,10 @@
       "_Tooltip-D6UkDYqB.js",
       "_journeyStore-4YUxiCOQ.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_JourneyEntryCover-BJEZWJfn.js",
       "_useGeolocation-CcDw3fzw.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
@@ -5675,21 +5675,21 @@
       "_CustomSelect-lctBDXMm.js",
       "_relativeTime-C_R4XpEB.js",
       "_dawarichTrail-Cf2sQyZH.js",
-      "_useCopied-ChxgM5fA.js",
+      "_useCopied-Qc80KUGW.js",
       "_usePlaceLanguage-CpAW0H8s.js",
       "_dawarich-C66ht34D.js",
       "_dawarichSuggestionModel-BNxAv9fN.js",
       "_convertHeic-CqIfK0hr.js",
-      "_JournalBody-euOXhx_J.js",
+      "_JournalBody-DKMg-QAq.js",
       "_TripMemberAvatar-Bn-Oyptk.js",
-      "_useProviderPhotoAdds-DshIIaOG.js"
+      "_useProviderPhotoAdds-D2tNgcnr.js"
     ],
     "dynamicImports": [
       "src/pages/JourneyStudioPage.tsx"
     ]
   },
-  "_JourneyDayJump-CUy66flh.js": {
-    "file": "assets/JourneyDayJump-CUy66flh.js",
+  "_JourneyDayJump-liq8CjeE.js": {
+    "file": "assets/JourneyDayJump-liq8CjeE.js",
     "name": "JourneyDayJump",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5701,7 +5701,7 @@
       "_Tooltip-D6UkDYqB.js",
       "_JourneyEntryCover-BJEZWJfn.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
-      "_JournalBody-euOXhx_J.js"
+      "_JournalBody-DKMg-QAq.js"
     ]
   },
   "_JourneyDetailPage.helpers-CQZTTaQs.js": {
@@ -5728,27 +5728,27 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_MAssistantScreen-C6Hz1q_Y.js": {
-    "file": "assets/MAssistantScreen-C6Hz1q_Y.js",
+  "_MAssistantScreen-9Mh8EmrH.js": {
+    "file": "assets/MAssistantScreen-9Mh8EmrH.js",
     "name": "MAssistantScreen",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-icons-eHq4juAM.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_CardBoundary-ZWOMBb-M.js",
-      "_useAssistantThread-CJ0q9cxS.js",
+      "_CardBoundary-CpY-QrrJ.js",
+      "_useAssistantThread-vQjCQgcg.js",
       "index.html",
       "_client-BO0_QnJ3.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_useAssistantHints-D1JtCMve.js",
-      "_useAssistantStatus-Bz1SaVTg.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_useAssistantHints-dQUXaAh0.js",
+      "_useAssistantStatus-D4fE8IT4.js",
       "_platform-DQ2-nkjr.js",
       "_i18n-CfLCbUKt.js",
       "_assistantChatKey-6m0YJhSf.js",
       "_MDropdownPanel-BCvV5H7U.js",
       "_MListRow-EOY2GBVD.js",
-      "_MConfirmSheet-D8TLWwcJ.js"
+      "_MConfirmSheet-BUpPBOy_.js"
     ],
     "dynamicImports": [
       "src/components/Assistant/map/RoutePeek.tsx"
@@ -5769,8 +5769,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_MConfirmSheet-D8TLWwcJ.js": {
-    "file": "assets/MConfirmSheet-D8TLWwcJ.js",
+  "_MConfirmSheet-BUpPBOy_.js": {
+    "file": "assets/MConfirmSheet-BUpPBOy_.js",
     "name": "MConfirmSheet",
     "imports": [
       "_vendor-icons-eHq4juAM.js",
@@ -5886,8 +5886,8 @@
       "assets/transport-light-poke-CTQj47xD.mp4"
     ]
   },
-  "_MDashWidgets-CFO6UuIp.js": {
-    "file": "assets/MDashWidgets-CFO6UuIp.js",
+  "_MDashWidgets-DlATANgV.js": {
+    "file": "assets/MDashWidgets-DlATANgV.js",
     "name": "MDashWidgets",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5898,7 +5898,7 @@
       "_settingsStore-BJb5c9r5.js",
       "_localDate-DGYbK6Q5.js",
       "_gradients-CVMRIkvr.js",
-      "_useDashboardTimezones-W8iZiwtM.js",
+      "_useDashboardTimezones-CpmPvWHa.js",
       "_formatters-G82Xo01d.js",
       "_client-BO0_QnJ3.js"
     ]
@@ -5920,26 +5920,26 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_MJourneyDetail-ByC_mPSF.js": {
-    "file": "assets/MJourneyDetail-ByC_mPSF.js",
+  "_MJourneyDetail-ErTPENcC.js": {
+    "file": "assets/MJourneyDetail-ErTPENcC.js",
     "name": "MJourneyDetail",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_JournalBody-euOXhx_J.js",
-      "_PhotoLightbox-6lKWnxoD.js",
-      "_JourneyDayImportReview-Cv3fVBj_.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_useProviderPhotoAdds-DshIIaOG.js",
+      "_JournalBody-DKMg-QAq.js",
+      "_PhotoLightbox-B7qNnIao.js",
+      "_JourneyDayImportReview-BaoAZK1Y.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_useProviderPhotoAdds-D2tNgcnr.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
       "_journeyStore-4YUxiCOQ.js",
       "_localDate-DGYbK6Q5.js",
       "_DawarichIcon-BIfhrrmZ.js",
-      "_useCopied-ChxgM5fA.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
-      "_authStore-BAz4FD-V.js",
+      "_useCopied-Qc80KUGW.js",
+      "_PlSheetChrome-DJKdWmAJ.js",
+      "_authStore-BvCyShTr.js",
       "_client-BO0_QnJ3.js",
       "index.html",
       "_MDancingTrek-DrSMJoF1.js",
@@ -5964,8 +5964,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_MNewTripSheet-CW7g50S4.js": {
-    "file": "assets/MNewTripSheet-CW7g50S4.js",
+  "_MNewTripSheet-CXBcgL93.js": {
+    "file": "assets/MNewTripSheet-CXBcgL93.js",
     "name": "MNewTripSheet",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5975,18 +5975,18 @@
       "_i18n-CfLCbUKt.js",
       "index.html",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_MChip-BTKBujRk.js",
       "_CustomSelect-lctBDXMm.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_client-BO0_QnJ3.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
-      "_tripFormModel-GzkJtl_h.js",
-      "_MConfirmSheet-D8TLWwcJ.js"
+      "_PlSheetChrome-DJKdWmAJ.js",
+      "_tripFormModel-BTg77sFN.js",
+      "_MConfirmSheet-BUpPBOy_.js"
     ]
   },
-  "_MPullIndicator-B1OczVsy.js": {
-    "file": "assets/MPullIndicator-B1OczVsy.js",
+  "_MPullIndicator-qjQednDt.js": {
+    "file": "assets/MPullIndicator-qjQednDt.js",
     "name": "MPullIndicator",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -5996,8 +5996,8 @@
       "index.html"
     ]
   },
-  "_MSectionNav-CyN0RIf7.js": {
-    "file": "assets/MSectionNav-CyN0RIf7.js",
+  "_MSectionNav-Bs2BRuRm.js": {
+    "file": "assets/MSectionNav-Bs2BRuRm.js",
     "name": "MSectionNav",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6035,19 +6035,19 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_MapView-CFGRx8o9.js": {
-    "file": "assets/MapView-CFGRx8o9.js",
+  "_MapView-BERp9LJA.js": {
+    "file": "assets/MapView-BERp9LJA.js",
     "name": "MapView",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_poiDropTarget-Baa1gfCI.js",
-      "_MarkerCluster.Default-EGcEt0Yw.js",
+      "_poiDropTarget-DQ59Y60u.js",
+      "_MarkerCluster.Default-B15YDV_L.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_gcj02Crs-BzO4CfbO.js",
+      "_gcj02Crs-W_V7RflP.js",
       "_mapViewport-JnilSQ-n.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_coincidentPlaces-BKc51rP4.js",
+      "_coincidentPlaces-DieVzJyp.js",
       "_client-BO0_QnJ3.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_settingsStore-BJb5c9r5.js",
@@ -6061,23 +6061,23 @@
       "index.html"
     ]
   },
-  "_MarkdownEditable-DtZ5WUT8.js": {
-    "file": "assets/MarkdownEditable-DtZ5WUT8.js",
+  "_MarkdownEditable-DfrSCwHK.js": {
+    "file": "assets/MarkdownEditable-DfrSCwHK.js",
     "name": "MarkdownEditable",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_todoListModel-DpXlhJgG.js",
-      "_TripJournalLinkSection-tC3E-r8a.js"
+      "_TripJournalLinkSection-CGxCNq6W.js"
     ]
   },
   "_MarkdownToolbar-D4hX8ico.js": {
@@ -6092,21 +6092,21 @@
     "file": "assets/MarkerCluster-d9yiDMe6.css",
     "src": "_MarkerCluster-d9yiDMe6.css"
   },
-  "_MarkerCluster.Default-EGcEt0Yw.js": {
-    "file": "assets/MarkerCluster.Default-EGcEt0Yw.js",
+  "_MarkerCluster.Default-B15YDV_L.js": {
+    "file": "assets/MarkerCluster.Default-B15YDV_L.js",
     "name": "MarkerCluster.Default",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_coincidentPlaces-BKc51rP4.js"
+      "_coincidentPlaces-DieVzJyp.js"
     ],
     "css": [
       "assets/MarkerCluster-d9yiDMe6.css"
     ]
   },
-  "_NameDialog-iT-wYRO2.js": {
-    "file": "assets/NameDialog-iT-wYRO2.js",
+  "_NameDialog-DXeRfsfB.js": {
+    "file": "assets/NameDialog-DXeRfsfB.js",
     "name": "NameDialog",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6117,31 +6117,31 @@
       "index.html"
     ]
   },
-  "_Navbar-D28heuSs.js": {
-    "file": "assets/Navbar-D28heuSs.js",
+  "_Navbar-D3S0wUto.js": {
+    "file": "assets/Navbar-D3S0wUto.js",
     "name": "Navbar",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_settingsStore-BJb5c9r5.js",
       "_localDate-DGYbK6Q5.js",
       "_i18n-CfLCbUKt.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html",
-      "_notificationModel-DjoVLQww.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_HelpButton-bEuEwyxw.js",
-      "_AssistantLauncher-B6xHsPjg.js",
+      "_notificationModel-DOsqgIZL.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_HelpButton-BUUduThU.js",
+      "_AssistantLauncher-DeLgtiG6.js",
       "_PluginIcon-kh2kq1ZP.js",
       "_mailInboxOpener-CD_zFSCH.js",
       "_formatters-G82Xo01d.js",
       "_Toast-rAlq6i8n.js"
     ]
   },
-  "_NavigationMenu-BlDTsSpk.js": {
-    "file": "assets/NavigationMenu-BlDTsSpk.js",
+  "_NavigationMenu-B98rutbW.js": {
+    "file": "assets/NavigationMenu-B98rutbW.js",
     "name": "NavigationMenu",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6151,19 +6151,19 @@
       "_TranslationContext-DCGVqyP0.js",
       "_platform-DQ2-nkjr.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "index.html",
-      "_bookingParts-BYnyYCLB.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_glProviders-vMap2mMT.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_MapView-CFGRx8o9.js",
+      "_MapView-BERp9LJA.js",
       "_useIsDark-_v4hEwBY.js",
-      "_glLazy-VvzJ3LoO.js",
-      "_placeNavigation-4B2Fy858.js"
+      "_glLazy-D8mr9SXJ.js",
+      "_placeNavigation-C6wbmAsE.js"
     ]
   },
   "_NoteFormatToolbar-XG3tc2sP.js": {
@@ -6186,27 +6186,27 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_PageShell-CdBoTKsI.js": {
-    "file": "assets/PageShell-CdBoTKsI.js",
+  "_PageShell-CaMhc0sB.js": {
+    "file": "assets/PageShell-CaMhc0sB.js",
     "name": "PageShell",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_Navbar-D28heuSs.js"
+      "_Navbar-D3S0wUto.js"
     ]
   },
-  "_PageSidebar-CdzIO9Bp.js": {
-    "file": "assets/PageSidebar-CdzIO9Bp.js",
+  "_PageSidebar-jB635Dj0.js": {
+    "file": "assets/PageSidebar-jB635Dj0.js",
     "name": "PageSidebar",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
-      "_notificationLabels-B2GFDj_3.js"
+      "_notificationLabels-bUcc5WbH.js"
     ]
   },
-  "_PhotoLightbox-6lKWnxoD.js": {
-    "file": "assets/PhotoLightbox-6lKWnxoD.js",
+  "_PhotoLightbox-B7qNnIao.js": {
+    "file": "assets/PhotoLightbox-B7qNnIao.js",
     "name": "PhotoLightbox",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6214,14 +6214,14 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
-      "_VideoPlayerLazy-B_p9TFha.js",
+      "_VideoPlayerLazy-BJSmujf7.js",
       "_Tooltip-D6UkDYqB.js",
       "_i18n-CfLCbUKt.js",
       "_useDiscardGuard-BFMGxT21.js"
     ]
   },
-  "_PlSheetChrome-BMkqj0Tq.js": {
-    "file": "assets/PlSheetChrome-BMkqj0Tq.js",
+  "_PlSheetChrome-DJKdWmAJ.js": {
+    "file": "assets/PlSheetChrome-DJKdWmAJ.js",
     "name": "PlSheetChrome",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6231,19 +6231,19 @@
       "_CustomDateTimePicker-dkdy_S2B.js"
     ]
   },
-  "_PlaceAvatar-C5ICzA6R.js": {
-    "file": "assets/PlaceAvatar-C5ICzA6R.js",
+  "_PlaceAvatar-CpldH26z.js": {
+    "file": "assets/PlaceAvatar-CpldH26z.js",
     "name": "PlaceAvatar",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_categoryIcons-BSmuKpZN.js",
       "_photoService-DSj7Fb0E.js",
-      "_authStore-BAz4FD-V.js"
+      "_authStore-BvCyShTr.js"
     ]
   },
-  "_PluginContributions-C1uC1bv5.js": {
-    "file": "assets/PluginContributions-C1uC1bv5.js",
+  "_PluginContributions-Bz0EzA8j.js": {
+    "file": "assets/PluginContributions-Bz0EzA8j.js",
     "name": "PluginContributions",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6251,11 +6251,11 @@
       "_vendor-icons-eHq4juAM.js",
       "_client-BO0_QnJ3.js",
       "_Toast-rAlq6i8n.js",
-      "_PluginFrame-lpeUXye3.js"
+      "_PluginFrame-D9Iu3KLt.js"
     ]
   },
-  "_PluginFrame-lpeUXye3.js": {
-    "file": "assets/PluginFrame-lpeUXye3.js",
+  "_PluginFrame-D9Iu3KLt.js": {
+    "file": "assets/PluginFrame-D9Iu3KLt.js",
     "name": "PluginFrame",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6263,10 +6263,10 @@
       "_i18n-CfLCbUKt.js",
       "_TranslationContext-DCGVqyP0.js",
       "index.html",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_settingsStore-BJb5c9r5.js",
       "_Toast-rAlq6i8n.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_client-BO0_QnJ3.js",
       "_localDate-DGYbK6Q5.js"
     ]
@@ -6279,8 +6279,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_PluginWidgets-SDWF1zK-.js": {
-    "file": "assets/PluginWidgets-SDWF1zK-.js",
+  "_PluginWidgets-DauV13KH.js": {
+    "file": "assets/PluginWidgets-DauV13KH.js",
     "name": "PluginWidgets",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6289,18 +6289,18 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_PluginIcon-kh2kq1ZP.js",
       "index.html",
-      "_PluginFrame-lpeUXye3.js",
-      "_useDashboardTimezones-W8iZiwtM.js"
+      "_PluginFrame-D9Iu3KLt.js",
+      "_useDashboardTimezones-CpmPvWHa.js"
     ]
   },
-  "_RecordedRideFacts-CSo5R8Mt.js": {
-    "file": "assets/RecordedRideFacts-CSo5R8Mt.js",
+  "_RecordedRideFacts-BKCX4XG0.js": {
+    "file": "assets/RecordedRideFacts-BKCX4XG0.js",
     "name": "RecordedRideFacts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6310,7 +6310,7 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
@@ -6318,27 +6318,27 @@
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_ContextMenu-D5rXDmXG.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_runPace-BDQunLiF.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
       "_useDateFormat-NPyG5vCI.js",
       "_RouteCalculator-BQ3VM7Np.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_walkSchedule-ursgPG8n.js",
-      "_FigureBadge-BvSiNTo5.js",
+      "_FigureBadge-B2YI_GlX.js",
       "_useTouchDragBridge-DE0HPsYm.js",
-      "_useSaveTourToCollection-DV6e6X38.js"
+      "_useSaveTourToCollection-Bd7aLLxN.js"
     ]
   },
-  "_RoadtripSidebar-h1naBO8f.js": {
-    "file": "assets/RoadtripSidebar-h1naBO8f.js",
+  "_RoadtripSidebar-BdN_J0T6.js": {
+    "file": "assets/RoadtripSidebar-BdN_J0T6.js",
     "name": "RoadtripSidebar",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6346,20 +6346,20 @@
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_formatters-G82Xo01d.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_carrierRide-RJ93K4Sz.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_poiCategories-CshI9733.js",
+      "_carrierRide-CVt4lc5m.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_vendor-icons-eHq4juAM.js",
       "_Tooltip-D6UkDYqB.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
       "_typeScale-C0iuBsd3.js",
       "_client-BO0_QnJ3.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_EmptyState-DLHgPgo4.js",
       "_MDancingTrek-DrSMJoF1.js",
-      "_FigureBadge-DRqz-h5w.js",
+      "_FigureBadge-D6R22ClQ.js",
       "index.html",
       "_useDateFormat-NPyG5vCI.js",
       "_dateFormat-CIspS9G9.js"
@@ -6376,8 +6376,8 @@
       "_units-D2G6-TjJ.js"
     ]
   },
-  "_SacStepChip-HcseBS8Q.js": {
-    "file": "assets/SacStepChip-HcseBS8Q.js",
+  "_SacStepChip-CfPkZz-4.js": {
+    "file": "assets/SacStepChip-CfPkZz-4.js",
     "name": "SacStepChip",
     "imports": [
       "index.html",
@@ -6385,19 +6385,19 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_SafeMarkdown-BXNOYiO3.js": {
-    "file": "assets/SafeMarkdown-BXNOYiO3.js",
+  "_SafeMarkdown-BvSIAW0b.js": {
+    "file": "assets/SafeMarkdown-BvSIAW0b.js",
     "name": "SafeMarkdown",
     "imports": [
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "index.html",
-      "_markdownSanitize-vOxojuZI.js",
+      "_markdownSanitize-CQPSHgMf.js",
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_SharedChrome-BKwxk8wZ.js": {
-    "file": "assets/SharedChrome-BKwxk8wZ.js",
+  "_SharedChrome-Cx6rcJpJ.js": {
+    "file": "assets/SharedChrome-Cx6rcJpJ.js",
     "name": "SharedChrome",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6411,7 +6411,7 @@
       "_vendor-react-B0OdGgUs.js",
       "_settingsStore-BJb5c9r5.js",
       "_useAnchoredPosition-DpRJSH9_.js",
-      "_dayMerge-DkjH_azF.js"
+      "_dayMerge-Bq5k_r3Y.js"
     ]
   },
   "_Skeleton-DHoSFfp6.js": {
@@ -6476,8 +6476,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_TourDayRowFacts-DzqUVJNw.js": {
-    "file": "assets/TourDayRowFacts-DzqUVJNw.js",
+  "_TourDayRowFacts-CVldTDUV.js": {
+    "file": "assets/TourDayRowFacts-CVldTDUV.js",
     "name": "TourDayRowFacts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6488,18 +6488,18 @@
       "_i18n-CfLCbUKt.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "index.html",
       "_Tooltip-D6UkDYqB.js",
       "_dateFormat-CIspS9G9.js",
       "_runPace-BDQunLiF.js",
-      "_tourParts-DR_U_1H-.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_authStore-BAz4FD-V.js"
+      "_tourParts-tAUFGOnF.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_authStore-BvCyShTr.js"
     ]
   },
-  "_TourRouteProfile-DeGaLiFM.js": {
-    "file": "assets/TourRouteProfile-DeGaLiFM.js",
+  "_TourRouteProfile-CedkSrEx.js": {
+    "file": "assets/TourRouteProfile-CedkSrEx.js",
     "name": "TourRouteProfile",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6508,23 +6508,23 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "_assistantChatKey-6m0YJhSf.js",
       "index.html",
-      "_useAssistantThread-CJ0q9cxS.js",
-      "_useAssistantHints-D1JtCMve.js",
+      "_useAssistantThread-vQjCQgcg.js",
+      "_useAssistantHints-dQUXaAh0.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_runPace-BDQunLiF.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_mapCardParts-XptxNvyb.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_mapCardParts-BM_OykEY.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_SacStepChip-HcseBS8Q.js"
+      "_SacStepChip-CfPkZz-4.js"
     ]
   },
   "_TranslationContext-DCGVqyP0.js": {
@@ -6553,8 +6553,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_TripFormModal-DJ1Ocv_G.js": {
-    "file": "assets/TripFormModal-DJ1Ocv_G.js",
+  "_TripFormModal-DANuMJHL.js": {
+    "file": "assets/TripFormModal-DANuMJHL.js",
     "name": "TripFormModal",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6562,9 +6562,9 @@
       "_vendor-icons-eHq4juAM.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_tripFormModel-GzkJtl_h.js",
+      "_tripFormModel-BTg77sFN.js",
       "_i18n-CfLCbUKt.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
       "_settingsStore-BJb5c9r5.js",
       "_networkMode-2KmDKmHB.js",
@@ -6573,27 +6573,27 @@
       "_CustomSelect-lctBDXMm.js",
       "_NumericInput-D2oCk0V_.js",
       "_Toast-rAlq6i8n.js",
-      "_dialogParts-DffOaBIq.js"
+      "_dialogParts-dsI7kn_U.js"
     ]
   },
   "_TripJournalLinkSection-BQzAVW8S.css": {
     "file": "assets/TripJournalLinkSection-BQzAVW8S.css",
     "src": "_TripJournalLinkSection-BQzAVW8S.css"
   },
-  "_TripJournalLinkSection-tC3E-r8a.js": {
-    "file": "assets/TripJournalLinkSection-tC3E-r8a.js",
+  "_TripJournalLinkSection-CGxCNq6W.js": {
+    "file": "assets/TripJournalLinkSection-CGxCNq6W.js",
     "name": "TripJournalLinkSection",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-core-9NeJX10N.js",
       "_networkMode-2KmDKmHB.js",
-      "_RecordedRideFacts-CSo5R8Mt.js",
+      "_RecordedRideFacts-BKCX4XG0.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_platform-DQ2-nkjr.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_localDate-DGYbK6Q5.js",
       "_formatters-G82Xo01d.js",
@@ -6604,73 +6604,73 @@
       "_useDiscardGuard-BFMGxT21.js",
       "_Tooltip-D6UkDYqB.js",
       "_PluginIcon-kh2kq1ZP.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "_react-markdown-FNsYRL0n.js",
       "index.html",
       "_useListsSubTab-C393shQX.js",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_usePresence-CkybLu1f.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_ContextMenu-D5rXDmXG.js",
-      "_useAssistantHints-D1JtCMve.js",
-      "_dayLabel-C4exlBze.js",
+      "_useAssistantHints-dQUXaAh0.js",
+      "_dayLabel-BtHcTcsz.js",
       "_geo-DK6TK3Lk.js",
       "_units-D2G6-TjJ.js",
       "_reducedMotion-BRGpO___.js",
       "_photoService-DSj7Fb0E.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_markdownSanitize-vOxojuZI.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
-      "_lib-DEIi9EOz.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_markdownSanitize-CQPSHgMf.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
+      "_lib-C8Hm4zJU.js",
       "_dateFormat-CIspS9G9.js",
       "_useDateFormat-NPyG5vCI.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_RouteCalculator-BQ3VM7Np.js",
-      "_dayMerge-DkjH_azF.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_dayMerge-Bq5k_r3Y.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_routeGeometry-DPZM1J-n.js",
       "_ElevationProfile-Hkp1Nqwd.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_useTileUrl-x7A00pDA.js",
       "_CustomSelect-lctBDXMm.js",
       "_CostsPanel.helpers-DKqgH2pK.js",
-      "_noteSurface-4YgIVjdc.js",
-      "_useTripStays-BSpTQW_y.js",
+      "_noteSurface-DoSFbpjg.js",
+      "_useTripStays-C5hJ26rl.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_gcj02Crs-BzO4CfbO.js",
-      "_poiDropTarget-Baa1gfCI.js",
-      "_coincidentPlaces-BKc51rP4.js",
-      "_MapView-CFGRx8o9.js",
-      "_MarkerCluster.Default-EGcEt0Yw.js",
+      "_gcj02Crs-W_V7RflP.js",
+      "_poiDropTarget-DQ59Y60u.js",
+      "_coincidentPlaces-DieVzJyp.js",
+      "_MapView-BERp9LJA.js",
+      "_MarkerCluster.Default-B15YDV_L.js",
       "_dawarichTrail-Cf2sQyZH.js",
-      "_tripRouteLabels-DAHUtjLS.js",
+      "_tripRouteLabels-Dzy7VyRV.js",
       "_NoteFormatToolbar-XG3tc2sP.js",
       "_showOnMap-BeCjc8iK.js",
       "_useIsDark-_v4hEwBY.js",
-      "_bookingFormModel-CaNprbP4.js",
-      "_useCopied-ChxgM5fA.js",
+      "_bookingFormModel-BUdjSSCd.js",
+      "_useCopied-Qc80KUGW.js",
       "_placeSource-Dn_7Rn7n.js",
       "_usePlaceLanguage-CpAW0H8s.js",
       "_walkSchedule-ursgPG8n.js",
-      "_alternativeOverlays-Tv5TbBvf.js",
-      "_useRoadtripCorridor-EjHjOCio.js",
-      "_dayWindow-CxWNcfqu.js",
-      "_PhotoLightbox-6lKWnxoD.js",
-      "_NavigationMenu-BlDTsSpk.js",
+      "_alternativeOverlays-dddPU0kR.js",
+      "_useRoadtripCorridor-_LpldAK3.js",
+      "_dayWindow-DSv__SnW.js",
+      "_PhotoLightbox-B7qNnIao.js",
+      "_NavigationMenu-B98rutbW.js",
       "_wanderer-BRwZfXb2.js",
       "_useTouchDragBridge-DE0HPsYm.js",
       "_choiceParts-cL5HXD87.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_dawarichSuggestionModel-BNxAv9fN.js",
       "_convertHeic-CqIfK0hr.js",
-      "_placeNavigation-4B2Fy858.js",
-      "_tripFormModel-GzkJtl_h.js",
+      "_placeNavigation-C6wbmAsE.js",
+      "_tripFormModel-BTg77sFN.js",
       "_TripMemberAvatar-Bn-Oyptk.js",
-      "_sourceHintParts-3e-RU-Ji.js",
-      "_TripFormModal-DJ1Ocv_G.js"
+      "_sourceHintParts-C7gJmvqj.js",
+      "_TripFormModal-DANuMJHL.js"
     ],
     "dynamicImports": [
       "_client-BO0_QnJ3.js",
@@ -6703,8 +6703,8 @@
       "../node_modules/@maplibre/maplibre-gl-leaflet/dist/leaflet-maplibre-gl.mjs"
     ]
   },
-  "_VideoPlayerLazy-B_p9TFha.js": {
-    "file": "assets/VideoPlayerLazy-B_p9TFha.js",
+  "_VideoPlayerLazy-BJSmujf7.js": {
+    "file": "assets/VideoPlayerLazy-BJSmujf7.js",
     "name": "VideoPlayerLazy",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6716,13 +6716,13 @@
       "src/components/Journey/VideoPlayer.tsx"
     ]
   },
-  "_alternativeOverlays-Tv5TbBvf.js": {
-    "file": "assets/alternativeOverlays-Tv5TbBvf.js",
+  "_alternativeOverlays-dddPU0kR.js": {
+    "file": "assets/alternativeOverlays-dddPU0kR.js",
     "name": "alternativeOverlays",
     "imports": [
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_poiDropTarget-Baa1gfCI.js"
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_poiDropTarget-DQ59Y60u.js"
     ]
   },
   "_applePlatform-3YUC_8AE.js": {
@@ -6740,43 +6740,43 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_assistantFrame-B2Fgogbu.js": {
-    "file": "assets/assistantFrame-B2Fgogbu.js",
+  "_assistantFrame-CvZq-JQh.js": {
+    "file": "assets/assistantFrame-CvZq-JQh.js",
     "name": "assistantFrame",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
       "_assistantChatKey-6m0YJhSf.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_ContextMenu-D5rXDmXG.js",
-      "_useAssistantThread-CJ0q9cxS.js",
+      "_useAssistantThread-vQjCQgcg.js",
       "_EmptyState-DLHgPgo4.js",
       "_Spinner-BdH9lwg-.js",
-      "_useAssistantHints-D1JtCMve.js"
+      "_useAssistantHints-dQUXaAh0.js"
     ]
   },
-  "_assistantShowOnMap-CnhUsHBD.js": {
-    "file": "assets/assistantShowOnMap-CnhUsHBD.js",
+  "_assistantShowOnMap-B15DbuAX.js": {
+    "file": "assets/assistantShowOnMap-B15DbuAX.js",
     "name": "assistantShowOnMap",
     "imports": [
-      "_useAssistantHints-D1JtCMve.js"
+      "_useAssistantHints-dQUXaAh0.js"
     ]
   },
-  "_assistantStore-yHZ9fk_9.js": {
-    "file": "assets/assistantStore-yHZ9fk_9.js",
+  "_assistantStore-DN4ePcEb.js": {
+    "file": "assets/assistantStore-DN4ePcEb.js",
     "name": "assistantStore",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_vendor-core-9NeJX10N.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_assistantChatKey-6m0YJhSf.js",
       "_settingsStore-BJb5c9r5.js"
@@ -6789,8 +6789,8 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_authStore-BAz4FD-V.js": {
-    "file": "assets/authStore-BAz4FD-V.js",
+  "_authStore-BvCyShTr.js": {
+    "file": "assets/authStore-BvCyShTr.js",
     "name": "authStore",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6813,8 +6813,8 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_bookingFormModel-CaNprbP4.js": {
-    "file": "assets/bookingFormModel-CaNprbP4.js",
+  "_bookingFormModel-BUdjSSCd.js": {
+    "file": "assets/bookingFormModel-BUdjSSCd.js",
     "name": "bookingFormModel",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -6825,14 +6825,14 @@
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_placeSearch-gGnISU1e.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_mapControlShadow-SDIfq2Bm.js",
-      "_useCopied-ChxgM5fA.js",
+      "_useCopied-Qc80KUGW.js",
       "_usePlaceLanguage-CpAW0H8s.js"
     ]
   },
-  "_bookingParts-BYnyYCLB.js": {
-    "file": "assets/bookingParts-BYnyYCLB.js",
+  "_bookingParts-BQvHtb6X.js": {
+    "file": "assets/bookingParts-BQvHtb6X.js",
     "name": "bookingParts",
     "imports": [
       "_vendor-react-B0OdGgUs.js",
@@ -6854,17 +6854,17 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_carrierRide-RJ93K4Sz.js": {
-    "file": "assets/carrierRide-RJ93K4Sz.js",
+  "_carrierRide-CVt4lc5m.js": {
+    "file": "assets/carrierRide-CVt4lc5m.js",
     "name": "carrierRide",
     "imports": [
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_dayMerge-DkjH_azF.js"
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_dayMerge-Bq5k_r3Y.js"
     ]
   },
   "_categoryIcons-BSmuKpZN.js": {
@@ -6901,21 +6901,21 @@
       "_placePrefetcher-D298bsbe.js"
     ]
   },
-  "_coincidentPlaces-BKc51rP4.js": {
-    "file": "assets/coincidentPlaces-BKc51rP4.js",
+  "_coincidentPlaces-DieVzJyp.js": {
+    "file": "assets/coincidentPlaces-DieVzJyp.js",
     "name": "coincidentPlaces",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_geo-DK6TK3Lk.js",
-      "_dayMerge-DkjH_azF.js"
+      "_dayMerge-Bq5k_r3Y.js"
     ]
   },
-  "_collectionAccess-B-fhEFLF.js": {
-    "file": "assets/collectionAccess-B-fhEFLF.js",
+  "_collectionAccess-DiW5zeKG.js": {
+    "file": "assets/collectionAccess-DiW5zeKG.js",
     "name": "collectionAccess",
     "imports": [
       "_client-BO0_QnJ3.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html"
     ]
   },
@@ -6927,8 +6927,8 @@
       "_vendor-icons-eHq4juAM.js"
     ]
   },
-  "_collectionUnion-SkjPP_rQ.js": {
-    "file": "assets/collectionUnion-SkjPP_rQ.js",
+  "_collectionUnion-DuFNvj_Q.js": {
+    "file": "assets/collectionUnion-DuFNvj_Q.js",
     "name": "collectionUnion",
     "imports": [
       "index.html"
@@ -6984,22 +6984,22 @@
     "file": "assets/dawarichTrail-Cf2sQyZH.js",
     "name": "dawarichTrail"
   },
-  "_dayLabel-C4exlBze.js": {
-    "file": "assets/dayLabel-C4exlBze.js",
+  "_dayLabel-BtHcTcsz.js": {
+    "file": "assets/dayLabel-BtHcTcsz.js",
     "name": "dayLabel",
     "imports": [
       "_networkMode-2KmDKmHB.js",
       "_client-BO0_QnJ3.js",
       "_platform-DQ2-nkjr.js",
-      "_authStore-BAz4FD-V.js"
+      "_authStore-BvCyShTr.js"
     ]
   },
-  "_dayMerge-DkjH_azF.js": {
-    "file": "assets/dayMerge-DkjH_azF.js",
+  "_dayMerge-Bq5k_r3Y.js": {
+    "file": "assets/dayMerge-Bq5k_r3Y.js",
     "name": "dayMerge",
     "imports": [
       "_client-BO0_QnJ3.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "index.html",
       "_geo-DK6TK3Lk.js"
     ]
@@ -7008,11 +7008,11 @@
     "file": "assets/dayNotes-B1OzbQfd.js",
     "name": "dayNotes"
   },
-  "_dayWindow-CxWNcfqu.js": {
-    "file": "assets/dayWindow-CxWNcfqu.js",
+  "_dayWindow-DSv__SnW.js": {
+    "file": "assets/dayWindow-DSv__SnW.js",
     "name": "dayWindow",
     "imports": [
-      "_bookingParts-BYnyYCLB.js"
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
   "_definitions-BdWVgBTV.js": {
@@ -7023,8 +7023,8 @@
     "file": "assets/definitions-DlpntO5o.js",
     "name": "definitions"
   },
-  "_dialogParts-DffOaBIq.js": {
-    "file": "assets/dialogParts-DffOaBIq.js",
+  "_dialogParts-dsI7kn_U.js": {
+    "file": "assets/dialogParts-dsI7kn_U.js",
     "name": "dialogParts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7058,8 +7058,8 @@
     "file": "assets/formatters-G82Xo01d.js",
     "name": "formatters"
   },
-  "_gcj02Crs-BzO4CfbO.js": {
-    "file": "assets/gcj02Crs-BzO4CfbO.js",
+  "_gcj02Crs-W_V7RflP.js": {
+    "file": "assets/gcj02Crs-W_V7RflP.js",
     "name": "gcj02Crs",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7070,9 +7070,9 @@
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourParts-DR_U_1H-.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourParts-tAUFGOnF.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_VectorBasemap-BzLxIoH5.js"
     ]
@@ -7081,8 +7081,8 @@
     "file": "assets/geo-DK6TK3Lk.js",
     "name": "geo"
   },
-  "_glLazy-VvzJ3LoO.js": {
-    "file": "assets/glLazy-VvzJ3LoO.js",
+  "_glLazy-D8mr9SXJ.js": {
+    "file": "assets/glLazy-D8mr9SXJ.js",
     "name": "glLazy",
     "imports": [
       "index.html",
@@ -7141,12 +7141,12 @@
       "_localDate-DGYbK6Q5.js"
     ]
   },
-  "_journeyMapLines-B0ta5V-_.js": {
-    "file": "assets/journeyMapLines-B0ta5V-_.js",
+  "_journeyMapLines-psP7o_DW.js": {
+    "file": "assets/journeyMapLines-psP7o_DW.js",
     "name": "journeyMapLines",
     "imports": [
       "_client-BO0_QnJ3.js",
-      "_gcj02Crs-BzO4CfbO.js"
+      "_gcj02Crs-W_V7RflP.js"
     ]
   },
   "_journeyStore-4YUxiCOQ.js": {
@@ -7157,8 +7157,8 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_lib-DEIi9EOz.js": {
-    "file": "assets/lib-DEIi9EOz.js",
+  "_lib-C8Hm4zJU.js": {
+    "file": "assets/lib-C8Hm4zJU.js",
     "name": "lib",
     "imports": [
       "index.html"
@@ -7183,8 +7183,8 @@
       "_vendor-core-9NeJX10N.js"
     ]
   },
-  "_mapCardParts-XptxNvyb.js": {
-    "file": "assets/mapCardParts-XptxNvyb.js",
+  "_mapCardParts-BM_OykEY.js": {
+    "file": "assets/mapCardParts-BM_OykEY.js",
     "name": "mapCardParts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7194,26 +7194,26 @@
       "_i18n-CfLCbUKt.js",
       "_units-D2G6-TjJ.js",
       "_mapControlShadow-SDIfq2Bm.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "index.html",
       "_Tooltip-D6UkDYqB.js",
       "_routeGeometry-DPZM1J-n.js",
-      "_tourDayRowIcon-rOxlNHEx.js"
+      "_tourDayRowIcon-BP_YPlTh.js"
     ]
   },
   "_mapControlShadow-SDIfq2Bm.js": {
     "file": "assets/mapControlShadow-SDIfq2Bm.js",
     "name": "mapControlShadow"
   },
-  "_mapRasterOverlay-8zKd_lqk.js": {
-    "file": "assets/mapRasterOverlay-8zKd_lqk.js",
+  "_mapRasterOverlay-DNaCfc18.js": {
+    "file": "assets/mapRasterOverlay-DNaCfc18.js",
     "name": "mapRasterOverlay",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_glRasterLayers-BAaCYcf6.js"
     ]
   },
@@ -7232,8 +7232,8 @@
       "_rolldown-runtime-vfrPO-fZ.js"
     ]
   },
-  "_markdownSanitize-vOxojuZI.js": {
-    "file": "assets/markdownSanitize-vOxojuZI.js",
+  "_markdownSanitize-CQPSHgMf.js": {
+    "file": "assets/markdownSanitize-CQPSHgMf.js",
     "name": "markdownSanitize",
     "imports": [
       "_vendor-react-B0OdGgUs.js",
@@ -7258,38 +7258,38 @@
     "file": "assets/noAutofill-DzPc3h4N.js",
     "name": "noAutofill"
   },
-  "_noteSurface-4YgIVjdc.js": {
-    "file": "assets/noteSurface-4YgIVjdc.js",
+  "_noteSurface-DoSFbpjg.js": {
+    "file": "assets/noteSurface-DoSFbpjg.js",
     "name": "noteSurface",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_formatters-G82Xo01d.js",
       "index.html",
-      "_bookingParts-BYnyYCLB.js"
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
-  "_notificationLabels-B2GFDj_3.js": {
-    "file": "assets/notificationLabels-B2GFDj_3.js",
+  "_notificationLabels-bUcc5WbH.js": {
+    "file": "assets/notificationLabels-bUcc5WbH.js",
     "name": "notificationLabels",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_providerCatalog-BN2ZH0hZ.js",
       "_glProviders-vMap2mMT.js"
     ]
   },
-  "_notificationModel-DjoVLQww.js": {
-    "file": "assets/notificationModel-DjoVLQww.js",
+  "_notificationModel-DOsqgIZL.js": {
+    "file": "assets/notificationModel-DOsqgIZL.js",
     "name": "notificationModel",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7302,8 +7302,8 @@
     "file": "assets/oauthScopes-B8y0vPf8.js",
     "name": "oauthScopes"
   },
-  "_openTourStore-Df8tUMVx.js": {
-    "file": "assets/openTourStore-Df8tUMVx.js",
+  "_openTourStore-BcmKiHvY.js": {
+    "file": "assets/openTourStore-BcmKiHvY.js",
     "name": "openTourStore",
     "imports": [
       "_vendor-react-B0OdGgUs.js",
@@ -7316,11 +7316,11 @@
       "_Tooltip-D6UkDYqB.js",
       "index.html",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
-      "_mapCardParts-XptxNvyb.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
+      "_mapCardParts-BM_OykEY.js",
       "_routeGeometry-DPZM1J-n.js"
     ]
   },
@@ -7335,14 +7335,14 @@
     "file": "assets/placeGoogleMaps-CzCHfX6e.js",
     "name": "placeGoogleMaps"
   },
-  "_placeNavigation-4B2Fy858.js": {
-    "file": "assets/placeNavigation-4B2Fy858.js",
+  "_placeNavigation-C6wbmAsE.js": {
+    "file": "assets/placeNavigation-C6wbmAsE.js",
     "name": "placeNavigation",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_placeGoogleMaps-CzCHfX6e.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js"
+      "_authStore-BvCyShTr.js"
     ]
   },
   "_placePrefetcher-D298bsbe.js": {
@@ -7363,12 +7363,12 @@
     "file": "assets/placeSource-Dn_7Rn7n.js",
     "name": "placeSource"
   },
-  "_planCosts-CLmI7s-x.js": {
-    "file": "assets/planCosts-CLmI7s-x.js",
+  "_planCosts-B9FrX891.js": {
+    "file": "assets/planCosts-B9FrX891.js",
     "name": "planCosts",
     "imports": [
       "_useExchangeRates-etKppdP5.js",
-      "_bookingParts-BYnyYCLB.js"
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
   "_platform-DQ2-nkjr.js": {
@@ -7379,17 +7379,21 @@
       "_dist-Df2lF_67.js"
     ]
   },
-  "_poiCategories-DQBr6DDn.js": {
-    "file": "assets/poiCategories-DQBr6DDn.js",
+  "_poiCategories-CshI9733.js": {
+    "file": "assets/poiCategories-CshI9733.js",
     "name": "poiCategories",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_vendor-icons-eHq4juAM.js",
-      "_bookingParts-BYnyYCLB.js"
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
-  "_poiDropTarget-Baa1gfCI.js": {
-    "file": "assets/poiDropTarget-Baa1gfCI.js",
+  "_poiDropTarget-DMiWbwxW.css": {
+    "file": "assets/poiDropTarget-DMiWbwxW.css",
+    "src": "_poiDropTarget-DMiWbwxW.css"
+  },
+  "_poiDropTarget-DQ59Y60u.js": {
+    "file": "assets/poiDropTarget-DQ59Y60u.js",
     "name": "poiDropTarget",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7397,33 +7401,29 @@
       "_vendor-core-9NeJX10N.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_useExchangeRates-etKppdP5.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "index.html",
       "_geo-DK6TK3Lk.js",
       "_categoryIcons-BSmuKpZN.js",
       "_photoService-DSj7Fb0E.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_routeGeometry-DPZM1J-n.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_gcj02Crs-BzO4CfbO.js",
-      "_coincidentPlaces-BKc51rP4.js"
+      "_gcj02Crs-W_V7RflP.js",
+      "_coincidentPlaces-DieVzJyp.js"
     ],
     "css": [
       "assets/poiDropTarget-DMiWbwxW.css"
     ]
-  },
-  "_poiDropTarget-DMiWbwxW.css": {
-    "file": "assets/poiDropTarget-DMiWbwxW.css",
-    "src": "_poiDropTarget-DMiWbwxW.css"
   },
   "_providerCatalog-BN2ZH0hZ.js": {
     "file": "assets/providerCatalog-BN2ZH0hZ.js",
@@ -7487,8 +7487,8 @@
     "file": "assets/showOnMap-BeCjc8iK.js",
     "name": "showOnMap"
   },
-  "_sourceHintParts-3e-RU-Ji.js": {
-    "file": "assets/sourceHintParts-3e-RU-Ji.js",
+  "_sourceHintParts-C7gJmvqj.js": {
+    "file": "assets/sourceHintParts-C7gJmvqj.js",
     "name": "sourceHintParts",
     "imports": [
       "_vendor-react-B0OdGgUs.js",
@@ -7498,7 +7498,7 @@
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Tooltip-D6UkDYqB.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_wanderer-BRwZfXb2.js"
     ]
   },
@@ -7514,27 +7514,27 @@
     "file": "assets/todoListModel-DpXlhJgG.js",
     "name": "todoListModel"
   },
-  "_tourDayRowIcon-rOxlNHEx.js": {
-    "file": "assets/tourDayRowIcon-rOxlNHEx.js",
+  "_tourDayRowIcon-BP_YPlTh.js": {
+    "file": "assets/tourDayRowIcon-BP_YPlTh.js",
     "name": "tourDayRowIcon",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_vendor-icons-eHq4juAM.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js"
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
-  "_tourMeasureBadges-X4kD5ToK.js": {
-    "file": "assets/tourMeasureBadges-X4kD5ToK.js",
+  "_tourMeasureBadges-PO9j7RLs.js": {
+    "file": "assets/tourMeasureBadges-PO9j7RLs.js",
     "name": "tourMeasureBadges",
     "imports": [
       "_vendor-icons-eHq4juAM.js",
       "_units-D2G6-TjJ.js",
-      "_tourDayRowIcon-rOxlNHEx.js"
+      "_tourDayRowIcon-BP_YPlTh.js"
     ]
   },
-  "_tourParts-DR_U_1H-.js": {
-    "file": "assets/tourParts-DR_U_1H-.js",
+  "_tourParts-tAUFGOnF.js": {
+    "file": "assets/tourParts-tAUFGOnF.js",
     "name": "tourParts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7545,15 +7545,15 @@
       "_ContextMenu-D5rXDmXG.js",
       "index.html",
       "_Tooltip-D6UkDYqB.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_authStore-BAz4FD-V.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_units-D2G6-TjJ.js"
     ]
   },
-  "_tourPlannerWaypoints-BBvcqpeA.js": {
-    "file": "assets/tourPlannerWaypoints-BBvcqpeA.js",
+  "_tourPlannerWaypoints-CUtpKFGe.js": {
+    "file": "assets/tourPlannerWaypoints-CUtpKFGe.js",
     "name": "tourPlannerWaypoints",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7562,7 +7562,7 @@
       "_networkMode-2KmDKmHB.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
@@ -7570,16 +7570,16 @@
       "index.html",
       "_geo-DK6TK3Lk.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourParts-DR_U_1H-.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourParts-tAUFGOnF.js",
       "_useDateFormat-NPyG5vCI.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_RouteCalculator-BQ3VM7Np.js"
     ]
   },
-  "_tourPreviewParts-Dls9fNCu.js": {
-    "file": "assets/tourPreviewParts-Dls9fNCu.js",
+  "_tourPreviewParts-C6SeLDKs.js": {
+    "file": "assets/tourPreviewParts-C6SeLDKs.js",
     "name": "tourPreviewParts",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7591,11 +7591,11 @@
       "_i18n-CfLCbUKt.js",
       "index.html",
       "_units-D2G6-TjJ.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_useTileUrl-x7A00pDA.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_tourMeasureBadges-X4kD5ToK.js"
+      "_NavigationMenu-B98rutbW.js",
+      "_tourMeasureBadges-PO9j7RLs.js"
     ]
   },
   "_tourRasterBases-BN4D7tCz.js": {
@@ -7618,8 +7618,8 @@
     "file": "assets/translateApiError-BMFbCNHA.js",
     "name": "translateApiError"
   },
-  "_tripFormModel-GzkJtl_h.js": {
-    "file": "assets/tripFormModel-GzkJtl_h.js",
+  "_tripFormModel-BTg77sFN.js": {
+    "file": "assets/tripFormModel-BTg77sFN.js",
     "name": "tripFormModel",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7628,28 +7628,28 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "index.html",
-      "_dayLabel-C4exlBze.js",
+      "_dayLabel-BtHcTcsz.js",
       "_convertHeic-CqIfK0hr.js"
     ]
   },
-  "_tripRouteLabels-DAHUtjLS.js": {
-    "file": "assets/tripRouteLabels-DAHUtjLS.js",
+  "_tripRouteLabels-Dzy7VyRV.js": {
+    "file": "assets/tripRouteLabels-Dzy7VyRV.js",
     "name": "tripRouteLabels",
     "imports": [
       "_client-BO0_QnJ3.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_RouteCalculator-BQ3VM7Np.js",
-      "_dayMerge-DkjH_azF.js",
+      "_dayMerge-Bq5k_r3Y.js",
       "_routeGeometry-DPZM1J-n.js",
-      "_coincidentPlaces-BKc51rP4.js",
+      "_coincidentPlaces-DieVzJyp.js",
       "_tourStages-CRheECC1.js"
     ]
   },
@@ -7686,8 +7686,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_useAssistantHints-D1JtCMve.js": {
-    "file": "assets/useAssistantHints-D1JtCMve.js",
+  "_useAssistantHints-dQUXaAh0.js": {
+    "file": "assets/useAssistantHints-dQUXaAh0.js",
     "name": "useAssistantHints",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7695,10 +7695,10 @@
       "_vendor-core-9NeJX10N.js",
       "_i18n-CfLCbUKt.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_dayLabel-C4exlBze.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_dayLabel-BtHcTcsz.js",
+      "_assistantStore-DN4ePcEb.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_Toast-rAlq6i8n.js",
       "_client-BO0_QnJ3.js",
@@ -7708,18 +7708,18 @@
       "_vendor-icons-eHq4juAM.js"
     ]
   },
-  "_useAssistantStatus-Bz1SaVTg.js": {
-    "file": "assets/useAssistantStatus-Bz1SaVTg.js",
+  "_useAssistantStatus-D4fE8IT4.js": {
+    "file": "assets/useAssistantStatus-D4fE8IT4.js",
     "name": "useAssistantStatus",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_localDate-DGYbK6Q5.js",
-      "_assistantStore-yHZ9fk_9.js"
+      "_assistantStore-DN4ePcEb.js"
     ]
   },
-  "_useAssistantThread-CJ0q9cxS.js": {
-    "file": "assets/useAssistantThread-CJ0q9cxS.js",
+  "_useAssistantThread-vQjCQgcg.js": {
+    "file": "assets/useAssistantThread-vQjCQgcg.js",
     "name": "useAssistantThread",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7731,11 +7731,11 @@
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_Spinner-BdH9lwg-.js",
-      "_useAssistantHints-D1JtCMve.js",
+      "_useAssistantHints-dQUXaAh0.js",
       "_reducedMotion-BRGpO___.js"
     ],
     "dynamicImports": [
@@ -7750,8 +7750,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_useCollectionTourTakeOver-Dqvi3YTF.js": {
-    "file": "assets/useCollectionTourTakeOver-Dqvi3YTF.js",
+  "_useCollectionTourTakeOver-CpguVkmc.js": {
+    "file": "assets/useCollectionTourTakeOver-CpguVkmc.js",
     "name": "useCollectionTourTakeOver",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7760,7 +7760,7 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_localDate-DGYbK6Q5.js",
       "_formatters-G82Xo01d.js",
@@ -7770,9 +7770,9 @@
       "_useElementSize-BpkX8cGu.js",
       "_useTileUrl-x7A00pDA.js",
       "_usePlaceLanguage-CpAW0H8s.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_collectionAccess-B-fhEFLF.js",
-      "_collectionUnion-SkjPP_rQ.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_collectionAccess-DiW5zeKG.js",
+      "_collectionUnion-DuFNvj_Q.js",
       "_convertHeic-CqIfK0hr.js"
     ]
   },
@@ -7785,8 +7785,8 @@
       "_client-BO0_QnJ3.js"
     ]
   },
-  "_useCopied-ChxgM5fA.js": {
-    "file": "assets/useCopied-ChxgM5fA.js",
+  "_useCopied-Qc80KUGW.js": {
+    "file": "assets/useCopied-Qc80KUGW.js",
     "name": "useCopied",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7795,7 +7795,7 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
@@ -7809,12 +7809,12 @@
       "_placeSource-Dn_7Rn7n.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_dawarich-C66ht34D.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
+      "_PlSheetChrome-DJKdWmAJ.js",
       "_dawarichSuggestionModel-BNxAv9fN.js"
     ]
   },
-  "_useDashboardTimezones-W8iZiwtM.js": {
-    "file": "assets/useDashboardTimezones-W8iZiwtM.js",
+  "_useDashboardTimezones-CpmPvWHa.js": {
+    "file": "assets/useDashboardTimezones-CpmPvWHa.js",
     "name": "useDashboardTimezones",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7872,8 +7872,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_useGoogleRouteImport-D3twZzsD.js": {
-    "file": "assets/useGoogleRouteImport-D3twZzsD.js",
+  "_useGoogleRouteImport-Clc-pRU_.js": {
+    "file": "assets/useGoogleRouteImport-Clc-pRU_.js",
     "name": "useGoogleRouteImport",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7881,25 +7881,25 @@
       "_TranslationContext-DCGVqyP0.js",
       "_client-BO0_QnJ3.js",
       "_networkMode-2KmDKmHB.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_settingsStore-BJb5c9r5.js"
     ]
   },
-  "_useHotelBookends-vVp2S51r.js": {
-    "file": "assets/useHotelBookends-vVp2S51r.js",
+  "_useHotelBookends-DHsXgckv.js": {
+    "file": "assets/useHotelBookends-DHsXgckv.js",
     "name": "useHotelBookends",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_typeScale-C0iuBsd3.js"
     ]
   },
-  "_useInAppNotifications-BoQ9oBj2.js": {
-    "file": "assets/useInAppNotifications-BoQ9oBj2.js",
+  "_useInAppNotifications-BrC_jPP4.js": {
+    "file": "assets/useInAppNotifications-BrC_jPP4.js",
     "name": "useInAppNotifications",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7923,15 +7923,15 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_useJourney-BitS_7XH.js": {
-    "file": "assets/useJourney-BitS_7XH.js",
+  "_useJourney-CN1D3W8q.js": {
+    "file": "assets/useJourney-CN1D3W8q.js",
     "name": "useJourney",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_journeyStore-4YUxiCOQ.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_client-BO0_QnJ3.js",
       "_Toast-rAlq6i8n.js",
       "_i18n-CfLCbUKt.js",
@@ -7947,8 +7947,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_usePermissionsAdmin-COe05MP7.js": {
-    "file": "assets/usePermissionsAdmin-COe05MP7.js",
+  "_usePermissionsAdmin-D-_sb1ry.js": {
+    "file": "assets/usePermissionsAdmin-D-_sb1ry.js",
     "name": "usePermissionsAdmin",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -7957,20 +7957,20 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_localDate-DGYbK6Q5.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_categoryIcons-BSmuKpZN.js",
       "_providerCatalog-BN2ZH0hZ.js",
-      "_poiCategories-DQBr6DDn.js",
+      "_poiCategories-CshI9733.js",
       "_dateFormat-CIspS9G9.js",
       "_useDateFormat-NPyG5vCI.js",
       "_CustomSelect-lctBDXMm.js",
@@ -7978,7 +7978,7 @@
       "_glProviders-vMap2mMT.js",
       "_wanderer-BRwZfXb2.js",
       "_schoolHolidayCatalogRepo-C2T8TzAs.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_formatBytes-B1UvGp0y.js"
     ]
   },
@@ -8006,8 +8006,8 @@
     "file": "assets/usePresence-Dnc5TBva.css",
     "src": "_usePresence-Dnc5TBva.css"
   },
-  "_useProviderPhotoAdds-DshIIaOG.js": {
-    "file": "assets/useProviderPhotoAdds-DshIIaOG.js",
+  "_useProviderPhotoAdds-D2tNgcnr.js": {
+    "file": "assets/useProviderPhotoAdds-D2tNgcnr.js",
     "name": "useProviderPhotoAdds",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -8026,8 +8026,8 @@
       "_useWeekStartDay-DCEJ9xTH.js"
     ]
   },
-  "_useRoadtripCorridor-EjHjOCio.js": {
-    "file": "assets/useRoadtripCorridor-EjHjOCio.js",
+  "_useRoadtripCorridor-_LpldAK3.js": {
+    "file": "assets/useRoadtripCorridor-_LpldAK3.js",
     "name": "useRoadtripCorridor",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -8036,44 +8036,44 @@
       "_networkMode-2KmDKmHB.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js"
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js"
     ]
   },
-  "_useRoadtripSettings-LgU5xhLT.js": {
-    "file": "assets/useRoadtripSettings-LgU5xhLT.js",
+  "_useRoadtripSettings-BzDf3wwS.js": {
+    "file": "assets/useRoadtripSettings-BzDf3wwS.js",
     "name": "useRoadtripSettings",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-core-9NeJX10N.js",
       "_networkMode-2KmDKmHB.js",
       "_vendor-react-B0OdGgUs.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html"
     ]
   },
-  "_useSaveTourToCollection-DV6e6X38.js": {
-    "file": "assets/useSaveTourToCollection-DV6e6X38.js",
+  "_useSaveTourToCollection-Bd7aLLxN.js": {
+    "file": "assets/useSaveTourToCollection-Bd7aLLxN.js",
     "name": "useSaveTourToCollection",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_tourParts-DR_U_1H-.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_tourParts-tAUFGOnF.js",
       "_choiceParts-cL5HXD87.js",
-      "_collectionAccess-B-fhEFLF.js"
+      "_collectionAccess-DiW5zeKG.js"
     ]
   },
-  "_useScopePicker-DaEqKEO0.js": {
-    "file": "assets/useScopePicker-DaEqKEO0.js",
+  "_useScopePicker-D_Erg0EP.js": {
+    "file": "assets/useScopePicker-D_Erg0EP.js",
     "name": "useScopePicker",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -8082,7 +8082,7 @@
       "_networkMode-2KmDKmHB.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
       "_useDateFormat-NPyG5vCI.js",
@@ -8100,36 +8100,36 @@
       "_glProviders-vMap2mMT.js"
     ]
   },
-  "_useStayDraft-DExXRiTV.js": {
-    "file": "assets/useStayDraft-DExXRiTV.js",
+  "_useStayDraft-b4QUtB9s.js": {
+    "file": "assets/useStayDraft-b4QUtB9s.js",
     "name": "useStayDraft",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_Toast-rAlq6i8n.js",
       "index.html",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js"
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js"
     ]
   },
-  "_useStopDraftForm-DsfKU2_v.js": {
-    "file": "assets/useStopDraftForm-DsfKU2_v.js",
+  "_useStopDraftForm-DdsRnaXB.js": {
+    "file": "assets/useStopDraftForm-DdsRnaXB.js",
     "name": "useStopDraftForm",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_i18n-CfLCbUKt.js",
       "_photoService-DSj7Fb0E.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
-      "_poiDropTarget-Baa1gfCI.js"
+      "_poiCategories-CshI9733.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
+      "_poiDropTarget-DQ59Y60u.js"
     ]
   },
   "_useStudioPageHint-Cr0Axsmt.js": {
@@ -8159,8 +8159,8 @@
       "_vendor-react-B0OdGgUs.js"
     ]
   },
-  "_useTransportForm-BPsEaGjY.js": {
-    "file": "assets/useTransportForm-BPsEaGjY.js",
+  "_useTransportForm--hRgGsLs.js": {
+    "file": "assets/useTransportForm--hRgGsLs.js",
     "name": "useTransportForm",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -8168,70 +8168,74 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_formatters-G82Xo01d.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "index.html",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_dayMerge-DkjH_azF.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_dayMerge-Bq5k_r3Y.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
-      "_coincidentPlaces-BKc51rP4.js",
-      "_bookingFormModel-CaNprbP4.js"
+      "_TripJournalLinkSection-CGxCNq6W.js",
+      "_coincidentPlaces-DieVzJyp.js",
+      "_bookingFormModel-BUdjSSCd.js"
     ]
   },
-  "_useTripPlannerPage-DA3dL1u4.js": {
-    "file": "assets/useTripPlannerPage-DA3dL1u4.js",
+  "_useTripPlannerPage-DU0WNo1j.css": {
+    "file": "assets/useTripPlannerPage-DU0WNo1j.css",
+    "src": "_useTripPlannerPage-DU0WNo1j.css"
+  },
+  "_useTripPlannerPage-DgpeKoep.js": {
+    "file": "assets/useTripPlannerPage-DgpeKoep.js",
     "name": "useTripPlannerPage",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-core-9NeJX10N.js",
       "_networkMode-2KmDKmHB.js",
-      "_RecordedRideFacts-CSo5R8Mt.js",
+      "_RecordedRideFacts-BKCX4XG0.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_platform-DQ2-nkjr.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_localDate-DGYbK6Q5.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_geo-DK6TK3Lk.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_runPace-BDQunLiF.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
       "_dateFormat-CIspS9G9.js",
       "_useDateFormat-NPyG5vCI.js",
       "_RouteCalculator-BQ3VM7Np.js",
-      "_mapCardParts-XptxNvyb.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_mapCardParts-BM_OykEY.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_routeGeometry-DPZM1J-n.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_openTourStore-Df8tUMVx.js",
+      "_openTourStore-BcmKiHvY.js",
       "_mapControlShadow-SDIfq2Bm.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_tourRasterBases-BN4D7tCz.js",
-      "_gcj02Crs-BzO4CfbO.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_gcj02Crs-W_V7RflP.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_tourStages-CRheECC1.js",
-      "_bookingFormModel-CaNprbP4.js",
+      "_bookingFormModel-BUdjSSCd.js",
       "_usePlaceLanguage-CpAW0H8s.js",
-      "_FigureBadge-BvSiNTo5.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_sourceHintParts-3e-RU-Ji.js"
+      "_FigureBadge-B2YI_GlX.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_sourceHintParts-C7gJmvqj.js"
     ],
     "dynamicImports": [
       "src/components/Tours/terrain/TourTerrainMap.tsx"
@@ -8240,22 +8244,18 @@
       "assets/useTripPlannerPage-DU0WNo1j.css"
     ]
   },
-  "_useTripPlannerPage-DU0WNo1j.css": {
-    "file": "assets/useTripPlannerPage-DU0WNo1j.css",
-    "src": "_useTripPlannerPage-DU0WNo1j.css"
-  },
-  "_useTripStays-BSpTQW_y.js": {
-    "file": "assets/useTripStays-BSpTQW_y.js",
+  "_useTripStays-C5hJ26rl.js": {
+    "file": "assets/useTripStays-C5hJ26rl.js",
     "name": "useTripStays",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_dayLabel-C4exlBze.js",
-      "_authStore-BAz4FD-V.js"
+      "_dayLabel-BtHcTcsz.js",
+      "_authStore-BvCyShTr.js"
     ]
   },
-  "_useVacaySettings-DChKf6JE.js": {
-    "file": "assets/useVacaySettings-DChKf6JE.js",
+  "_useVacaySettings-C2v0n_m6.js": {
+    "file": "assets/useVacaySettings-C2v0n_m6.js",
     "name": "useVacaySettings",
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
@@ -8264,7 +8264,7 @@
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
       "index.html",
@@ -8326,14 +8326,14 @@
     ]
   },
   "index.html": {
-    "file": "assets/index-ImsnkFV6.js",
+    "file": "assets/index-yak94c9U.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_settingsStore-BJb5c9r5.js",
       "_localDate-DGYbK6Q5.js",
       "_vendor-icons-eHq4juAM.js",
@@ -8352,7 +8352,7 @@
       "_placeSearch-gGnISU1e.js",
       "_PluginIcon-kh2kq1ZP.js",
       "_journeyStore-4YUxiCOQ.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "_assistantChatKey-6m0YJhSf.js",
       "_mailInboxOpener-CD_zFSCH.js",
       "_formatters-G82Xo01d.js",
@@ -8397,7 +8397,7 @@
       "src/mobile/screens/vacay/MVacay.tsx",
       "src/mobile/screens/atlas/MAtlas.tsx",
       "src/mobile/screens/journey/MJourney.tsx",
-      "_MJourneyDetail-ByC_mPSF.js",
+      "_MJourneyDetail-ErTPENcC.js",
       "src/mobile/screens/collections/MCollections.tsx",
       "src/mobile/screens/notifications/MNotifications.tsx",
       "../node_modules/drag-drop-touch/DragDropTouch.js",
@@ -8498,7 +8498,7 @@
     "isDynamicEntry": true
   },
   "src/components/Assistant/AssistantHost.tsx": {
-    "file": "assets/AssistantHost-sBuNZp3H.js",
+    "file": "assets/AssistantHost-DABlOSo2.js",
     "name": "AssistantHost",
     "src": "src/components/Assistant/AssistantHost.tsx",
     "isDynamicEntry": true,
@@ -8507,23 +8507,23 @@
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_useListsSubTab-C393shQX.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_authStore-BAz4FD-V.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_authStore-BvCyShTr.js",
       "_i18n-CfLCbUKt.js",
       "_assistantChatKey-6m0YJhSf.js",
-      "_assistantFrame-B2Fgogbu.js",
-      "_AssistantLauncher-B6xHsPjg.js",
-      "_useAssistantThread-CJ0q9cxS.js",
-      "_assistantShowOnMap-CnhUsHBD.js",
+      "_assistantFrame-CvZq-JQh.js",
+      "_AssistantLauncher-DeLgtiG6.js",
+      "_useAssistantThread-vQjCQgcg.js",
+      "_assistantShowOnMap-B15DbuAX.js",
       "index.html",
-      "_useAssistantStatus-Bz1SaVTg.js"
+      "_useAssistantStatus-D4fE8IT4.js"
     ],
     "css": [
       "assets/assistant-F_V9leAs.css"
     ]
   },
   "src/components/Assistant/AssistantSurface.tsx": {
-    "file": "assets/AssistantSurface-Bf12iPxz.js",
+    "file": "assets/AssistantSurface-m-dEVn_o.js",
     "name": "AssistantSurface",
     "src": "src/components/Assistant/AssistantSurface.tsx",
     "isDynamicEntry": true,
@@ -8534,54 +8534,54 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_authStore-BAz4FD-V.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_authStore-BvCyShTr.js",
       "_assistantChatKey-6m0YJhSf.js",
-      "_PlaceAvatar-C5ICzA6R.js",
+      "_PlaceAvatar-CpldH26z.js",
       "_Tooltip-D6UkDYqB.js",
       "_client-BO0_QnJ3.js",
-      "_dayLabel-C4exlBze.js",
-      "_TourRouteProfile-DeGaLiFM.js",
+      "_dayLabel-BtHcTcsz.js",
+      "_TourRouteProfile-CedkSrEx.js",
       "_Toast-rAlq6i8n.js",
       "_journeyStore-4YUxiCOQ.js",
       "index.html",
       "_localDate-DGYbK6Q5.js",
-      "_useAssistantHints-D1JtCMve.js",
+      "_useAssistantHints-dQUXaAh0.js",
       "_reducedMotion-BRGpO___.js",
-      "_useAssistantThread-CJ0q9cxS.js",
+      "_useAssistantThread-vQjCQgcg.js",
       "_providerCatalog-BN2ZH0hZ.js",
-      "_CardBoundary-ZWOMBb-M.js",
+      "_CardBoundary-CpY-QrrJ.js",
       "_geo-DK6TK3Lk.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_bookingParts-BQvHtb6X.js",
       "_CountryFlag-DFpa9vj6.js",
       "_bookFonts-BUkceOUz.js",
       "_photoService-DSj7Fb0E.js",
-      "_markdownSanitize-vOxojuZI.js",
-      "_tourParts-DR_U_1H-.js",
+      "_markdownSanitize-CQPSHgMf.js",
+      "_tourParts-tAUFGOnF.js",
       "_CollabAssistantBadge-CEiw4J4s.js",
       "_settingsStore-BJb5c9r5.js",
-      "_CollabPollOption-DcbTl7O5.js",
+      "_CollabPollOption-BiHl21bE.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "_useExchangeRates-etKppdP5.js",
       "_collectionStatus-DDIzUO35.js",
       "_JourneyEntryCover-BJEZWJfn.js",
       "_todoListModel-DpXlhJgG.js",
       "_units-D2G6-TjJ.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_RoadtripSidebar-h1naBO8f.js",
-      "_mapCardParts-XptxNvyb.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_poiCategories-CshI9733.js",
+      "_RoadtripSidebar-BdN_J0T6.js",
+      "_mapCardParts-BM_OykEY.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_ElevationProfile-Hkp1Nqwd.js",
       "_routeGeometry-DPZM1J-n.js",
-      "_openTourStore-Df8tUMVx.js",
-      "_SacStepChip-HcseBS8Q.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
+      "_openTourStore-BcmKiHvY.js",
+      "_SacStepChip-CfPkZz-4.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
       "_vacayFormat-GlPNYq75.js",
-      "_assistantShowOnMap-CnhUsHBD.js",
+      "_assistantShowOnMap-B15DbuAX.js",
       "_categoryIcons-BSmuKpZN.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_EmptyState-DLHgPgo4.js"
     ],
     "dynamicImports": [
@@ -8593,7 +8593,7 @@
     ]
   },
   "src/components/Assistant/cards/book/BookPageThumbs.tsx": {
-    "file": "assets/BookPageThumbs-dBZdLhwF.js",
+    "file": "assets/BookPageThumbs-DGTUk-R0.js",
     "name": "BookPageThumbs",
     "src": "src/components/Assistant/cards/book/BookPageThumbs.tsx",
     "isDynamicEntry": true,
@@ -8604,12 +8604,12 @@
       "_i18n-CfLCbUKt.js",
       "_SpreadThumb-CxQd2sLu.js",
       "_useStudioPageHint-Cr0Axsmt.js",
-      "_TourRouteProfile-DeGaLiFM.js",
+      "_TourRouteProfile-CedkSrEx.js",
       "src/components/Assistant/AssistantSurface.tsx"
     ]
   },
   "src/components/Assistant/cards/bookDesign/BookDesignSpreadStrip.tsx": {
-    "file": "assets/BookDesignSpreadStrip-B6VUpWMe.js",
+    "file": "assets/BookDesignSpreadStrip-DoQhs63W.js",
     "name": "BookDesignSpreadStrip",
     "src": "src/components/Assistant/cards/bookDesign/BookDesignSpreadStrip.tsx",
     "isDynamicEntry": true,
@@ -8623,14 +8623,14 @@
       "_useStudioPageHint-Cr0Axsmt.js",
       "src/components/Assistant/AssistantSurface.tsx",
       "_client-BO0_QnJ3.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_authStore-BAz4FD-V.js",
-      "_TourRouteProfile-DeGaLiFM.js",
-      "_useAssistantHints-D1JtCMve.js"
+      "_assistantStore-DN4ePcEb.js",
+      "_authStore-BvCyShTr.js",
+      "_TourRouteProfile-CedkSrEx.js",
+      "_useAssistantHints-dQUXaAh0.js"
     ]
   },
   "src/components/Assistant/map/RoutePeek.tsx": {
-    "file": "assets/RoutePeek-Cw1oX0M3.js",
+    "file": "assets/RoutePeek-sHOoMzx6.js",
     "name": "RoutePeek",
     "src": "src/components/Assistant/map/RoutePeek.tsx",
     "isDynamicEntry": true,
@@ -8640,16 +8640,16 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-react-B0OdGgUs.js",
       "_i18n-CfLCbUKt.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_mapCardParts-XptxNvyb.js",
-      "_TourRouteProfile-DeGaLiFM.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_mapCardParts-BM_OykEY.js",
+      "_TourRouteProfile-CedkSrEx.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_MAssistantScreen-C6Hz1q_Y.js",
-      "_useAssistantThread-CJ0q9cxS.js"
+      "_MAssistantScreen-9Mh8EmrH.js",
+      "_useAssistantThread-vQjCQgcg.js"
     ]
   },
   "src/components/Budget/CostsPanel.tsx": {
-    "file": "assets/CostsPanel-Dwg2PGOE.js",
+    "file": "assets/CostsPanel-CtgYsVQy.js",
     "name": "CostsPanel",
     "src": "src/components/Budget/CostsPanel.tsx",
     "isDynamicEntry": true,
@@ -8658,62 +8658,62 @@
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
       "_Toast-rAlq6i8n.js",
       "_i18n-CfLCbUKt.js",
-      "_CostsSummaryCard-iTsdk2kg.js",
+      "_CostsSummaryCard-c-cx0XLn.js",
       "_useIsMobile-CGbNJoul.js",
       "_formatters-G82Xo01d.js",
       "_CustomSelect-lctBDXMm.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_CostsPanel.helpers-DKqgH2pK.js",
-      "_markdownSanitize-vOxojuZI.js",
+      "_markdownSanitize-CQPSHgMf.js",
       "_NumericInput-D2oCk0V_.js",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_Tooltip-D6UkDYqB.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_bookingParts-BQvHtb6X.js",
       "_EmptyState-DLHgPgo4.js"
     ]
   },
   "src/components/Collab/CollabPanel.tsx": {
-    "file": "assets/CollabPanel-ElyyBiY7.js",
+    "file": "assets/CollabPanel-CHofxfeX.js",
     "name": "CollabPanel",
     "src": "src/components/Collab/CollabPanel.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
       "_vendor-icons-eHq4juAM.js",
       "_settingsStore-BJb5c9r5.js",
       "index.html",
-      "_CollabLinks-CYpMGy4j.js",
+      "_CollabLinks-88Ytimiy.js",
       "_CollabAssistantBadge-CEiw4J4s.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
-      "_CollabPollOption-DcbTl7O5.js",
+      "_CollabPollOption-BiHl21bE.js",
       "_client-BO0_QnJ3.js",
       "_EmptyState-DLHgPgo4.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
-      "_markdownSanitize-vOxojuZI.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_dialogParts-DffOaBIq.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_noteSurface-4YgIVjdc.js",
+      "_lib-C8Hm4zJU.js",
+      "_markdownSanitize-CQPSHgMf.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_noteSurface-DoSFbpjg.js",
       "_ContextMenu-D5rXDmXG.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_useTripStays-BSpTQW_y.js",
-      "_dayMerge-DkjH_azF.js"
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_useTripStays-C5hJ26rl.js",
+      "_dayMerge-Bq5k_r3Y.js"
     ]
   },
   "src/components/Demo/DemoCredits.tsx": {
-    "file": "assets/DemoCredits-4C_oJlge.js",
+    "file": "assets/DemoCredits-BlEIAH_n.js",
     "name": "DemoCredits",
     "src": "src/components/Demo/DemoCredits.tsx",
     "isDynamicEntry": true,
@@ -8726,7 +8726,7 @@
     ]
   },
   "src/components/Files/FileManager.tsx": {
-    "file": "assets/FileManager-CCOFd-Cv.js",
+    "file": "assets/FileManager-oBPAJG5I.js",
     "name": "FileManager",
     "src": "src/components/Files/FileManager.tsx",
     "isDynamicEntry": true,
@@ -8735,29 +8735,29 @@
       "_vendor-react-B0OdGgUs.js",
       "_Toast-rAlq6i8n.js",
       "_i18n-CfLCbUKt.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
-      "_useScopePicker-DaEqKEO0.js",
+      "_useScopePicker-D_Erg0EP.js",
       "_translateApiError-BMFbCNHA.js",
       "_FileManager.helpers-CXkuZ0U9.js",
       "_client-BO0_QnJ3.js",
       "_vendor-icons-eHq4juAM.js",
-      "_VideoPlayerLazy-B_p9TFha.js",
+      "_VideoPlayerLazy-BJSmujf7.js",
       "_Tooltip-D6UkDYqB.js",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
-      "_PluginContributions-C1uC1bv5.js",
+      "_lib-C8Hm4zJU.js",
+      "_PluginContributions-Bz0EzA8j.js",
       "_EmptyState-DLHgPgo4.js",
       "_TranslationContext-DCGVqyP0.js",
       "_documentProviderIconMap-AjCLNo_4.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_CustomSelect-lctBDXMm.js",
       "_TrekIcon-C7PSIL2z.js"
     ]
   },
   "src/components/Journey/JourneyMapGL.tsx": {
-    "file": "assets/JourneyMapGL-mQAeI8Ag.js",
+    "file": "assets/JourneyMapGL-BqC-CA_Z.js",
     "name": "JourneyMapGL",
     "src": "src/components/Journey/JourneyMapGL.tsx",
     "isDynamicEntry": true,
@@ -8769,7 +8769,7 @@
       "_glProviders-vMap2mMT.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_glRasterLayers-BAaCYcf6.js",
-      "_journeyMapLines-B0ta5V-_.js",
+      "_journeyMapLines-psP7o_DW.js",
       "_mapViewport-JnilSQ-n.js"
     ]
   },
@@ -8790,21 +8790,21 @@
     ]
   },
   "src/components/Map/MapViewGL.tsx": {
-    "file": "assets/MapViewGL-CiVsML2y.js",
+    "file": "assets/MapViewGL-DxbIlWC8.js",
     "name": "MapViewGL",
     "src": "src/components/Map/MapViewGL.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_mapViewport-JnilSQ-n.js",
-      "_coincidentPlaces-BKc51rP4.js",
+      "_coincidentPlaces-DieVzJyp.js",
       "_settingsStore-BJb5c9r5.js",
       "_TranslationContext-DCGVqyP0.js",
       "_glRasterLayers-BAaCYcf6.js",
-      "_mapRasterOverlay-8zKd_lqk.js",
-      "_gcj02Crs-BzO4CfbO.js",
+      "_mapRasterOverlay-DNaCfc18.js",
+      "_gcj02Crs-W_V7RflP.js",
       "_mapboxSetup-BLKx0J-i.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_client-BO0_QnJ3.js",
@@ -8816,7 +8816,7 @@
       "_useGeolocation-CcDw3fzw.js",
       "_dawarichTrail-Cf2sQyZH.js",
       "_routeGeometry-DPZM1J-n.js",
-      "_poiCategories-DQBr6DDn.js",
+      "_poiCategories-CshI9733.js",
       "_tilePrefetcher-Djje4FNu.js"
     ]
   },
@@ -8849,30 +8849,30 @@
     ]
   },
   "src/components/PDF/TripPDF.tsx": {
-    "file": "assets/TripPDF-D4j0NWKu.js",
+    "file": "assets/TripPDF-BFEeE_4V.js",
     "name": "TripPDF",
     "src": "src/components/PDF/TripPDF.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_client-BO0_QnJ3.js",
-      "_dayLabel-C4exlBze.js",
-      "_coincidentPlaces-BKc51rP4.js",
-      "_dayMerge-DkjH_azF.js",
+      "_dayLabel-BtHcTcsz.js",
+      "_coincidentPlaces-DieVzJyp.js",
+      "_dayMerge-Bq5k_r3Y.js",
       "_platform-DQ2-nkjr.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_formatters-G82Xo01d.js",
       "_settingsStore-BJb5c9r5.js",
-      "_authStore-BAz4FD-V.js",
-      "_tripRouteLabels-DAHUtjLS.js",
-      "_planCosts-CLmI7s-x.js",
+      "_authStore-BvCyShTr.js",
+      "_tripRouteLabels-Dzy7VyRV.js",
+      "_planCosts-B9FrX891.js",
       "_units-D2G6-TjJ.js",
       "_countryShapes-Bha1VkvN.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_glProviders-vMap2mMT.js",
       "_useExchangeRates-etKppdP5.js",
       "_vendor-react-B0OdGgUs.js",
-      "_SafeMarkdown-BXNOYiO3.js",
+      "_SafeMarkdown-BvSIAW0b.js",
       "_categoryIcons-BSmuKpZN.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html"
@@ -8887,7 +8887,7 @@
     ]
   },
   "src/components/Packing/PackingListPanel.tsx": {
-    "file": "assets/PackingListPanel-D41uhn5g.js",
+    "file": "assets/PackingListPanel-DCKc0Dk1.js",
     "name": "PackingListPanel",
     "src": "src/components/Packing/PackingListPanel.tsx",
     "isDynamicEntry": true,
@@ -8896,25 +8896,25 @@
       "src/pages/TripPlannerPage.tsx",
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
-      "_NameDialog-iT-wYRO2.js",
+      "_NameDialog-DXeRfsfB.js",
       "_vendor-react-B0OdGgUs.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_Toast-rAlq6i8n.js",
       "_i18n-CfLCbUKt.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_useBagCardEditor-IEcjAL_j.js",
       "_Tooltip-D6UkDYqB.js",
       "_useAnchoredPosition-DpRJSH9_.js",
       "_NumericInput-D2oCk0V_.js",
-      "_dialogParts-DffOaBIq.js",
-      "_PluginContributions-C1uC1bv5.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_PluginContributions-Bz0EzA8j.js",
+      "_bookingParts-BQvHtb6X.js",
       "_EmptyState-DLHgPgo4.js",
       "index.html"
     ]
   },
   "src/components/Planner/ReservationsPanel.tsx": {
-    "file": "assets/ReservationsPanel-BiJHj3nr.js",
+    "file": "assets/ReservationsPanel-sRDLKmLG.js",
     "name": "ReservationsPanel",
     "src": "src/components/Planner/ReservationsPanel.tsx",
     "isDynamicEntry": true,
@@ -8923,29 +8923,29 @@
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
       "_settingsStore-BJb5c9r5.js",
       "_i18n-CfLCbUKt.js",
-      "_PluginContributions-C1uC1bv5.js",
+      "_PluginContributions-Bz0EzA8j.js",
       "_EmptyState-DLHgPgo4.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_noteSurface-4YgIVjdc.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
-      "_dialogParts-DffOaBIq.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_noteSurface-DoSFbpjg.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
+      "_dialogParts-dsI7kn_U.js",
       "_Tooltip-D6UkDYqB.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "_NoteFormatToolbar-XG3tc2sP.js",
-      "_PluginFrame-lpeUXye3.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_PluginFrame-D9Iu3KLt.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_formatters-G82Xo01d.js",
       "src/pages/TripPlannerPage.tsx",
       "_client-BO0_QnJ3.js"
     ]
   },
   "src/components/Planner/TransportModal.tsx": {
-    "file": "assets/TransportModal-CNRKfLLC.js",
+    "file": "assets/TransportModal-DvH8tKsJ.js",
     "name": "TransportModal",
     "src": "src/components/Planner/TransportModal.tsx",
     "isDynamicEntry": true,
@@ -8954,24 +8954,24 @@
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_CustomSelect-lctBDXMm.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_Tooltip-D6UkDYqB.js",
-      "_useTransportForm-BPsEaGjY.js",
-      "_bookingFormModel-CaNprbP4.js",
+      "_useTransportForm--hRgGsLs.js",
+      "_bookingFormModel-BUdjSSCd.js",
       "_i18n-CfLCbUKt.js",
       "_Toast-rAlq6i8n.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "src/pages/TripPlannerPage.tsx",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_bookingParts-BYnyYCLB.js"
+      "_dialogParts-dsI7kn_U.js",
+      "_bookingParts-BQvHtb6X.js"
     ]
   },
   "src/components/Roadtrip/RoadtripAlternativesBar.tsx": {
-    "file": "assets/RoadtripAlternativesBar-CWzttBG5.js",
+    "file": "assets/RoadtripAlternativesBar-Doxe9yEE.js",
     "name": "RoadtripAlternativesBar",
     "src": "src/components/Roadtrip/RoadtripAlternativesBar.tsx",
     "isDynamicEntry": true,
@@ -8983,11 +8983,11 @@
       "_Tooltip-D6UkDYqB.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
-      "_alternativeOverlays-Tv5TbBvf.js"
+      "_alternativeOverlays-dddPU0kR.js"
     ]
   },
   "src/components/Roadtrip/RoadtripCorridorPanel.tsx": {
-    "file": "assets/RoadtripCorridorPanel-Chr_EeQc.js",
+    "file": "assets/RoadtripCorridorPanel-qrORUE-O.js",
     "name": "RoadtripCorridorPanel",
     "src": "src/components/Roadtrip/RoadtripCorridorPanel.tsx",
     "isDynamicEntry": true,
@@ -9000,46 +9000,46 @@
       "_CustomSelect-lctBDXMm.js",
       "_ContextMenu-D5rXDmXG.js",
       "_Tooltip-D6UkDYqB.js",
-      "_useGoogleRouteImport-D3twZzsD.js",
+      "_useGoogleRouteImport-Clc-pRU_.js",
       "_EmptyState-DLHgPgo4.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_useElementSize-BpkX8cGu.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
-      "_poiCategories-DQBr6DDn.js",
+      "_poiCategories-CshI9733.js",
       "_typeScale-C0iuBsd3.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_useRoadtripCorridor-EjHjOCio.js"
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_useRoadtripCorridor-_LpldAK3.js"
     ]
   },
   "src/components/Roadtrip/RoadtripLimitsCard.tsx": {
-    "file": "assets/RoadtripLimitsCard-UkSZALIS.js",
+    "file": "assets/RoadtripLimitsCard-cwJJv1eJ.js",
     "name": "RoadtripLimitsCard",
     "src": "src/components/Roadtrip/RoadtripLimitsCard.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_useHotelBookends-vVp2S51r.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_poiCategories-CshI9733.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_useHotelBookends-DHsXgckv.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_typeScale-C0iuBsd3.js",
-      "_dayWindow-CxWNcfqu.js",
+      "_dayWindow-DSv__SnW.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_Tooltip-D6UkDYqB.js",
-      "_FigureBadge-DRqz-h5w.js"
+      "_FigureBadge-D6R22ClQ.js"
     ]
   },
   "src/components/Roadtrip/RoadtripStayModal.tsx": {
-    "file": "assets/RoadtripStayModal-BTJOaDAM.js",
+    "file": "assets/RoadtripStayModal-CH2G8Ar8.js",
     "name": "RoadtripStayModal",
     "src": "src/components/Roadtrip/RoadtripStayModal.tsx",
     "isDynamicEntry": true,
@@ -9050,14 +9050,14 @@
       "index.html",
       "_TranslationContext-DCGVqyP0.js",
       "_settingsStore-BJb5c9r5.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_poiCategories-CshI9733.js",
+      "_bookingParts-BQvHtb6X.js",
       "_formatters-G82Xo01d.js",
-      "_useStayDraft-DExXRiTV.js"
+      "_useStayDraft-b4QUtB9s.js"
     ]
   },
   "src/components/Roadtrip/RoadtripStopPopup.tsx": {
-    "file": "assets/RoadtripStopPopup-Dx5Etjm7.js",
+    "file": "assets/RoadtripStopPopup-Zn_2Px87.js",
     "name": "RoadtripStopPopup",
     "src": "src/components/Roadtrip/RoadtripStopPopup.tsx",
     "isDynamicEntry": true,
@@ -9066,18 +9066,18 @@
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_useStopDraftForm-DsfKU2_v.js",
-      "_authStore-BAz4FD-V.js",
-      "_noteSurface-4YgIVjdc.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_useStopDraftForm-DdsRnaXB.js",
+      "_authStore-BvCyShTr.js",
+      "_noteSurface-DoSFbpjg.js",
       "src/pages/TripPlannerPage.tsx"
     ]
   },
   "src/components/Roadtrip/RoadtripTrackModal.tsx": {
-    "file": "assets/RoadtripTrackModal-DpmcqZB9.js",
+    "file": "assets/RoadtripTrackModal-C0xsbtKv.js",
     "name": "RoadtripTrackModal",
     "src": "src/components/Roadtrip/RoadtripTrackModal.tsx",
     "isDynamicEntry": true,
@@ -9093,7 +9093,7 @@
     ]
   },
   "src/components/Settings/MapboxPreview.tsx": {
-    "file": "assets/MapboxPreview-DOvgo--h.js",
+    "file": "assets/MapboxPreview-CKwvcKQ2.js",
     "name": "MapboxPreview",
     "src": "src/components/Settings/MapboxPreview.tsx",
     "isDynamicEntry": true,
@@ -9108,7 +9108,7 @@
     ]
   },
   "src/components/Todo/TodoListPanel.tsx": {
-    "file": "assets/TodoListPanel-ic8ObUFq.js",
+    "file": "assets/TodoListPanel-D84-ztbc.js",
     "name": "TodoListPanel",
     "src": "src/components/Todo/TodoListPanel.tsx",
     "isDynamicEntry": true,
@@ -9116,26 +9116,26 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
       "_Toast-rAlq6i8n.js",
       "_i18n-CfLCbUKt.js",
       "_vendor-icons-eHq4juAM.js",
       "_todoListModel-DpXlhJgG.js",
-      "_MarkdownEditable-DtZ5WUT8.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_MarkdownEditable-DfrSCwHK.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_CustomSelect-lctBDXMm.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_NameDialog-iT-wYRO2.js",
+      "_NameDialog-DXeRfsfB.js",
       "_Tooltip-D6UkDYqB.js",
-      "_dialogParts-DffOaBIq.js",
-      "_PluginContributions-C1uC1bv5.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_PluginContributions-Bz0EzA8j.js",
       "_EmptyState-DLHgPgo4.js"
     ]
   },
   "src/components/Tours/TourWorkspaceRail.tsx": {
-    "file": "assets/TourWorkspaceRail-BTz1AFzU.js",
+    "file": "assets/TourWorkspaceRail-C-W13Ag2.js",
     "name": "TourWorkspaceRail",
     "src": "src/components/Tours/TourWorkspaceRail.tsx",
     "isDynamicEntry": true,
@@ -9150,18 +9150,18 @@
       "_settingsStore-BJb5c9r5.js",
       "_dateFormat-CIspS9G9.js",
       "_units-D2G6-TjJ.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "index.html",
       "_EmptyState-DLHgPgo4.js",
       "_Tooltip-D6UkDYqB.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
-      "_tourParts-DR_U_1H-.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
+      "_TourDayRowFacts-CVldTDUV.js",
+      "_tourParts-tAUFGOnF.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
       "_wanderer-BRwZfXb2.js"
     ]
   },
   "src/components/Tours/collection/TourSaveToCollectionHost.tsx": {
-    "file": "assets/TourSaveToCollectionHost-CxkrcUTd.js",
+    "file": "assets/TourSaveToCollectionHost-CXmqBEzU.js",
     "name": "TourSaveToCollectionHost",
     "src": "src/components/Tours/collection/TourSaveToCollectionHost.tsx",
     "isDynamicEntry": true,
@@ -9169,11 +9169,11 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "index.html",
-      "_useSaveTourToCollection-DV6e6X38.js"
+      "_useSaveTourToCollection-Bd7aLLxN.js"
     ]
   },
   "src/components/Tours/planner/TourPlannerPanels.tsx": {
-    "file": "assets/TourPlannerPanels-C8ITU48H.js",
+    "file": "assets/TourPlannerPanels-DcFRBpsy.js",
     "name": "TourPlannerPanels",
     "src": "src/components/Tours/planner/TourPlannerPanels.tsx",
     "isDynamicEntry": true,
@@ -9183,52 +9183,52 @@
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
       "_settingsStore-BJb5c9r5.js",
-      "_useTripPlannerPage-DA3dL1u4.js",
+      "_useTripPlannerPage-DgpeKoep.js",
       "_TranslationContext-DCGVqyP0.js",
       "_units-D2G6-TjJ.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "index.html",
       "_EmptyState-DLHgPgo4.js",
       "_Toast-rAlq6i8n.js",
       "_Tooltip-D6UkDYqB.js",
       "_useAnchoredPopover-_N2M9dJ0.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
       "_CustomSelect-lctBDXMm.js",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_client-BO0_QnJ3.js",
-      "_mapCardParts-XptxNvyb.js",
-      "_RecordedRideFacts-CSo5R8Mt.js",
+      "_mapCardParts-BM_OykEY.js",
+      "_RecordedRideFacts-BKCX4XG0.js",
       "_useDateFormat-NPyG5vCI.js",
-      "_FigureBadge-BvSiNTo5.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_FigureBadge-B2YI_GlX.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_vendor-core-9NeJX10N.js",
       "_dateFormat-CIspS9G9.js",
       "_tourStages-CRheECC1.js",
-      "_poiDropTarget-Baa1gfCI.js",
-      "_gcj02Crs-BzO4CfbO.js",
-      "_poiCategories-DQBr6DDn.js",
+      "_poiDropTarget-DQ59Y60u.js",
+      "_gcj02Crs-W_V7RflP.js",
+      "_poiCategories-CshI9733.js",
       "_ContextMenu-D5rXDmXG.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_networkMode-2KmDKmHB.js",
       "_geo-DK6TK3Lk.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_routeGeometry-DPZM1J-n.js",
-      "_openTourStore-Df8tUMVx.js",
-      "_PlaceAvatar-C5ICzA6R.js",
-      "_authStore-BAz4FD-V.js",
-      "_tourPreviewParts-Dls9fNCu.js",
+      "_openTourStore-BcmKiHvY.js",
+      "_PlaceAvatar-CpldH26z.js",
+      "_authStore-BvCyShTr.js",
+      "_tourPreviewParts-C6SeLDKs.js",
       "_wanderer-BRwZfXb2.js",
-      "_SacStepChip-HcseBS8Q.js",
+      "_SacStepChip-CfPkZz-4.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_useTileUrl-x7A00pDA.js",
-      "_NavigationMenu-BlDTsSpk.js"
+      "_NavigationMenu-B98rutbW.js"
     ]
   },
   "src/components/Tours/terrain/TourTerrainMap.tsx": {
-    "file": "assets/TourTerrainMap-5mbMPvHn.js",
+    "file": "assets/TourTerrainMap-CVVdZsVs.js",
     "name": "TourTerrainMap",
     "src": "src/components/Tours/terrain/TourTerrainMap.tsx",
     "isDynamicEntry": true,
@@ -9240,16 +9240,16 @@
       "index.html",
       "_i18n-CfLCbUKt.js",
       "_units-D2G6-TjJ.js",
-      "_gcj02Crs-BzO4CfbO.js",
+      "_gcj02Crs-W_V7RflP.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_tourRasterBases-BN4D7tCz.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_Tooltip-D6UkDYqB.js",
       "_ElevationProfile-Hkp1Nqwd.js",
-      "_mapRasterOverlay-8zKd_lqk.js",
+      "_mapRasterOverlay-DNaCfc18.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_glProviders-vMap2mMT.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_glRasterLayers-BAaCYcf6.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_client-BO0_QnJ3.js",
@@ -9652,7 +9652,7 @@
     "src": "src/mobile/components/trek3d/clips/transport-light-poke.mp4"
   },
   "src/mobile/screens/admin/MAdmin.tsx": {
-    "file": "assets/MAdmin-RYZwhj7C.js",
+    "file": "assets/MAdmin-Cg7VOxk7.js",
     "name": "MAdmin",
     "src": "src/mobile/screens/admin/MAdmin.tsx",
     "isDynamicEntry": true,
@@ -9662,14 +9662,14 @@
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-react-B0OdGgUs.js",
-      "_usePermissionsAdmin-COe05MP7.js",
+      "_usePermissionsAdmin-D-_sb1ry.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_CustomSelect-lctBDXMm.js",
       "_i18n-CfLCbUKt.js",
       "_MBadge-BTQlO4vr.js",
       "index.html",
-      "_MConfirmSheet-D8TLWwcJ.js",
-      "_MSectionNav-CyN0RIf7.js",
+      "_MConfirmSheet-BUpPBOy_.js",
+      "_MSectionNav-Bs2BRuRm.js",
       "_useIsDark-_v4hEwBY.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_AirTrailIcon-kpbzKb23.js",
@@ -9684,13 +9684,13 @@
       "_MSkeleton-mtOzZQbN.js",
       "_PluginIcon-kh2kq1ZP.js",
       "_categoryIcons-BSmuKpZN.js",
-      "_MapView-CFGRx8o9.js",
+      "_MapView-BERp9LJA.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_settingsStore-BJb5c9r5.js",
       "_calendarWeek-BmgNczdC.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_glProviders-vMap2mMT.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_placeSource-Dn_7Rn7n.js",
       "_NumericInput-D2oCk0V_.js",
       "_Toast-rAlq6i8n.js",
@@ -9699,7 +9699,7 @@
     ]
   },
   "src/mobile/screens/assistant/MAssistantHomeScreen.tsx": {
-    "file": "assets/MAssistantHomeScreen-Cbqjf1dQ.js",
+    "file": "assets/MAssistantHomeScreen-CbZonkhb.js",
     "name": "MAssistantHomeScreen",
     "src": "src/mobile/screens/assistant/MAssistantHomeScreen.tsx",
     "isDynamicEntry": true,
@@ -9707,13 +9707,13 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "index.html",
-      "_useAssistantStatus-Bz1SaVTg.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_MAssistantScreen-C6Hz1q_Y.js"
+      "_useAssistantStatus-D4fE8IT4.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_MAssistantScreen-9Mh8EmrH.js"
     ]
   },
   "src/mobile/screens/atlas/MAtlas.tsx": {
-    "file": "assets/MAtlas-DL7GWxbO.js",
+    "file": "assets/MAtlas-CX2mel8J.js",
     "name": "MAtlas",
     "src": "src/mobile/screens/atlas/MAtlas.tsx",
     "isDynamicEntry": true,
@@ -9722,7 +9722,7 @@
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_AtlasCountryPlaces-BrW4lpZW.js",
+      "_AtlasCountryPlaces-BET8lmaJ.js",
       "index.html",
       "_MChip-BTKBujRk.js",
       "_i18n-CfLCbUKt.js",
@@ -9734,7 +9734,7 @@
     ]
   },
   "src/mobile/screens/collections/MCollections.tsx": {
-    "file": "assets/MCollections-D5iZqwWO.js",
+    "file": "assets/MCollections-WAKx5ZWb.js",
     "name": "MCollections",
     "src": "src/mobile/screens/collections/MCollections.tsx",
     "isDynamicEntry": true,
@@ -9744,27 +9744,27 @@
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
       "_MDancingTrek-DrSMJoF1.js",
-      "_useCollectionTourTakeOver-Dqvi3YTF.js",
+      "_useCollectionTourTakeOver-CpguVkmc.js",
       "index.html",
       "_collectionStatus-DDIzUO35.js",
       "_categoryIcons-BSmuKpZN.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_placeNavigation-4B2Fy858.js",
+      "_lib-C8Hm4zJU.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_placeNavigation-C6wbmAsE.js",
       "_client-BO0_QnJ3.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_MSkeleton-mtOzZQbN.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_tourMeasureBadges-X4kD5ToK.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_tourMeasureBadges-PO9j7RLs.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
       "_i18n-CfLCbUKt.js",
       "_settingsStore-BJb5c9r5.js",
-      "_MConfirmSheet-D8TLWwcJ.js"
+      "_MConfirmSheet-BUpPBOy_.js"
     ]
   },
   "src/mobile/screens/dashboard/MDashboard.tsx": {
-    "file": "assets/MDashboard-uv7Kcoiy.js",
+    "file": "assets/MDashboard-VO3W90wf.js",
     "name": "MDashboard",
     "src": "src/mobile/screens/dashboard/MDashboard.tsx",
     "isDynamicEntry": true,
@@ -9775,33 +9775,33 @@
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
       "_MDancingTrek-DrSMJoF1.js",
-      "_PluginWidgets-SDWF1zK-.js",
-      "_useDashboardTimezones-W8iZiwtM.js",
-      "_authStore-BAz4FD-V.js",
+      "_PluginWidgets-DauV13KH.js",
+      "_useDashboardTimezones-CpmPvWHa.js",
+      "_authStore-BvCyShTr.js",
       "index.html",
       "_TrekIcon-C7PSIL2z.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
+      "_PlSheetChrome-DJKdWmAJ.js",
       "_client-BO0_QnJ3.js",
-      "_tripFormModel-GzkJtl_h.js",
+      "_tripFormModel-BTg77sFN.js",
       "_gradients-CVMRIkvr.js",
-      "_MPullIndicator-B1OczVsy.js",
+      "_MPullIndicator-qjQednDt.js",
       "_MSegmented-jGjbg8y-.js",
       "_useIsDark-_v4hEwBY.js",
       "_settingsStore-BJb5c9r5.js",
       "_MDropdownPanel-BCvV5H7U.js",
       "_MListRow-EOY2GBVD.js",
       "_mailInboxOpener-CD_zFSCH.js",
-      "_MDashWidgets-CFO6UuIp.js",
-      "_MNewTripSheet-CW7g50S4.js",
+      "_MDashWidgets-DlATANgV.js",
+      "_MNewTripSheet-CXBcgL93.js",
       "_haptics-Dg1Vbj6V.js",
-      "_MConfirmSheet-D8TLWwcJ.js"
+      "_MConfirmSheet-BUpPBOy_.js"
     ],
     "dynamicImports": [
       "src/components/Demo/DemoCredits.tsx"
     ]
   },
   "src/mobile/screens/journey/MJourney.tsx": {
-    "file": "assets/MJourney-DZDuAzKb.js",
+    "file": "assets/MJourney-D6kt_0ZD.js",
     "name": "MJourney",
     "src": "src/mobile/screens/journey/MJourney.tsx",
     "isDynamicEntry": true,
@@ -9811,17 +9811,17 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
-      "_useJourney-BitS_7XH.js",
+      "_useJourney-CN1D3W8q.js",
       "index.html",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
       "_MDancingTrek-DrSMJoF1.js",
       "_mobileJourneyMeta-BFH9peyQ.js",
-      "_MPullIndicator-B1OczVsy.js",
+      "_MPullIndicator-qjQednDt.js",
       "_MSkeleton-mtOzZQbN.js"
     ]
   },
   "src/mobile/screens/notifications/MNotifications.tsx": {
-    "file": "assets/MNotifications-3jY6K2FC.js",
+    "file": "assets/MNotifications-BvnDi0gU.js",
     "name": "MNotifications",
     "src": "src/mobile/screens/notifications/MNotifications.tsx",
     "isDynamicEntry": true,
@@ -9831,19 +9831,19 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
       "_MDancingTrek-DrSMJoF1.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_i18n-CfLCbUKt.js",
-      "_useInAppNotifications-BoQ9oBj2.js",
-      "_MPullIndicator-B1OczVsy.js",
+      "_useInAppNotifications-BrC_jPP4.js",
+      "_MPullIndicator-qjQednDt.js",
       "index.html",
       "_MSegmented-jGjbg8y-.js",
-      "_notificationModel-DjoVLQww.js",
+      "_notificationModel-DOsqgIZL.js",
       "_MChip-BTKBujRk.js",
       "_MSkeleton-mtOzZQbN.js"
     ]
   },
   "src/mobile/screens/settings/MSettings.tsx": {
-    "file": "assets/MSettings-D74MZpsK.js",
+    "file": "assets/MSettings-CarcgpDH.js",
     "name": "MSettings",
     "src": "src/mobile/screens/settings/MSettings.tsx",
     "isDynamicEntry": true,
@@ -9853,13 +9853,13 @@
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_AccountDemoLock-neL7j88n.js",
+      "_AccountDemoLock-BidE707F.js",
       "_PluginIcon-kh2kq1ZP.js",
-      "_PluginFrame-lpeUXye3.js",
-      "_authStore-BAz4FD-V.js",
-      "_MSectionNav-CyN0RIf7.js",
+      "_PluginFrame-D9Iu3KLt.js",
+      "_authStore-BvCyShTr.js",
+      "_MSectionNav-Bs2BRuRm.js",
       "_MToggle-DGptzE_n.js",
-      "_MConfirmSheet-D8TLWwcJ.js",
+      "_MConfirmSheet-BUpPBOy_.js",
       "_client-BO0_QnJ3.js",
       "_VectorBasemap-BzLxIoH5.js",
       "_formatBytes-B1UvGp0y.js",
@@ -9867,14 +9867,14 @@
       "_settingsStore-BJb5c9r5.js",
       "_calendarWeek-BmgNczdC.js",
       "_dateFormat-CIspS9G9.js",
-      "_placeNavigation-4B2Fy858.js",
+      "_placeNavigation-C6wbmAsE.js",
       "index.html",
       "_localDate-DGYbK6Q5.js",
-      "_MDashWidgets-CFO6UuIp.js",
-      "_MapView-CFGRx8o9.js",
-      "_glLazy-VvzJ3LoO.js",
+      "_MDashWidgets-DlATANgV.js",
+      "_MapView-BERp9LJA.js",
+      "_glLazy-D8mr9SXJ.js",
       "_glProviders-vMap2mMT.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_MChip-BTKBujRk.js",
       "_mailInboxOpener-CD_zFSCH.js",
@@ -9885,110 +9885,110 @@
     ]
   },
   "src/mobile/screens/trip/MTripShell.tsx": {
-    "file": "assets/MTripShell-CQwmmzOC.js",
+    "file": "assets/MTripShell-BlP2hH5a.js",
     "name": "MTripShell",
     "src": "src/mobile/screens/trip/MTripShell.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
-      "_authStore-BAz4FD-V.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
+      "_authStore-BvCyShTr.js",
       "_vendor-icons-eHq4juAM.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_MBadge-BTQlO4vr.js",
       "index.html",
       "_useActivePill-D4uW3gAc.js",
       "_ContextMenu-D5rXDmXG.js",
       "_formatters-G82Xo01d.js",
       "_client-BO0_QnJ3.js",
-      "_useAssistantHints-D1JtCMve.js",
-      "_coincidentPlaces-BKc51rP4.js",
-      "_dayMerge-DkjH_azF.js",
-      "_tripRouteLabels-DAHUtjLS.js",
+      "_useAssistantHints-dQUXaAh0.js",
+      "_coincidentPlaces-DieVzJyp.js",
+      "_dayMerge-Bq5k_r3Y.js",
+      "_tripRouteLabels-Dzy7VyRV.js",
       "_translateApiError-BMFbCNHA.js",
       "_haptics-Dg1Vbj6V.js",
       "_useTouchDragBridge-DE0HPsYm.js",
-      "_PlaceAvatar-C5ICzA6R.js",
+      "_PlaceAvatar-CpldH26z.js",
       "_categoryIcons-BSmuKpZN.js",
-      "_noteSurface-4YgIVjdc.js",
+      "_noteSurface-DoSFbpjg.js",
       "_dayNotes-B1OzbQfd.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
+      "_TourDayRowFacts-CVldTDUV.js",
       "_i18n-CfLCbUKt.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_PluginFrame-lpeUXye3.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_PluginFrame-D9Iu3KLt.js",
       "_MDancingTrek-DrSMJoF1.js",
       "_settingsStore-BJb5c9r5.js",
       "_MDayPager-Doygd1Nq.js",
       "_vendor-core-9NeJX10N.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_gcj02Crs-BzO4CfbO.js",
-      "_carrierRide-RJ93K4Sz.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_gcj02Crs-W_V7RflP.js",
+      "_carrierRide-CVt4lc5m.js",
       "_useIsDark-_v4hEwBY.js",
       "_useTileUrl-x7A00pDA.js",
       "_tilePrefetcher-Djje4FNu.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
-      "_alternativeOverlays-Tv5TbBvf.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
+      "_alternativeOverlays-dddPU0kR.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_localDate-DGYbK6Q5.js",
-      "_MConfirmSheet-D8TLWwcJ.js",
-      "_useCopied-ChxgM5fA.js",
+      "_MConfirmSheet-BUpPBOy_.js",
+      "_useCopied-Qc80KUGW.js",
       "_dawarichSuggestionModel-BNxAv9fN.js",
       "_MSkeleton-mtOzZQbN.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
-      "_RecordedRideFacts-CSo5R8Mt.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
+      "_RecordedRideFacts-BKCX4XG0.js",
       "_placeSearch-gGnISU1e.js",
       "_MChip-BTKBujRk.js",
-      "_placeNavigation-4B2Fy858.js",
+      "_placeNavigation-C6wbmAsE.js",
       "_CustomSelect-lctBDXMm.js",
       "_NumericInput-D2oCk0V_.js",
-      "_PlSheetChrome-BMkqj0Tq.js",
+      "_PlSheetChrome-DJKdWmAJ.js",
       "_Toast-rAlq6i8n.js",
-      "_CostsSummaryCard-iTsdk2kg.js",
+      "_CostsSummaryCard-c-cx0XLn.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
-      "_markdownSanitize-vOxojuZI.js",
+      "_markdownSanitize-CQPSHgMf.js",
       "_CostsPanel.helpers-DKqgH2pK.js",
       "_FileManager.helpers-CXkuZ0U9.js",
       "_MListRow-EOY2GBVD.js",
-      "_useScopePicker-DaEqKEO0.js",
+      "_useScopePicker-D_Erg0EP.js",
       "_MToggle-DGptzE_n.js",
       "_documentProviderIconMap-AjCLNo_4.js",
       "_TrekIcon-C7PSIL2z.js",
       "_relativeTime-C_R4XpEB.js",
       "_useDiscardGuard-BFMGxT21.js",
-      "_VideoPlayerLazy-B_p9TFha.js",
+      "_VideoPlayerLazy-BJSmujf7.js",
       "_CollabAssistantBadge-CEiw4J4s.js",
-      "_CollabLinks-CYpMGy4j.js",
-      "_MAssistantScreen-C6Hz1q_Y.js",
+      "_CollabLinks-88Ytimiy.js",
+      "_MAssistantScreen-9Mh8EmrH.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_useBagCardEditor-IEcjAL_j.js",
       "_todoListModel-DpXlhJgG.js",
-      "_MarkdownEditable-DtZ5WUT8.js",
+      "_MarkdownEditable-DfrSCwHK.js",
       "_networkMode-2KmDKmHB.js",
       "_units-D2G6-TjJ.js",
-      "_useGoogleRouteImport-D3twZzsD.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_MJourneyDetail-ByC_mPSF.js",
-      "_MNewTripSheet-CW7g50S4.js",
-      "_dayLabel-C4exlBze.js",
+      "_useGoogleRouteImport-Clc-pRU_.js",
+      "_poiCategories-CshI9733.js",
+      "_MJourneyDetail-ErTPENcC.js",
+      "_MNewTripSheet-CXBcgL93.js",
+      "_dayLabel-BtHcTcsz.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_placeSource-Dn_7Rn7n.js",
       "_MSegmented-jGjbg8y-.js",
       "_noAutofill-DzPc3h4N.js",
-      "_bookingFormModel-CaNprbP4.js",
-      "_useTransportForm-BPsEaGjY.js",
+      "_bookingFormModel-BUdjSSCd.js",
+      "_useTransportForm--hRgGsLs.js",
       "_NoteFormatToolbar-XG3tc2sP.js",
-      "_tripFormModel-GzkJtl_h.js",
+      "_tripFormModel-BTg77sFN.js",
       "_platform-DQ2-nkjr.js",
       "_TripMemberAvatar-Bn-Oyptk.js",
-      "_useStopDraftForm-DsfKU2_v.js",
-      "_useStayDraft-DExXRiTV.js",
-      "_useHotelBookends-vVp2S51r.js",
-      "_dayWindow-CxWNcfqu.js",
+      "_useStopDraftForm-DdsRnaXB.js",
+      "_useStayDraft-b4QUtB9s.js",
+      "_useHotelBookends-DHsXgckv.js",
+      "_dayWindow-DSv__SnW.js",
       "_RouteCalculator-BQ3VM7Np.js",
       "_usePresence-CkybLu1f.js",
       "_useListsSubTab-C393shQX.js"
@@ -9998,7 +9998,7 @@
     ]
   },
   "src/mobile/screens/trip/tours/MTourWorkspace.tsx": {
-    "file": "assets/MTourWorkspace-COP7MJ2C.js",
+    "file": "assets/MTourWorkspace-bjuhzJ2n.js",
     "name": "MTourWorkspace",
     "src": "src/mobile/screens/trip/tours/MTourWorkspace.tsx",
     "isDynamicEntry": true,
@@ -10006,18 +10006,18 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-icons-eHq4juAM.js",
       "_vendor-react-B0OdGgUs.js",
-      "_useTripPlannerPage-DA3dL1u4.js",
+      "_useTripPlannerPage-DgpeKoep.js",
       "src/components/Tours/TourWorkspaceRail.tsx",
       "src/components/Tours/planner/TourPlannerPanels.tsx",
       "index.html",
       "_useTouchDragBridge-DE0HPsYm.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_MSegmented-jGjbg8y-.js",
-      "_MJourneyDetail-ByC_mPSF.js"
+      "_MJourneyDetail-ErTPENcC.js"
     ]
   },
   "src/mobile/screens/vacay/MVacay.tsx": {
-    "file": "assets/MVacay-BJAxbm_O.js",
+    "file": "assets/MVacay-B2tYWf3I.js",
     "name": "MVacay",
     "src": "src/mobile/screens/vacay/MVacay.tsx",
     "isDynamicEntry": true,
@@ -10030,16 +10030,16 @@
       "_MDayPager-Doygd1Nq.js",
       "_useActivePill-D4uW3gAc.js",
       "_i18n-CfLCbUKt.js",
-      "_useVacaySettings-DChKf6JE.js",
-      "_authStore-BAz4FD-V.js",
+      "_useVacaySettings-C2v0n_m6.js",
+      "_authStore-BvCyShTr.js",
       "_MToggle-DGptzE_n.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_vacayFormat-GlPNYq75.js"
     ]
   },
   "src/pages/AdminPage.tsx": {
-    "file": "assets/AdminPage-DQuvVlJh.js",
+    "file": "assets/AdminPage-Y_KaIm_e.js",
     "name": "AdminPage",
     "src": "src/pages/AdminPage.tsx",
     "isDynamicEntry": true,
@@ -10049,23 +10049,23 @@
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_usePermissionsAdmin-COe05MP7.js",
+      "_usePermissionsAdmin-D-_sb1ry.js",
       "_client-BO0_QnJ3.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_CustomSelect-lctBDXMm.js",
-      "_PageSidebar-CdzIO9Bp.js",
-      "_MapView-CFGRx8o9.js",
+      "_PageSidebar-jB635Dj0.js",
+      "_MapView-BERp9LJA.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_calendarWeek-BmgNczdC.js",
       "_dateFormat-CIspS9G9.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_glProviders-vMap2mMT.js",
-      "_PageShell-CdBoTKsI.js",
+      "_PageShell-CaMhc0sB.js",
       "_categoryIcons-BSmuKpZN.js",
       "_EmptyState-DLHgPgo4.js",
       "_DawarichIcon-BIfhrrmZ.js",
@@ -10075,18 +10075,18 @@
       "_Toast-rAlq6i8n.js",
       "_useDateFormat-NPyG5vCI.js",
       "_wanderer-BRwZfXb2.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_HelpAnchor-BMQik0N5.js",
       "_PluginIcon-kh2kq1ZP.js",
       "_formatBytes-B1UvGp0y.js",
       "_NumericInput-D2oCk0V_.js",
       "_settingsStore-BJb5c9r5.js",
-      "_FigureBadge-BvSiNTo5.js",
+      "_FigureBadge-B2YI_GlX.js",
       "_placeSource-Dn_7Rn7n.js",
       "_noAutofill-DzPc3h4N.js"
     ]
   },
   "src/pages/AtlasPage.tsx": {
-    "file": "assets/AtlasPage-Bjs-bsJ9.js",
+    "file": "assets/AtlasPage-yumkZFeT.js",
     "name": "AtlasPage",
     "src": "src/pages/AtlasPage.tsx",
     "isDynamicEntry": true,
@@ -10094,36 +10094,36 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_i18n-CfLCbUKt.js",
-      "_Navbar-D28heuSs.js",
+      "_Navbar-D3S0wUto.js",
       "_TranslationContext-DCGVqyP0.js",
       "_CustomSelect-lctBDXMm.js",
       "_EmptyState-DLHgPgo4.js",
       "_vendor-icons-eHq4juAM.js",
       "_Tooltip-D6UkDYqB.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_localDate-DGYbK6Q5.js",
-      "_AtlasCountryPlaces-BrW4lpZW.js",
+      "_AtlasCountryPlaces-BET8lmaJ.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_CountryFlag-DFpa9vj6.js",
       "_atlasModel-iNztdqEJ.js",
-      "_HelpAnchor-DdUuNOmp.js",
-      "_tourParts-DR_U_1H-.js",
-      "_FigureBadge-BvSiNTo5.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
+      "_HelpAnchor-BMQik0N5.js",
+      "_tourParts-tAUFGOnF.js",
+      "_FigureBadge-B2YI_GlX.js",
+      "_TourDayRowFacts-CVldTDUV.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
       "_client-BO0_QnJ3.js",
       "_formatters-G82Xo01d.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_networkMode-2KmDKmHB.js",
       "_Toast-rAlq6i8n.js",
       "_useDateFormat-NPyG5vCI.js"
     ]
   },
   "src/pages/CollectionsPage.tsx": {
-    "file": "assets/CollectionsPage-Dx_OW6GF.js",
+    "file": "assets/CollectionsPage-BX4rKUTV.js",
     "name": "CollectionsPage",
     "src": "src/pages/CollectionsPage.tsx",
     "isDynamicEntry": true,
@@ -10132,21 +10132,21 @@
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_Navbar-D28heuSs.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_useCollectionTourTakeOver-Dqvi3YTF.js",
+      "_Navbar-D3S0wUto.js",
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_useCollectionTourTakeOver-CpguVkmc.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_Tooltip-D6UkDYqB.js",
       "_collectionStatus-DDIzUO35.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_useAnchoredPosition-DpRJSH9_.js",
-      "_PlaceAvatar-C5ICzA6R.js",
+      "_PlaceAvatar-CpldH26z.js",
       "_categoryIcons-BSmuKpZN.js",
       "_CustomSelect-lctBDXMm.js",
       "_TripMemberAvatar-Bn-Oyptk.js",
       "_react-markdown-FNsYRL0n.js",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "_NumericInput-D2oCk0V_.js",
       "_NoteFormatToolbar-XG3tc2sP.js",
       "_client-BO0_QnJ3.js",
@@ -10157,15 +10157,15 @@
       "_settingsStore-BJb5c9r5.js",
       "_MarkdownToolbar-D4hX8ico.js",
       "_gradients-CVMRIkvr.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_placeNavigation-4B2Fy858.js",
-      "_tourPreviewParts-Dls9fNCu.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
-      "_tourParts-DR_U_1H-.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_placeNavigation-C6wbmAsE.js",
+      "_tourPreviewParts-C6SeLDKs.js",
+      "_TourDayRowFacts-CVldTDUV.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
+      "_tourParts-tAUFGOnF.js",
       "_choiceParts-cL5HXD87.js",
       "_EmptyState-DLHgPgo4.js",
-      "_HelpAnchor-DdUuNOmp.js"
+      "_HelpAnchor-BMQik0N5.js"
     ],
     "css": [
       "assets/CollectionsPage-DifpVjIV.css",
@@ -10173,7 +10173,7 @@
     ]
   },
   "src/pages/DashboardPage.tsx": {
-    "file": "assets/DashboardPage-BcE_jr4W.js",
+    "file": "assets/DashboardPage-DNpJxmw_.js",
     "name": "DashboardPage",
     "src": "src/pages/DashboardPage.tsx",
     "isDynamicEntry": true,
@@ -10182,24 +10182,24 @@
       "_vendor-react-B0OdGgUs.js",
       "_i18n-CfLCbUKt.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_Navbar-D28heuSs.js",
+      "_Navbar-D3S0wUto.js",
       "_vendor-icons-eHq4juAM.js",
       "index.html",
       "_TrekIcon-C7PSIL2z.js",
-      "_PluginWidgets-SDWF1zK-.js",
+      "_PluginWidgets-DauV13KH.js",
       "_client-BO0_QnJ3.js",
-      "_TripFormModal-DJ1Ocv_G.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_TripFormModal-DANuMJHL.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_CustomSelect-lctBDXMm.js",
-      "_PlaceAvatar-C5ICzA6R.js",
+      "_PlaceAvatar-CpldH26z.js",
       "_EmptyState-DLHgPgo4.js",
       "_Skeleton-DHoSFfp6.js",
-      "_authStore-BAz4FD-V.js",
-      "_HelpAnchor-DdUuNOmp.js",
-      "_useDashboardTimezones-W8iZiwtM.js",
-      "_tripFormModel-GzkJtl_h.js",
+      "_authStore-BvCyShTr.js",
+      "_HelpAnchor-BMQik0N5.js",
+      "_useDashboardTimezones-CpmPvWHa.js",
+      "_tripFormModel-BTg77sFN.js",
       "_gradients-CVMRIkvr.js",
-      "_PluginFrame-lpeUXye3.js",
+      "_PluginFrame-D9Iu3KLt.js",
       "_formatters-G82Xo01d.js",
       "_units-D2G6-TjJ.js",
       "_settingsStore-BJb5c9r5.js",
@@ -10213,7 +10213,7 @@
     ]
   },
   "src/pages/FilesPage.tsx": {
-    "file": "assets/FilesPage-Bbi8HPVJ.js",
+    "file": "assets/FilesPage-CiL6hpxG.js",
     "name": "FilesPage",
     "src": "src/pages/FilesPage.tsx",
     "isDynamicEntry": true,
@@ -10221,13 +10221,13 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_PageShell-CdBoTKsI.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_PageShell-CaMhc0sB.js",
+      "_HelpAnchor-BMQik0N5.js",
       "_Spinner-BdH9lwg-.js",
       "src/components/Files/FileManager.tsx",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
-      "_authStore-BAz4FD-V.js"
+      "_authStore-BvCyShTr.js"
     ]
   },
   "src/pages/ForgotPasswordPage.tsx": {
@@ -10245,7 +10245,7 @@
     ]
   },
   "src/pages/HelpPage.tsx": {
-    "file": "assets/HelpPage-BaFxo71c.js",
+    "file": "assets/HelpPage-CrmjgbCn.js",
     "name": "HelpPage",
     "src": "src/pages/HelpPage.tsx",
     "isDynamicEntry": true,
@@ -10256,13 +10256,13 @@
       "_TranslationContext-DCGVqyP0.js",
       "index.html",
       "_vendor-icons-eHq4juAM.js",
-      "_PageShell-CdBoTKsI.js",
+      "_PageShell-CaMhc0sB.js",
       "_i18n-CfLCbUKt.js",
       "_client-BO0_QnJ3.js"
     ]
   },
   "src/pages/InAppNotificationsPage.tsx": {
-    "file": "assets/InAppNotificationsPage-ec_s6jDP.js",
+    "file": "assets/InAppNotificationsPage-DE3vfWYl.js",
     "name": "InAppNotificationsPage",
     "src": "src/pages/InAppNotificationsPage.tsx",
     "isDynamicEntry": true,
@@ -10272,13 +10272,13 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
-      "_PageShell-CdBoTKsI.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_PageShell-CaMhc0sB.js",
+      "_HelpAnchor-BMQik0N5.js",
       "_EmptyState-DLHgPgo4.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_Spinner-BdH9lwg-.js",
-      "_Navbar-D28heuSs.js",
-      "_useInAppNotifications-BoQ9oBj2.js"
+      "_Navbar-D3S0wUto.js",
+      "_useInAppNotifications-BrC_jPP4.js"
     ]
   },
   "src/pages/JoinTripPage.tsx": {
@@ -10298,30 +10298,30 @@
     ]
   },
   "src/pages/JourneyDetailPage.tsx": {
-    "file": "assets/JourneyDetailPage-8I0q3p6j.js",
+    "file": "assets/JourneyDetailPage-DxzE17Q7.js",
     "name": "JourneyDetailPage",
     "src": "src/pages/JourneyDetailPage.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-vfrPO-fZ.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_client-BO0_QnJ3.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_Navbar-D28heuSs.js",
-      "_JournalBody-euOXhx_J.js",
+      "_Navbar-D3S0wUto.js",
+      "_JournalBody-DKMg-QAq.js",
       "_JourneyEntryCover-BJEZWJfn.js",
-      "_PhotoLightbox-6lKWnxoD.js",
-      "_JourneyDayImportReview-Cv3fVBj_.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_PhotoLightbox-B7qNnIao.js",
+      "_JourneyDayImportReview-BaoAZK1Y.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_Tooltip-D6UkDYqB.js",
       "_EmptyState-DLHgPgo4.js",
       "_vendor-react-B0OdGgUs.js",
       "_vendor-icons-eHq4juAM.js",
-      "_JourneyDayJump-CUy66flh.js",
+      "_JourneyDayJump-liq8CjeE.js",
       "_i18n-CfLCbUKt.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "index.html",
-      "_useCopied-ChxgM5fA.js",
+      "_useCopied-Qc80KUGW.js",
       "_dawarichSuggestionModel-BNxAv9fN.js",
       "_settingsStore-BJb5c9r5.js",
       "_units-D2G6-TjJ.js",
@@ -10329,20 +10329,20 @@
       "_journeyLifecycle-Db_rwpvh.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
       "_formatters-G82Xo01d.js",
-      "_bookingParts-BYnyYCLB.js",
+      "_bookingParts-BQvHtb6X.js",
       "_Toast-rAlq6i8n.js",
-      "_useProviderPhotoAdds-DshIIaOG.js",
+      "_useProviderPhotoAdds-D2tNgcnr.js",
       "_useConnectedPhotoProviders-C0s1FqVK.js",
       "_MarkdownToolbar-D4hX8ico.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_dialogParts-DffOaBIq.js",
+      "_dialogParts-dsI7kn_U.js",
       "_localDate-DGYbK6Q5.js",
       "_TripMemberAvatar-Bn-Oyptk.js",
-      "_HelpAnchor-DdUuNOmp.js"
+      "_HelpAnchor-BMQik0N5.js"
     ]
   },
   "src/pages/JourneyPage.tsx": {
-    "file": "assets/JourneyPage-SJtK-P1G.js",
+    "file": "assets/JourneyPage-JYUGv53R.js",
     "name": "JourneyPage",
     "src": "src/pages/JourneyPage.tsx",
     "isDynamicEntry": true,
@@ -10350,19 +10350,19 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_PageShell-CdBoTKsI.js",
+      "_PageShell-CaMhc0sB.js",
       "_localDate-DGYbK6Q5.js",
       "_i18n-CfLCbUKt.js",
       "_vendor-icons-eHq4juAM.js",
       "_journeyLifecycle-Db_rwpvh.js",
-      "_useJourney-BitS_7XH.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_useJourney-CN1D3W8q.js",
+      "_HelpAnchor-BMQik0N5.js",
       "index.html",
-      "_dialogParts-DffOaBIq.js"
+      "_dialogParts-dsI7kn_U.js"
     ]
   },
   "src/pages/JourneyPublicPage.tsx": {
-    "file": "assets/JourneyPublicPage-D-a-l1mb.js",
+    "file": "assets/JourneyPublicPage-ivGWL6AM.js",
     "name": "JourneyPublicPage",
     "src": "src/pages/JourneyPublicPage.tsx",
     "isDynamicEntry": true,
@@ -10371,11 +10371,11 @@
       "_vendor-icons-eHq4juAM.js",
       "_JourneyEntryCover-BJEZWJfn.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_JourneyDayJump-CUy66flh.js",
-      "_JournalBody-euOXhx_J.js",
-      "_PhotoLightbox-6lKWnxoD.js",
+      "_JourneyDayJump-liq8CjeE.js",
+      "_JournalBody-DKMg-QAq.js",
+      "_PhotoLightbox-B7qNnIao.js",
       "_EmptyState-DLHgPgo4.js",
-      "_SharedChrome-BKwxk8wZ.js",
+      "_SharedChrome-Cx6rcJpJ.js",
       "_i18n-CfLCbUKt.js",
       "_formatters-G82Xo01d.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
@@ -10387,7 +10387,7 @@
     ]
   },
   "src/pages/JourneyStudioPage.tsx": {
-    "file": "assets/JourneyStudioPage-jxI1GiJ5.js",
+    "file": "assets/JourneyStudioPage-BPojqJiD.js",
     "name": "JourneyStudioPage",
     "src": "src/pages/JourneyStudioPage.tsx",
     "isDynamicEntry": true,
@@ -10399,12 +10399,12 @@
       "_client-BO0_QnJ3.js",
       "_journeyStore-4YUxiCOQ.js",
       "_SpreadThumb-CxQd2sLu.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_Toast-rAlq6i8n.js",
       "_convertHeic-CqIfK0hr.js",
       "_i18n-CfLCbUKt.js",
       "_useConnectedPhotoProviders-C0s1FqVK.js",
-      "_useProviderPhotoAdds-DshIIaOG.js",
+      "_useProviderPhotoAdds-D2tNgcnr.js",
       "_useIsMobile-CGbNJoul.js",
       "_useElementSize-BpkX8cGu.js",
       "_Tooltip-D6UkDYqB.js",
@@ -10416,13 +10416,13 @@
       "_formatters-G82Xo01d.js",
       "_JourneyDetailPage.helpers-CQZTTaQs.js",
       "_useTileUrl-x7A00pDA.js",
-      "_assistantStore-yHZ9fk_9.js",
-      "_assistantFrame-B2Fgogbu.js",
-      "_useAssistantThread-CJ0q9cxS.js",
+      "_assistantStore-DN4ePcEb.js",
+      "_assistantFrame-CvZq-JQh.js",
+      "_useAssistantThread-vQjCQgcg.js",
       "_providerCatalog-BN2ZH0hZ.js",
       "_assistantChatKey-6m0YJhSf.js",
-      "_HelpButton-bEuEwyxw.js",
-      "_HelpAnchor-DdUuNOmp.js"
+      "_HelpButton-BUUduThU.js",
+      "_HelpAnchor-BMQik0N5.js"
     ],
     "dynamicImports": [
       "../node_modules/modern-screenshot/dist/index.mjs"
@@ -11671,7 +11671,7 @@
     ]
   },
   "src/pages/NativeHandoffPage.tsx": {
-    "file": "assets/NativeHandoffPage-BL3ZQBKV.js",
+    "file": "assets/NativeHandoffPage-Yp8jRBLl.js",
     "name": "NativeHandoffPage",
     "src": "src/pages/NativeHandoffPage.tsx",
     "isDynamicEntry": true,
@@ -11684,11 +11684,11 @@
       "_vendor-core-9NeJX10N.js",
       "index.html",
       "_client-BO0_QnJ3.js",
-      "_authStore-BAz4FD-V.js"
+      "_authStore-BvCyShTr.js"
     ]
   },
   "src/pages/OAuthAuthorizePage.tsx": {
-    "file": "assets/OAuthAuthorizePage-DTwhqTAf.js",
+    "file": "assets/OAuthAuthorizePage-CBp-gXwN.js",
     "name": "OAuthAuthorizePage",
     "src": "src/pages/OAuthAuthorizePage.tsx",
     "isDynamicEntry": true,
@@ -11699,12 +11699,12 @@
       "_TranslationContext-DCGVqyP0.js",
       "_vendor-icons-eHq4juAM.js",
       "_i18n-CfLCbUKt.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_client-BO0_QnJ3.js"
     ]
   },
   "src/pages/PluginPage.tsx": {
-    "file": "assets/PluginPage-DBzrKWXr.js",
+    "file": "assets/PluginPage-BDovpIUw.js",
     "name": "PluginPage",
     "src": "src/pages/PluginPage.tsx",
     "isDynamicEntry": true,
@@ -11712,15 +11712,15 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_PageShell-CdBoTKsI.js",
-      "_HelpAnchor-DdUuNOmp.js",
-      "_PluginFrame-lpeUXye3.js",
-      "_authStore-BAz4FD-V.js",
+      "_PageShell-CaMhc0sB.js",
+      "_HelpAnchor-BMQik0N5.js",
+      "_PluginFrame-D9Iu3KLt.js",
+      "_authStore-BvCyShTr.js",
       "_i18n-CfLCbUKt.js"
     ]
   },
   "src/pages/ResetPasswordPage.tsx": {
-    "file": "assets/ResetPasswordPage-DuBn2vqC.js",
+    "file": "assets/ResetPasswordPage-DQNG3x1k.js",
     "name": "ResetPasswordPage",
     "src": "src/pages/ResetPasswordPage.tsx",
     "isDynamicEntry": true,
@@ -11736,7 +11736,7 @@
     ]
   },
   "src/pages/SettingsPage.tsx": {
-    "file": "assets/SettingsPage-7cRP9r0B.js",
+    "file": "assets/SettingsPage-BSB8UvSA.js",
     "name": "SettingsPage",
     "src": "src/pages/SettingsPage.tsx",
     "isDynamicEntry": true,
@@ -11746,21 +11746,21 @@
       "_vendor-icons-eHq4juAM.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_PageShell-CdBoTKsI.js",
-      "_PageSidebar-CdzIO9Bp.js",
-      "_notificationLabels-B2GFDj_3.js",
+      "_PageShell-CaMhc0sB.js",
+      "_PageSidebar-jB635Dj0.js",
+      "_notificationLabels-bUcc5WbH.js",
       "_settingsStore-BJb5c9r5.js",
       "_CustomSelect-lctBDXMm.js",
-      "_dialogParts-DffOaBIq.js",
-      "_placeNavigation-4B2Fy858.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_placeNavigation-C6wbmAsE.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "index.html",
-      "_AccountDemoLock-neL7j88n.js",
+      "_AccountDemoLock-BidE707F.js",
       "_client-BO0_QnJ3.js",
       "_calendarWeek-BmgNczdC.js",
       "_dateFormat-CIspS9G9.js",
-      "_MapView-CFGRx8o9.js",
-      "_glLazy-VvzJ3LoO.js",
+      "_MapView-BERp9LJA.js",
+      "_glLazy-D8mr9SXJ.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_glProviders-vMap2mMT.js",
       "_Tooltip-D6UkDYqB.js",
@@ -11769,17 +11769,17 @@
       "_AirTrailIcon-kpbzKb23.js",
       "_mailInboxOpener-CD_zFSCH.js",
       "_DawarichIcon-BIfhrrmZ.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_wanderer-BRwZfXb2.js",
       "_platform-DQ2-nkjr.js",
-      "_authStore-BAz4FD-V.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_authStore-BvCyShTr.js",
+      "_HelpAnchor-BMQik0N5.js",
       "_PluginIcon-kh2kq1ZP.js",
-      "_PluginFrame-lpeUXye3.js"
+      "_PluginFrame-D9Iu3KLt.js"
     ]
   },
   "src/pages/SharedTripPage.tsx": {
-    "file": "assets/SharedTripPage-B28iG8D0.js",
+    "file": "assets/SharedTripPage-D0Szb-Bl.js",
     "name": "SharedTripPage",
     "src": "src/pages/SharedTripPage.tsx",
     "isDynamicEntry": true,
@@ -11791,30 +11791,30 @@
       "_vendor-react-B0OdGgUs.js",
       "_client-BO0_QnJ3.js",
       "_useExchangeRates-etKppdP5.js",
-      "_SharedChrome-BKwxk8wZ.js",
-      "_dayMerge-DkjH_azF.js",
-      "_coincidentPlaces-BKc51rP4.js",
+      "_SharedChrome-Cx6rcJpJ.js",
+      "_dayMerge-Bq5k_r3Y.js",
+      "_coincidentPlaces-DieVzJyp.js",
       "index.html",
       "_categoryIcons-BSmuKpZN.js",
       "_Tooltip-D6UkDYqB.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_noteSurface-4YgIVjdc.js",
-      "_SafeMarkdown-BXNOYiO3.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_noteSurface-DoSFbpjg.js",
+      "_SafeMarkdown-BvSIAW0b.js",
       "_dayNotes-B1OzbQfd.js",
       "_settingsStore-BJb5c9r5.js",
       "_formatters-G82Xo01d.js",
       "_placeGoogleMaps-CzCHfX6e.js",
       "_VectorBasemap-BzLxIoH5.js",
-      "_MarkerCluster.Default-EGcEt0Yw.js",
+      "_MarkerCluster.Default-B15YDV_L.js",
       "_CustomSelect-lctBDXMm.js",
       "_tilePrefetcher-Djje4FNu.js",
       "_mapViewport-JnilSQ-n.js",
-      "_markdownSanitize-vOxojuZI.js",
+      "_markdownSanitize-CQPSHgMf.js",
       "_TripMemberAvatar-Bn-Oyptk.js"
     ]
   },
   "src/pages/TripPlannerPage.tsx": {
-    "file": "assets/TripPlannerPage-BgFkD_29.js",
+    "file": "assets/TripPlannerPage-V_RtU1aK.js",
     "name": "TripPlannerPage",
     "src": "src/pages/TripPlannerPage.tsx",
     "isDynamicEntry": true,
@@ -11822,81 +11822,81 @@
       "_rolldown-runtime-vfrPO-fZ.js",
       "_vendor-react-B0OdGgUs.js",
       "_settingsStore-BJb5c9r5.js",
-      "_useRoadtripSettings-LgU5xhLT.js",
-      "_poiCategories-DQBr6DDn.js",
-      "_bookingParts-BYnyYCLB.js",
-      "_noteSurface-4YgIVjdc.js",
+      "_useRoadtripSettings-BzDf3wwS.js",
+      "_poiCategories-CshI9733.js",
+      "_bookingParts-BQvHtb6X.js",
+      "_noteSurface-DoSFbpjg.js",
       "_vendor-icons-eHq4juAM.js",
-      "_TripJournalLinkSection-tC3E-r8a.js",
+      "_TripJournalLinkSection-CGxCNq6W.js",
       "_RouteCalculator-BQ3VM7Np.js",
-      "_tripRouteLabels-DAHUtjLS.js",
-      "_PlaceAvatar-C5ICzA6R.js",
-      "_ConfirmDialog-00hbluSu.js",
+      "_tripRouteLabels-Dzy7VyRV.js",
+      "_PlaceAvatar-CpldH26z.js",
+      "_ConfirmDialog-0hqGMIMV.js",
       "_translateApiError-BMFbCNHA.js",
       "_ContextMenu-D5rXDmXG.js",
       "_i18n-CfLCbUKt.js",
       "_collectionStatus-DDIzUO35.js",
-      "_assistantStore-yHZ9fk_9.js",
+      "_assistantStore-DN4ePcEb.js",
       "_vendor-core-9NeJX10N.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_react-markdown-FNsYRL0n.js",
       "index.html",
-      "_lib-DEIi9EOz.js",
+      "_lib-C8Hm4zJU.js",
       "_Tooltip-D6UkDYqB.js",
-      "_tourPlannerWaypoints-BBvcqpeA.js",
+      "_tourPlannerWaypoints-CUtpKFGe.js",
       "_Toast-rAlq6i8n.js",
       "_categoryIcons-BSmuKpZN.js",
       "_localDate-DGYbK6Q5.js",
-      "_coincidentPlaces-BKc51rP4.js",
-      "_dayMerge-DkjH_azF.js",
+      "_coincidentPlaces-DieVzJyp.js",
+      "_dayMerge-Bq5k_r3Y.js",
       "_formatters-G82Xo01d.js",
-      "_dayLabel-C4exlBze.js",
-      "_planCosts-CLmI7s-x.js",
+      "_dayLabel-BtHcTcsz.js",
+      "_planCosts-B9FrX891.js",
       "_useExchangeRates-etKppdP5.js",
       "_NoteFormatToolbar-XG3tc2sP.js",
       "_placeSearch-gGnISU1e.js",
-      "_tripFormModel-GzkJtl_h.js",
-      "_poiDropTarget-Baa1gfCI.js",
+      "_tripFormModel-BTg77sFN.js",
+      "_poiDropTarget-DQ59Y60u.js",
       "_client-BO0_QnJ3.js",
-      "_dialogParts-DffOaBIq.js",
-      "_TourDayRowFacts-DzqUVJNw.js",
-      "_useTripPlannerPage-DA3dL1u4.js",
-      "_openTourStore-Df8tUMVx.js",
-      "_tourParts-DR_U_1H-.js",
-      "_tourDayRowIcon-rOxlNHEx.js",
+      "_dialogParts-dsI7kn_U.js",
+      "_TourDayRowFacts-CVldTDUV.js",
+      "_useTripPlannerPage-DgpeKoep.js",
+      "_openTourStore-BcmKiHvY.js",
+      "_tourParts-tAUFGOnF.js",
+      "_tourDayRowIcon-BP_YPlTh.js",
       "_TranslationContext-DCGVqyP0.js",
-      "_RecordedRideFacts-CSo5R8Mt.js",
+      "_RecordedRideFacts-BKCX4XG0.js",
       "_EmptyState-DLHgPgo4.js",
       "_MDancingTrek-DrSMJoF1.js",
       "_placeGoogleMaps-CzCHfX6e.js",
       "_useElementSize-BpkX8cGu.js",
-      "_PluginContributions-C1uC1bv5.js",
+      "_PluginContributions-Bz0EzA8j.js",
       "_useDateFormat-NPyG5vCI.js",
       "_dateFormat-CIspS9G9.js",
-      "_useCopied-ChxgM5fA.js",
+      "_useCopied-Qc80KUGW.js",
       "_dawarichSuggestionModel-BNxAv9fN.js",
-      "_NavigationMenu-BlDTsSpk.js",
-      "_PluginFrame-lpeUXye3.js",
+      "_NavigationMenu-B98rutbW.js",
+      "_PluginFrame-D9Iu3KLt.js",
       "_units-D2G6-TjJ.js",
-      "_placeNavigation-4B2Fy858.js",
+      "_placeNavigation-C6wbmAsE.js",
       "_DawarichIcon-BIfhrrmZ.js",
       "_usePlaceLanguage-CpAW0H8s.js",
       "_CustomSelect-lctBDXMm.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_useAssistantHints-D1JtCMve.js",
-      "_collectionUnion-SkjPP_rQ.js",
+      "_useAssistantHints-dQUXaAh0.js",
+      "_collectionUnion-DuFNvj_Q.js",
       "_noAutofill-DzPc3h4N.js",
       "_NumericInput-D2oCk0V_.js",
       "_placeSource-Dn_7Rn7n.js",
-      "_markdownSanitize-vOxojuZI.js",
-      "_TripFormModal-DJ1Ocv_G.js",
+      "_markdownSanitize-CQPSHgMf.js",
+      "_TripFormModal-DANuMJHL.js",
       "_SlidingTabs-BQt4F1Yj.js",
-      "_bookingFormModel-CaNprbP4.js",
+      "_bookingFormModel-BUdjSSCd.js",
       "_BudgetPanel.constants-D7qvvJQ_.js",
       "_showOnMap-BeCjc8iK.js",
-      "_NameDialog-iT-wYRO2.js",
-      "_Navbar-D28heuSs.js",
-      "_HelpAnchor-DdUuNOmp.js",
+      "_NameDialog-DXeRfsfB.js",
+      "_Navbar-D3S0wUto.js",
+      "_HelpAnchor-BMQik0N5.js",
       "_useListsSubTab-C393shQX.js",
       "_mapControlShadow-SDIfq2Bm.js",
       "_routeGeometry-DPZM1J-n.js",
@@ -11910,7 +11910,7 @@
       "src/components/Budget/CostsPanel.tsx",
       "src/components/Collab/CollabPanel.tsx",
       "src/pages/tripPlanner/TripJournalPanel.tsx",
-      "_RoadtripSidebar-h1naBO8f.js",
+      "_RoadtripSidebar-BdN_J0T6.js",
       "src/components/Roadtrip/RoadtripCorridorPanel.tsx",
       "src/components/Roadtrip/RoadtripLimitsCard.tsx",
       "src/components/Roadtrip/RoadtripStopPopup.tsx",
@@ -11926,7 +11926,7 @@
     ]
   },
   "src/pages/VacayPage.tsx": {
-    "file": "assets/VacayPage-C32bfU-e.js",
+    "file": "assets/VacayPage-D0tBuyeE.js",
     "name": "VacayPage",
     "src": "src/pages/VacayPage.tsx",
     "isDynamicEntry": true,
@@ -11935,21 +11935,21 @@
       "_vendor-react-B0OdGgUs.js",
       "_TranslationContext-DCGVqyP0.js",
       "_i18n-CfLCbUKt.js",
-      "_PageShell-CdBoTKsI.js",
-      "_useVacaySettings-DChKf6JE.js",
+      "_PageShell-CaMhc0sB.js",
+      "_useVacaySettings-C2v0n_m6.js",
       "_vendor-icons-eHq4juAM.js",
-      "_authStore-BAz4FD-V.js",
+      "_authStore-BvCyShTr.js",
       "_CustomSelect-lctBDXMm.js",
       "index.html",
       "_NumericInput-D2oCk0V_.js",
       "_vacayFormat-GlPNYq75.js",
       "_CustomDateTimePicker-dkdy_S2B.js",
-      "_ConfirmDialog-00hbluSu.js",
-      "_HelpAnchor-DdUuNOmp.js"
+      "_ConfirmDialog-0hqGMIMV.js",
+      "_HelpAnchor-BMQik0N5.js"
     ]
   },
   "src/pages/tripPlanner/TripJournalPanel.tsx": {
-    "file": "assets/TripJournalPanel-DPV2L2t1.js",
+    "file": "assets/TripJournalPanel-1j0U6OQG.js",
     "name": "TripJournalPanel",
     "src": "src/pages/tripPlanner/TripJournalPanel.tsx",
     "isDynamicEntry": true,

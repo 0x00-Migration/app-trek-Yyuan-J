@@ -17,11 +17,529 @@
   // Two windows of the app edit the same trips and see each other's changes live.
   "multiple": true,
   "heapMb": 1024,
-  "capabilities": {},
+  // Opening a second window of the app (the trip in two windows, editing together).
+  "capabilities": { "open": ["trek"] },
   "optional": [],
   "services": [],
-  "requests": [],
+  "requests": ["open-trip"],
   "schemes": [],
+  // What the system agent can do in the app (src/page/dopame-actions.js). Generated from scripts/actions.mjs.
+  // <actions>
+  "actions": [
+    {
+      "name": "get_session",
+      "description": "Who is signed in in this window: username, e-mail and role; and whether the app has any account yet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "sign_up",
+      "description": "Create an account and sign in. The first account of the app becomes its administrator.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 2,
+            "description": "Name shown to the other travellers"
+          },
+          "email": {
+            "type": "string",
+            "description": "E-mail address (used to sign in)"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "description": "At least 8 characters with upper and lower case, a digit and a special character"
+          }
+        },
+        "required": [
+          "username",
+          "email",
+          "password"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sign_in",
+      "description": "Sign in with an e-mail address and password.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sign_out",
+      "description": "Sign out of this window.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_trips",
+      "description": "The trips of the signed-in account: id, title, dates, number of days and places.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "create_trip",
+      "description": "Create a trip with a title and either dates or a number of days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "YYYY-MM-DD"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 90,
+            "description": "Number of days when there are no dates (default 7)"
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO code such as CNY, EUR, USD (default EUR)"
+          },
+          "open": {
+            "type": "boolean",
+            "description": "Also show the trip in the window"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "open_trip",
+      "description": "Show a trip in the window, as a click on its card does.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "delete_trip",
+      "description": "Delete a trip with its days, places, bookings and budget. This cannot be undone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "destructive": true
+      }
+    },
+    {
+      "name": "get_trip",
+      "description": "A trip as a whole: its days with their places, the bookings and the budget total.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "add_place",
+      "description": "Add a place to a trip, optionally on a day (day number, 1 is the first).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lng": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "address": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Day number to put the place on"
+          }
+        },
+        "required": [
+          "tripId",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_places",
+      "description": "The places of a trip with the day each one is planned on.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "add_booking",
+      "description": "Record a booking (hotel, flight, train, restaurant, activity ...) of a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "hotel, flight, train, bus, car, restaurant, event, tour, other (default other)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed"
+            ],
+            "description": "default confirmed"
+          },
+          "confirmation_number": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "description": "Start, YYYY-MM-DDTHH:mm"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "End, YYYY-MM-DDTHH:mm"
+          },
+          "location": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "day": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Day number of the booking"
+          }
+        },
+        "required": [
+          "tripId",
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_bookings",
+      "description": "The bookings of a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "add_budget_item",
+      "description": "Record a budget item (an expense) of a trip.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Price in the trip currency"
+          },
+          "category": {
+            "type": "string",
+            "description": "For example transport, accommodation, food, activities, shopping (default other)"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tripId",
+          "name",
+          "amount"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_budget",
+      "description": "The budget items of a trip with the total and the amount per category.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true
+      }
+    },
+    {
+      "name": "open_trip_in_new_window",
+      "description": "Open the trip in a second window of the app: the two windows edit the same trip and show each other’s changes live.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "budget_guard",
+      "description": "Budget guard (new feature): the red line of the trip, how much is spent, what is left, the share per category and a warning near or over the line. Pass cap to set the red line (0 removes it).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "cap": {
+            "type": "number",
+            "minimum": 0,
+            "description": "The new red line in the trip currency; 0 removes it"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "import_places",
+      "description": "Place import (new feature): add many places from lines of text, \"Name | lat, lng | day 2 | note\"; places already in the trip are skipped.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "text": {
+            "type": "string",
+            "description": "One place per line"
+          }
+        },
+        "required": [
+          "tripId",
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "suggest_packing",
+      "description": "Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip’s packing list (items it has already are skipped).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "abroad",
+                "beach",
+                "hiking",
+                "winter",
+                "family",
+                "business"
+              ]
+            },
+            "description": "Kinds of trip"
+          },
+          "apply": {
+            "type": "boolean",
+            "description": "Add the items to the packing list (default false: only suggest)"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_day_pace",
+      "description": "Day pace check (new feature): for each day the number of stops, the walking distance, the hours, flags for empty, crowded, long or far days and booking clashes, and a shorter order of the stops. Pass optimize_day to apply the shorter order to that day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tripId": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Id of the trip (list_trips gives them)"
+          },
+          "optimize_day": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Day number to reorder"
+          }
+        },
+        "required": [
+          "tripId"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  // </actions>
   "backend": {
     "entry": "src/server.js",
     "port": 3000,

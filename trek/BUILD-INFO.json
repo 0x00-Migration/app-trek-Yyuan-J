@@ -4,6 +4,8 @@
   "commit": "a4446f16bed4",
   "patches": [
     "0001-Dopame-OS-server-runs-as-one-bundle-on-Bun-data-in-t.patch",
-    "0002-Dopame-OS-no-service-worker-seven-languages.patch"
+    "0002-Dopame-OS-no-service-worker-seven-languages.patch",
+    "0003-Dopame-OS-the-login-store-is-reachable-for-the-syste.patch",
+    "0004-Dopame-OS-no-release-notice-over-the-first-page.patch"
   ]
 }

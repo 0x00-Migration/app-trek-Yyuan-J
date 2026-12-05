@@ -1,0 +1,26 @@
+From a38effd7c45c11a273eb43855275ccaca1670891 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:29:18 +0800
+Subject: [PATCH 4/4] Dopame OS: no release notice over the first page
+
+The release notice is a full-screen card about the TREK project's phone apps and donations, drawn over the first page of every new version and every fresh data folder. The security and maintenance notices are still fetched.
+---
+ client/src/store/systemNoticeStore.ts | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/client/src/store/systemNoticeStore.ts b/client/src/store/systemNoticeStore.ts
+index f7540b5e0..df66d1665 100644
+--- a/client/src/store/systemNoticeStore.ts
++++ b/client/src/store/systemNoticeStore.ts
+@@ -36,7 +36,10 @@ export const useSystemNoticeStore = create<SystemNoticeState>()((set, get) => ({
+       // would draw the release notice as bare keys or with its own older texts, and
+       // let the reader dismiss it for good. It gets the notice after the reload,
+       // from this very line.
+-      const res = await axios.get('/system-notices/active', { params: { supports: 'release', ui: UI_VERSION } });
++      // Dopame OS: no release notice. It is a full-screen card about the TREK project's app-store apps and
++      // donations, drawn over the first page of every new version; the notices that matter (security,
++      // maintenance) are still fetched.
++      const res = await axios.get('/system-notices/active', { params: { ui: UI_VERSION } });
+       const notices = parseInDev(systemNoticeDtoSchema.array(), res.data, 'systemNotices.fetch');
+       set({ notices, loaded: true, fetching: false });
+     } catch (err) {

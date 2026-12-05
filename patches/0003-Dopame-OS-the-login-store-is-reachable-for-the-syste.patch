@@ -1,0 +1,23 @@
+From 121e4c422e5dd1679c224bed060f59e43064a338 Mon Sep 17 00:00:00 2001
+From: Yyuan-J <364863334+Yyuan-J@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:23:07 +0800
+Subject: [PATCH 3/4] Dopame OS: the login store is reachable for the system
+ agent's actions
+
+The actions of the app (sign_up, sign_in, sign_out) call the same store the login page uses, so the window follows the sign-in without a reload (the web view of the runtime loses the cookies of a test session on a reload, and a reload ends the next action on its way).
+---
+ client/src/store/authStore.ts | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/client/src/store/authStore.ts b/client/src/store/authStore.ts
+index 587d9477c..d02ad4f6a 100644
+--- a/client/src/store/authStore.ts
++++ b/client/src/store/authStore.ts
+@@ -498,3 +498,7 @@ export const useAuthStore = create<AuthState>()(
+     }),
+   }
+ ))
++
++// Dopame OS: the system agent's actions (src/page/dopame-actions.js of the app) sign in, sign up and sign out
++// through this store, as the login page does, so the page follows without a reload.
++if (typeof window !== 'undefined') (window as unknown as { __trekAuth?: typeof useAuthStore }).__trekAuth = useAuthStore
