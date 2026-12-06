@@ -71,7 +71,7 @@ The pages are static files of the package, not sent by the server while running:
 |---|---|---|
 | Backend (runs on Bun; the whole TREK server as one file) | `backend.entry: "src/server.js"`, `backend.files: ["trek"]` | The server calls `listen(3000)`, which the runtime turns into the app's own socket. The page uses `fetch` / XHR on `/api/...` and a WebSocket on `/ws` for the live updates |
 
-No other program, no service to install. The database is SQLite (`bun:sqlite`), the file is `data/travel.db` in the app's data folder.
+No other program, no service to install. Memory: the app sets `heapMb: 1024` in `acde.config.jsonc`; the sandbox memory cap is 4 × heapMb, which is 4 GiB (FAQ Q19; 1 GiB without it). The database is SQLite (`bun:sqlite`), the file is `data/travel.db` in the app's data folder.
 
 ### What was left out
 
@@ -181,7 +181,19 @@ Call them in order on a freshly installed app. The end-to-end test `the action t
 | 22 | `sign_in` | register / sign in | `{"email":"ada@example.com","password":"Passw0rd-Trek1"}` | the window is back at "My trips" |
 | 23 | `delete_trip` | clean up | `{"tripId":<id>}` | `list_trips` is `[]` |
 
-Every button, text field, dialog and tab of the interface has a name, so the agent can also operate the window directly.
+### The system agent can operate the UI
+
+The agent works through the roles and names in the page's semantic tree (names below are for the English interface; the interface follows the system language):
+
+- Start-up: until the backend is up, "TREK is starting…" on the page is a `status`.
+- Create account / sign-in page: the username, email and password text boxes have names (their placeholders are `admin`, `your@email.com`, `••••••••`); **Create Account** and **Sign In** are buttons; the password show/hide icon button has a name (patch 0006).
+- "My Trips" is a `heading`; **New Trip** is a button; in the new-trip `dialog` the title is a text box and **Create New Trip** is a button.
+- Trip page: **Plan / Bookings / Budget** are buttons; **Add Place/Activity** is a button, and in its dialog **Name / Latitude / Longitude** are text boxes and **Add** is a button; every place in the list is an `option` named after the place; **Add manually** and **Add Expense** are buttons, and in the expense dialog "What was it for" and the amount are text boxes.
+- Trip tools: **Trip tools** in the tab row is a button; it opens a `dialog` of the same name holding a `tablist` whose four features are `tab`s, and each page is a named `tabpanel`; the budget red line is a number box (`spinbutton`) with a **Save red line** button, and the share of the red line already spent is a `progressbar` (with `aria-valuenow`); the import box is a text box named "One place per line" with an **Import places** button; in smart packing the trip types are checkboxes (Abroad, Hiking, …) with an **Add to packing list** button; each day card in the pace check has a **Sort by shortest route** button. The "open in a new window" and "close" icon buttons in the title bar have names.
+- The in-app confirm box (replacing `confirm()`) is an `alertdialog` named "Please confirm", with confirm and cancel buttons.
+- The emoji and send buttons of the trip chat have names (patch 0006).
+
+The end-to-end tests use these same names (`e2e/` finds controls by role and name, never by pixel position). The map is made of tiles and its markers have no names; to read or change places the agent uses actions such as `list_places` and `add_place`.
 
 ## End-to-end tests
 
@@ -230,6 +242,7 @@ Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600 (the test window opens at tha
 | Tool box: place import | `tools-import-places-1280x800.png` | `tools-import-places-800x600.png` |
 | Tool box: smart packing | `tools-smart-packing-1280x800.png` | `tools-smart-packing-800x600.png` |
 | Tool box: day pace check | `tools-day-pace-1280x800.png` | `tools-day-pace-800x600.png` |
+
 ## Differences from the original
 
 - All data is in the app's data folder; there is no Docker, no environment variables and no random password in a log; the first account registered is the administrator.
@@ -242,7 +255,13 @@ Taken by `e2e/look.e2e.ts` at 1280x800 and 800x600 (the test window opens at tha
 
 - The map tiles come through the app's own server: a place needs the network the first time and is then read from `tile-cache/` in the app data folder. The place search (Nominatim) and the exchange rates need a network too. Without a network and without cached tiles the map is blank; trips, places, bookings and the budget work as usual, and a place can be added with its coordinates.
 - The red line is kept per account: another account does not see it.
-- `open_trip_in_new_window` cannot open a second window in the single-window session of `acdev test`.
+- `open_trip_in_new_window` cannot open a second window in the single-window session of `acdev test`. Two real windows can only be checked by hand in Dopame; `acdev test` uses a second client instead.
+- Installing takes 4 commands on the development machine (clone, `bun install --frozen-lockfile`, `acdev build`, `acdev install`); once installed the app itself needs no manual setup, only creating the administrator account in the page on first start (no preset password).
+- On the public Dopame images up to 2026-12-05 (acdes 0.2.1), backend data under the app data folder is not kept after quit (the database `data/travel.db`, uploaded files and `tile-cache/` live there), and the app memory cap is only 1 GiB (this app sets `heapMb: 1024`, 4 × that is 4 GiB, see "Programs shipped and how they talk"); FAQ Q22 says the review image fixed both.
+
+## AI tools
+
+- Kiro (Claude): read the TREK source and wrote the patches, build script, agent actions, new features, end-to-end tests and this README; a person checked the interface and the test results.
 
 ## License
 

@@ -71,7 +71,7 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 |---|---|---|
 | 后端（Bun 运行，TREK 服务整个打成一个文件） | `backend.entry: "src/server.js"`，`backend.files: ["trek"]` | 服务 `listen(3000)`，运行时改成应用自己的套接字。页面用 `fetch` / XHR 访问 `/api/...`，用 WebSocket 连 `/ws` 收实时更新 |
 
-不带别的程序，没有要现场安装的服务。数据库是 SQLite（`bun:sqlite`），文件在应用数据目录的 `data/travel.db`。
+不带别的程序，没有要现场安装的服务。内存：应用在 `acde.config.jsonc` 里设了 `heapMb: 1024`，沙箱内存上限是 4 × heapMb，即 4 GiB（FAQ Q19；不设时是 1 GiB）。数据库是 SQLite（`bun:sqlite`），文件在应用数据目录的 `data/travel.db`。
 
 ### 去掉了什么
 
@@ -181,7 +181,19 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | 22 | `sign_in` | 注册登录 | `{"email":"ada@example.com","password":"Passw0rd-Trek1"}` | 窗口回到「我的旅行」 |
 | 23 | `delete_trip` | 清理 | `{"tripId":<id>}` | `list_trips` 是 `[]` |
 
-界面上的按钮、输入框、对话框和标签页都有名字，总管也可以直接点界面操作。
+### 总管能操作
+
+总管按页面语义树里的角色和名字操作界面（界面语言跟随系统，括号里是英文界面的名字）：
+
+- 启动：后端起来前，页面上的「TREK 正在启动…」是 `status`。
+- 创建账户 / 登录页：用户名、邮箱、密码三个文本框有名字（输入框的占位文字：`admin`、`your@email.com`、`••••••••`）；**创建账户**（Create Account）、**登录**（Sign In）是按钮；密码的显示/隐藏图标按钮有名字（补丁 0006）。
+- 「我的旅行」是标题（`heading`）；**新建旅行**（New Trip）是按钮；新建对话框（`dialog`）里标题是文本框，**创建新旅行**（Create New Trip）是按钮。
+- 行程页：**计划 / 预订 / 费用**（Plan / Bookings / Budget）是按钮；**添加地点/活动**（Add Place/Activity）是按钮，对话框里 **名称 / 纬度 / 经度**（Name / Latitude / Longitude）是文本框，**添加**（Add）是按钮；地点列表里每个地点是一个 `option`，名字就是地点名；**手动添加**（Add manually）、**添加支出**（Add Expense）是按钮，支出对话框里「这笔花在哪了」（What was it for）和金额是文本框。
+- 旅行工具箱：标签栏里的 **旅行工具箱**（Trip tools）是按钮；打开后是名字相同的 `dialog`，里面是一个 `tablist`，四个功能是 `tab`，每页是有名字的 `tabpanel`；预算红线是数字框（`spinbutton`）加 **保存红线**（Save red line）按钮，已花费占红线的比例是 `progressbar`（有 `aria-valuenow`）；批量导入的文本框名字是「每行一个地点」（One place per line），**导入地点**（Import places）是按钮；智能行李的出行类型是复选框（出境游、户外徒步等），**加入行李清单**（Add to packing list）是按钮；每天的体检卡片里有 **按最短路线排序**（Sort by shortest route）按钮。标题栏里的「在新窗口打开」和「关闭」是带名字的图标按钮。
+- 应用内的确认框（替代 `confirm()`）是 `alertdialog`，名字是「请确认」（Please confirm），里面有确认和取消按钮。
+- 行程聊天的表情按钮和发送按钮有名字（补丁 0006）。
+
+这些名字也是端到端测试用的（`e2e/` 按角色和名字找控件，不用像素坐标）。地图是图块，地图上的点没有名字；总管要读或改地点，用 `list_places`、`add_place` 这些 action。
 
 ## 端到端测试
 
@@ -230,6 +242,7 @@ acdev test e2e/look.e2e.ts
 | 工具箱：批量导入地点 | `tools-import-places-1280x800.png` | `tools-import-places-800x600.png` |
 | 工具箱：智能行李 | `tools-smart-packing-1280x800.png` | `tools-smart-packing-800x600.png` |
 | 工具箱：日程节奏体检 | `tools-day-pace-1280x800.png` | `tools-day-pace-800x600.png` |
+
 ## 和原项目的不同
 
 - 数据都在应用数据目录里，没有 Docker、环境变量和日志里的随机密码；第一个注册的账户是管理员。
@@ -242,7 +255,13 @@ acdev test e2e/look.e2e.ts
 
 - 地图底图通过应用自己的服务器取图块，第一次看一个地方要联网，之后从应用数据目录的 `tile-cache/` 读缓存；地点搜索（Nominatim）和汇率也要联网。没网又没有缓存时地图是空白，行程、地点、预订、预算照常用，手动填坐标也能加地点。
 - 「旅行工具箱」的四个功能用的是行程里的数据：红线按账户记，换一个账户看不到别人的红线。
-- 总管的 `open_trip_in_new_window` 在 `acdev test` 的单窗口会话里开不了第二个窗口。
+- 总管的 `open_trip_in_new_window` 在 `acdev test` 的单窗口会话里开不了第二个窗口。两个真实窗口只能在 Dopame 里手动验证，`acdev test` 里用第二个客户端代替。
+- 安装要在开发机上执行 4 条命令（克隆、`bun install --frozen-lockfile`、`acdev build`、`acdev install`）；装好后应用本身没有要手动做的设置，只有第一次打开时在页面里创建管理员账户（没有预置密码）。
+- 在 2026-12-05 之前的公开 Dopame 镜像（acdes 0.2.1）上，应用数据目录里的后端数据退出应用后不保留（数据库 `data/travel.db`、上传的文件、`tile-cache/` 都在这里），应用内存上限也只有 1 GiB（本应用设了 `heapMb: 1024`，4 倍即 4 GiB，见「随包带的程序和通信方式」）；FAQ Q22 说评审镜像已修好这两点。
+
+## AI 工具
+
+- Kiro（Claude）：读 TREK 源码、写补丁、构建脚本、总管动作、新功能、端到端测试和这份说明；人工检查界面和测试结果。
 
 ## 许可证
 
