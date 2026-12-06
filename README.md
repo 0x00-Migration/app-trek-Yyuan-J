@@ -144,7 +144,7 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | `budget_guard` | 【新功能】预算红线：查看行程红线、已花费、剩余、各类别占比和预警，不改任何数据；设置红线用 set_budget_cap。 | 否 | `tripId`* |
 | `set_budget_cap` | 【新功能】设置行程的预算红线（行程货币），0 取消红线；会覆盖行程现有的红线。返回和 budget_guard 一样的报告。 | 是：覆盖行程现有的预算红线（0 为取消红线） | `tripId`*、`cap`* |
 | `import_places` | 【新功能】批量导入地点：每行“名称 \| 纬度, 经度 \| 第2天 \| 备注”，已存在的同名地点会跳过。 | 否 | `tripId`*、`text`* |
-| `suggest_packing` | 【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。 | 否 | `tripId`*、`scenarios`、`apply` |
+| `suggest_packing` | 【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。出行类型写错时返回 invalid_args，并列出可选的类型。 | 否 | `tripId`*、`scenarios`、`apply` |
 | `check_day_pace` | 【新功能】日程节奏体检：每天的地点数、步行距离、总时长，标出空闲/过满/过长/过远的日子和预订时间冲突，并给出更短的游览顺序，不改任何数据；要改成更短顺序用 optimize_day。 | 否 | `tripId`* |
 | `optimize_day` | 【新功能】把某一天的游览顺序改成 check_day_pace 给出的更短顺序；会替换这一天现有的顺序。返回改完后的节奏体检报告和实际改了什么。 | 是：替换这一天地点现有的游览顺序 | `tripId`*、`day`* |
 <!-- /actions -->
@@ -174,7 +174,7 @@ node scripts/build.mjs          # upstream/ + patches/ → trek/ 和 web/
 | 15 | `get_trip` | 全貌 | `{"tripId":<id>}` | `days` 有 4 天，`bookings` 一条，`budget.total` 是 `180.5` |
 | 16 | `set_budget_cap` 再 `budget_guard` | 新功能：预算红线 | `{"tripId":<id>,"cap":200}`；再 `{"tripId":<id>}` | 两次的 `spent` 都是 `180.5`，`percent` 是 `90`，`status` 是 `warning` |
 | 17 | `import_places` | 新功能：批量导入 | `{"tripId":<id>,"text":"Nishiki Market | 35.005, 135.765 | 第3天\nGion | 35.0037, 135.7788"}` | `added` 有 2 个，Nishiki Market 排在第 3 天 |
-| 18 | `suggest_packing` | 新功能：智能行李 | `{"tripId":<id>,"scenarios":["abroad","family"],"apply":true}` | `added` 里是新加的物品（20 项以上），行程的行李清单里有了 |
+| 18 | `suggest_packing` | 新功能：智能行李 | `{"tripId":<id>,"scenarios":["abroad","family"],"apply":true}` | `added` 里是新加的物品（20 项以上），行程的行李清单里有了；`scenarios` 里写 `["moon"]` 时错误 `invalid_args`，说明里写 `must be one of abroad, beach, hiking, winter, family, business` |
 | 19 | `check_day_pace` 再 `optimize_day` | 新功能：节奏体检 | `{"tripId":<id>}`；再 `{"tripId":<id>,"day":1}` | `days` 有 4 项，每项有 `stops`、`km`、`totalHours`、`flags`；`optimize_day` 返回 `applied.day` 是 `1`，`days` 还是 4 项 |
 | 20 | `open_trip_in_new_window` | 两个窗口 | `{"tripId":<id>}` | 在 Dopame 里打开第二个窗口并显示这个行程；`acdev test` 的单应用会话开不了第二个窗口，回答是带原因的错误 |
 | 21 | `sign_out` | 注册登录 | `{}` | 窗口回到登录页 |
@@ -255,9 +255,9 @@ acdev test e2e/look.e2e.ts
 
 - 地图底图通过应用自己的服务器取图块，第一次看一个地方要联网，之后从应用数据目录的 `tile-cache/` 读缓存；地点搜索（Nominatim）和汇率也要联网。没网又没有缓存时地图是空白，行程、地点、预订、预算照常用，手动填坐标也能加地点。
 - 「旅行工具箱」的四个功能用的是行程里的数据：红线按账户记，换一个账户看不到别人的红线。
-- 总管的 `open_trip_in_new_window` 在 `acdev test` 的单窗口会话里开不了第二个窗口。两个真实窗口只能在 Dopame 里手动验证，`acdev test` 里用第二个客户端代替。
+- 总管的 `open_trip_in_new_window` 在 `acdev test` 的单窗口会话里开不了第二个窗口；在 `dopameos-20261205` 镜像的虚拟机里也开不出：连已声明 `open` 能力的应用（本应用、agar-io-clone）调用 `open` 时，平台的做法是把唯一的窗口关掉再重开（平台问题，不是应用的问题）。所以核心功能 4 没能用两个真实窗口验证；两个窗口之间的实时同步，是用同一个后端的第二个客户端验证的（见「端到端测试」）。
 - 安装要在开发机上执行 4 条命令（克隆、`bun install --frozen-lockfile`、`acdev build`、`acdev install`）；装好后应用本身没有要手动做的设置，只有第一次打开时在页面里创建管理员账户（没有预置密码）。
-- 在 2026-12-05 之前的公开 Dopame 镜像（acdes 0.2.1）上，应用数据目录里的后端数据退出应用后不保留（数据库 `data/travel.db`、上传的文件、`tile-cache/` 都在这里），应用内存上限也只有 1 GiB（本应用设了 `heapMb: 1024`，4 倍即 4 GiB，见「随包带的程序和通信方式」）；FAQ Q22 说评审镜像已修好这两点。
+- 数据：关掉应用再打开，数据还在（应用数据目录里的数据库、上传的文件和地图缓存）。已在 Dopame 虚拟机里验证（镜像 dopameos-20261205：退出应用后、重启会话后数据都在）。内存：不设 heapMb 时上限是 1 GiB，设 heapMb: 1024 是 4 GiB（FAQ Q19）；本应用设了 `heapMb: 1024`，内存上限是 4 GiB。
 
 ## AI 工具
 

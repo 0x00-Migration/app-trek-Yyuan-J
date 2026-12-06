@@ -189,8 +189,8 @@ export const ACTIONS = [
   },
   {
     name: 'suggest_packing',
-    en: 'Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip\u2019s packing list (items it has already are skipped).',
-    zh: '【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。',
+    en: 'Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip\u2019s packing list (items it has already are skipped). A kind of trip that does not exist is an invalid_args error that lists the kinds there are.',
+    zh: '【新功能】智能行李：按行程天数和出行类型生成行李清单；apply 为真时加入行程的行李清单（已有的不重复）。出行类型写错时返回 invalid_args，并列出可选的类型。',
     schema: object(
       {
         tripId: trip,

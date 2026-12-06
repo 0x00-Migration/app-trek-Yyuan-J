@@ -268,8 +268,13 @@
     },
 
     async suggest_packing(args) {
-      const result = await T().suggestPacking(tripIdOf(args), args.scenarios || [], !!args.apply);
-      return result;
+      const id = tripIdOf(args);
+      const scenarios = args.scenarios === undefined || args.scenarios === null ? [] : args.scenarios;
+      if (!Array.isArray(scenarios)) throw invalid('scenarios must be a list of kinds of trip: ' + T().SCENARIOS.join(', '));
+      // an unknown kind is an error that lists the known ones (it used to be dropped without a word)
+      const unknown = scenarios.filter((key) => !T().SCENARIOS.includes(key));
+      if (unknown.length) throw invalid('unknown scenario ' + unknown.map((key) => JSON.stringify(key)).join(', ') + ': must be one of ' + T().SCENARIOS.join(', '));
+      return T().suggestPacking(id, scenarios, !!args.apply);
     },
 
     async check_day_pace(args) {

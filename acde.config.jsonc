@@ -505,7 +505,7 @@
     },
     {
       "name": "suggest_packing",
-      "description": "Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip’s packing list (items it has already are skipped).",
+      "description": "Smart packing (new feature): a packing list for the length of the trip and the chosen kinds of trip; with apply it is added to the trip’s packing list (items it has already are skipped). A kind of trip that does not exist is an invalid_args error that lists the kinds there are.",
       "inputSchema": {
         "type": "object",
         "properties": {
