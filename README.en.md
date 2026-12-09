@@ -2,7 +2,7 @@
 
 [中文](README.md) | English
 
-> Status: migration finished, waiting for the organisers' review. `acdev check` and `acdev build` (acdev 1.2.3) pass, and the 15 end-to-end tests pass twice in a row in the real runtime (see "End-to-end tests").
+> Status: migration finished, waiting for the organisers' review. `acdev check` and `acdev build` (acdev 1.2.3-ces.7, the organizers' CES build) pass, and the 15 end-to-end tests pass twice in a row in the real runtime (see "End-to-end tests").
 
 [TREK](https://github.com/liketrek/TREK) as a Dopame app. TREK is a self-hosted trip planner: create trips, put places on days, keep bookings and a budget, make packing lists, and edit together (or in two windows) with every change visible to the others at once. What runs here is TREK's whole server (NestJS + MikroORM), not a rewrite. The data stays on this computer: no sign-up on the internet, no Docker.
 
@@ -220,7 +220,7 @@ The tests in `e2e/` run in the real runtime, each from an empty data folder (so 
 acdev test
 ```
 
-No flags are needed: with the default parallel run (several files at once) all 15 tests passed twice in a row.
+No flags are needed: with the default parallel run (several files at once) all 15 tests passed twice in a row. On a computer with little free memory (under 4 GB), running several files at once can make the runtime time out on start or drop its connection; use `acdev test --workers 1` to run one file at a time.
 
 The tests must not write files into the project folder: when `acdev test` sees a file change in the project while tests run, it rebuilds the app and reloads the pages of all running tests, and the other tests fail in the middle (after the reload the page is no longer signed in). So `look.e2e.ts` writes its pictures to the system temp folder by default. To renew the pictures in `docs/screenshots/`, run that one file alone:
 
